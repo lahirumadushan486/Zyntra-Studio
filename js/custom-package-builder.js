@@ -19,9 +19,6 @@ import {
 
   var PRICING = QUOTATION_PRICING;
   var BUILDER_STORAGE_KEY = 'zyntra.customPackageBuilder.v1';
-  var WHATSAPP_CONFIG = Object.freeze({
-    companyNumber: '947046004033'
-  });
 
   var form = root.querySelector('#custom-package-form');
   var managementToggle = root.querySelector('#custom-management-enabled');
@@ -97,10 +94,10 @@ import {
 
   function formatLocalWhatsappNumber(internationalNumber) {
     var localNumber = internationalNumber.indexOf('94') === 0 ? '0' + internationalNumber.slice(2) : internationalNumber;
-    return localNumber.replace(/^(\d{3})(\d{4})(\d{4})$/, '$1 $2 $3');
+    return localNumber.replace(/^(\d{3})(\d{3})(\d{4})$/, '$1 $2 $3');
   }
 
-  cardWhatsappContact.textContent = 'Call / WhatsApp: ' + formatLocalWhatsappNumber(WHATSAPP_CONFIG.companyNumber);
+  cardWhatsappContact.textContent = 'Call / WhatsApp: ' + formatLocalWhatsappNumber(COMPANY_WHATSAPP_NUMBER);
 
   function formatRupees(amount) {
     return 'Rs. ' + amount.toLocaleString('en-US');
@@ -489,7 +486,7 @@ import {
       result.hidden = false;
       downloadButton.hidden = false;
       downloadButton.disabled = isWhatsappSharing;
-      whatsappButton.disabled = isWhatsappSharing;
+      whatsappButton.disabled = isWhatsappSharing || !preparedWhatsappUrl || !hasUnexpiredQuotation();
     }
     saveBuilderState();
     return draftSelection;
@@ -661,7 +658,7 @@ import {
     currentQuotationSnapshot = createQuotationSnapshot(generatedState);
     persistQuotationSnapshot(currentQuotationSnapshot);
     updateCard(generatedState);
-    preparedWhatsappUrl = buildWhatsappUrl(buildWhatsAppMessage(generatedState, ''));
+    preparedWhatsappUrl = buildCompanyWhatsAppUrl(buildWhatsAppMessage(generatedState, ''));
     downloadStatus.textContent = '';
     whatsappStatus.textContent = '';
     whatsappStatus.classList.remove('is-error');
@@ -804,7 +801,7 @@ import {
       currentQuotationSnapshot = snapshot;
       var generatedState = createGeneratedState();
       updateCard(generatedState);
-      preparedWhatsappUrl = buildWhatsappUrl(buildWhatsAppMessage(generatedState, ''));
+      preparedWhatsappUrl = buildCompanyWhatsAppUrl(buildWhatsAppMessage(generatedState, ''));
     }
     return true;
   }
@@ -940,16 +937,17 @@ import {
     return lines.join('\n');
   }
 
-  function buildWhatsappUrl(message) {
-    return 'https://wa.me/' + WHATSAPP_CONFIG.companyNumber + '?text=' + encodeURIComponent(message);
-  }
-
   function resetWhatsAppButton() {
     if (whatsappResetTimer) window.clearTimeout(whatsappResetTimer);
     whatsappResetTimer = null;
     isWhatsappSharing = false;
     whatsappButtonLabel.textContent = 'Send to WhatsApp';
     updateDraftState();
+  }
+
+  function hasUnexpiredQuotation() {
+    return currentQuotationSnapshot &&
+      currentQuotationSnapshot.expiryDate >= datePartsToIso(getColomboDateParts(new Date()));
   }
 
   downloadButton.addEventListener('click', function () {
@@ -973,6 +971,11 @@ import {
       whatsappStatus.textContent = isGenerated
         ? 'Your selections have changed. Update your package before sharing.'
         : 'Create your package before sharing it.';
+      whatsappStatus.classList.add('is-error');
+      return;
+    }
+    if (!hasUnexpiredQuotation()) {
+      whatsappStatus.textContent = 'This quotation has expired. Create your package again before sharing it.';
       whatsappStatus.classList.add('is-error');
       return;
     }

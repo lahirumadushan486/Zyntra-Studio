@@ -6,6 +6,7 @@ const vm = require('node:vm');
 
 const html = fs.readFileSync('index.html', 'utf8');
 const script = fs.readFileSync('js/custom-package-builder.js', 'utf8');
+const helper = fs.readFileSync('js/company-whatsapp.js', 'utf8');
 const styles = fs.readFileSync('css/custom-package-builder.css', 'utf8');
 const edge = fs.readFileSync('supabase/functions/share-package-quotation/index.ts', 'utf8');
 const sql = fs.readFileSync('supabase/quotation-share-setup.sql', 'utf8');
@@ -15,23 +16,20 @@ assert.match(html, /id="custom-package-whatsapp"[^>]*aria-label="Send quotation 
 assert.match(html, /<svg[^>]*aria-hidden="true"[\s\S]*<span>Send to WhatsApp<\/span>/);
 assert.doesNotMatch(html, /custom-package-whatsapp-(?:retry|text|fallback)|Send Quotation Details Instead|Try Again/);
 
-assert.equal((script.match(/947046004033/g) || []).length, 1, 'The WhatsApp number must have one frontend source of truth');
-assert.match(script, /var WHATSAPP_CONFIG = Object\.freeze\(\{[\s\S]*companyNumber: '947046004033'/);
-assert.match(script, /cardWhatsappContact\.textContent = 'Call \/ WhatsApp: ' \+ formatLocalWhatsappNumber\(WHATSAPP_CONFIG\.companyNumber\)/);
-assert.match(script, /'https:\/\/wa\.me\/' \+ WHATSAPP_CONFIG\.companyNumber \+ '\?text=' \+ encodeURIComponent\(message\)/);
-assert.doesNotMatch(script, /wa\.me\/947046004033/, 'The fixed number must not be duplicated in URL construction');
+assert.match(helper, /const COMPANY_WHATSAPP_NUMBER = '94706004033'/);
+assert.match(script, /cardWhatsappContact\.textContent = 'Call \/ WhatsApp: ' \+ formatLocalWhatsappNumber\(COMPANY_WHATSAPP_NUMBER\)/);
+assert.doesNotMatch(script, /wa\.me|94706004033|947046004033/, 'The builder must use the shared URL helper');
 const displayTotals = script.match(/function createCouponOutputTotals\(state\) \{[\s\S]*?\n  \}/);
 const start = script.indexOf('  function buildWhatsAppMessage');
 const end = script.indexOf('  function resetWhatsAppButton', start);
 assert.ok(displayTotals && start >= 0 && end > start, 'WhatsApp message, display totals and URL builders must exist');
 const context = {
-  WHATSAPP_CONFIG: { companyNumber: '947046004033' },
   YOUTUBE_ADDONS: { thumbnail: 'Thumbnail Design', subtitles: 'Subtitles', introOutro: 'Intro / Outro', motionGraphics: 'Motion Graphics' },
   formatRupees: (amount) => 'Rs. ' + amount.toLocaleString('en-US'),
   encodeURIComponent
 };
 vm.createContext(context);
-vm.runInContext(`${displayTotals[0]}\n${script.slice(start, end)}`, context);
+vm.runInContext(`${helper}\n${displayTotals[0]}\n${script.slice(start, end)}`, context);
 
 const state = {
   platforms: ['Facebook', 'Instagram'],
@@ -52,12 +50,13 @@ assert.match(message, /Quotation Image: https:\/\/example\.test\/quotation/);
 assert.doesNotMatch(message, /Professional Videos up to 50 seconds|Simple Story Videos|AI Videos up to 1\.5 minutes/);
 assert.equal((message.match(/Rs\./g) || []).length, 1, 'Message must contain only the final monetary total');
 
-const multilingualMessage = message + '\nසිංහල පරීක්ෂාව';
-const whatsappUrl = context.buildWhatsappUrl(multilingualMessage);
-assert.equal(whatsappUrl.indexOf('https://wa.me/947046004033?text='), 0);
+const multilingualMessage = message + '\nසිංහල පරීක්ෂාව & 100% + #';
+const whatsappUrl = context.buildCompanyWhatsAppUrl(multilingualMessage);
+assert.equal(context.buildCompanyWhatsAppUrl(), 'https://wa.me/94706004033');
+assert.equal(whatsappUrl.indexOf('https://wa.me/94706004033?text='), 0);
 assert.equal(decodeURIComponent(whatsappUrl.split('?text=')[1]), multilingualMessage, 'English, Sinhala, spaces, symbols and line breaks must round-trip through one encoding pass');
 
-assert.match(script, /preparedWhatsappUrl = buildWhatsappUrl\(buildWhatsAppMessage\(generatedState, ''\)\);/, 'Only package generation may prepare the completed URL');
+assert.match(script, /preparedWhatsappUrl = buildCompanyWhatsAppUrl\(buildWhatsAppMessage\(generatedState, ''\)\);/);
 assert.match(script, /whatsappButton\.addEventListener\('click', function \(\) \{[\s\S]*if \(!isGenerated \|\| isDirty \|\| !preparedWhatsappUrl\)[\s\S]*var whatsappUrl = preparedWhatsappUrl;[\s\S]*window\.location\.assign\(whatsappUrl\);/);
 const clickStart = script.indexOf("  whatsappButton.addEventListener('click'");
 const clickEnd = script.indexOf("  window.addEventListener('pageshow'", clickStart);
@@ -67,6 +66,7 @@ assert.doesNotMatch(clickHandler, /updateCard\(|calculatePackageTotal\(/, 'Whats
 assert.doesNotMatch(script, /window\.open\(|about:blank|prepareWhatsappWindow|uploadQuotationImage|setFormBusy/);
 assert.doesNotMatch(script + html, /Send Quotation Details Instead|custom-package-whatsapp-fallback|Your latest quotation is ready in WhatsApp/);
 assert.match(clickHandler, /if \(isWhatsappSharing\) return;/, 'Double clicks must be ignored');
+assert.match(clickHandler, /if \(!hasUnexpiredQuotation\(\)\)/, 'Expired quotations must not be shared');
 assert.match(script, /window\.setTimeout\(resetWhatsAppButton, 1500\)/, 'The opening state must recover if navigation is interrupted');
 assert.match(script, /window\.addEventListener\('pageshow', resetWhatsAppButton\)/, 'The button must reset when the customer returns with Back');
 

@@ -51,6 +51,145 @@
 .package-chat__details h3{margin:15px 0 7px;color:#fff;font:750 1.05rem/1.25 "Manrope",sans-serif;letter-spacing:-.02em}
 .package-chat__detail-price{color:#fff!important;font:750 1.3rem/1.2 "Manrope",sans-serif!important}
 .package-chat__detail-price span{color:#8190a8;font-size:.68rem;font-weight:600}
+.package-chat__platforms {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:4px 6px;
+  margin-top:5px;
+  color:#aebbd0;
+  font-size:.68rem;
+  line-height:1.3;
+}
+.package-chat__platform {
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+}
+.package-chat__platform svg {
+  flex:none;
+  width:13px;
+  height:13px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.7;
+}
+[data-starter-preview] .price { margin-bottom:0; }
+[data-starter-preview] .package-chat__platforms { margin:10px 0 14px; }
+[data-starter-preview] li::before {
+  top:14px;
+  width:10px;
+  height:6px;
+  border:solid var(--cyan-accent);
+  border-width:0 0 2px 2px;
+  border-radius:0;
+  background:none;
+  box-shadow:none;
+  transform:rotate(-45deg);
+}
+[data-starter-preview] .package-note { margin:0 0 16px; }
+.package-chat__starter-heading,
+.package-chat__essential-heading,
+.package-chat__growth-heading,
+.package-chat__business-duo-heading {
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.package-chat__starter-dot,
+.package-chat__essential-dot,
+.package-chat__growth-dot,
+.package-chat__business-duo-dot {
+  flex:0 0 7px;
+  height:7px;
+  border-radius:50%;
+  background:#ff565e;
+  box-shadow:0 0 4px rgba(255,86,94,.45);
+}
+@media(prefers-reduced-motion:no-preference) {
+  .package-chat__starter-dot,
+  .package-chat__essential-dot,
+  .package-chat__growth-dot,
+  .package-chat__business-duo-dot { animation:packageChatStarterGlow 3.6s ease-in-out infinite; }
+}
+@keyframes packageChatStarterGlow {
+  50% { box-shadow:0 0 9px rgba(255,86,94,.75); }
+}
+.offer-card--growth .offer-price {
+  margin-bottom:0;
+}
+.offer-card--growth.is-selected-offer {
+  animation:none;
+}
+.offer-card--growth .package-chat__platforms {
+  margin-bottom:18px;
+}
+.package-chat__duo-detail,
+.duo-promo {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:#0b142a;
+}
+.duo-promo::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:linear-gradient(125deg,#0a1326 20%,#12254a 55%,#211638);
+}
+.package-chat__duo-detail {
+  background:linear-gradient(125deg,#0b142a 7%,#12254a 45%,#211638 65%,#0b142a 93%);
+}
+.package-chat__duo-option .package-chat__option-top {
+  flex-direction:column;
+  align-items:flex-start;
+  gap:5px;
+}
+.package-chat__duo-original {
+  display:block;
+  color:#aebbd0;
+  font-size:.7rem;
+  font-weight:600;
+}
+.package-chat__duo-original .sr-only {
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
+}
+.package-chat__duo-detail h3 { margin-top:0; }
+.package-chat__duo-detail .package-chat__duo-highlight { color:#e6f3ff; font-weight:700; }
+.package-chat__duo-detail .package-chat__detail-badge { margin:8px 0; }
+.package-chat__duo-detail .package-chat__duo-subtitle { margin-bottom:8px; }
+.package-chat__duo-detail .package-chat__duo-original { font-size:.72rem; }
+.package-chat__duo-detail .package-chat__duo-scope,
+.package-chat__duo-allocation p + p { margin-top:8px; }
+.package-chat__duo-detail .package-chat__duo-scope { font-size:.72rem; }
+.duo-promo {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px 20px;
+  margin-top:20px;
+  padding:16px 20px;
+  border:1px solid rgba(116,153,255,.24);
+  border-radius:16px;
+}
+.duo-promo[hidden] { display:none; }
+.duo-promo h3 { font-size:1rem; }
+.duo-promo p { margin:2px 0 0; font-size:.82rem; }
+.duo-promo .duo-promo__price { color:#f6f9ff; font-weight:700; }
+.duo-promo .btn { min-height:44px; }
+.package-chat__details .package-chat__advertising-note {
+  margin-top:10px;
+  color:#aebbd0;
+  font-size:.68rem;
+}
 .package-chat__detail-description{margin-top:11px!important;color:#aebbd0!important}
 .package-chat__details h4{margin:18px 0 9px;color:#eef5ff;font:700 .72rem/1.3 "Manrope",sans-serif;letter-spacing:.04em;text-transform:uppercase}
 .package-chat__features,.package-chat__policy-reasons{display:grid;gap:8px;margin:0;padding:0;list-style:none}

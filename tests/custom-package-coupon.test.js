@@ -61,7 +61,7 @@ assert.doesNotMatch(html.slice(html.indexOf('id="custom-package-builder"'), html
 assert.match(styles, /@media\(max-width:520px\)[^{]*\{[^}]*custom-package-builder__coupon-controls/);
 
 const updateCardSource = builder.slice(builder.indexOf('  function updateCard'), builder.indexOf('  function updateDraftState'));
-const whatsappBlock = builder.slice(builder.indexOf('  function buildWhatsAppMessage'), builder.indexOf('  function buildWhatsappUrl'));
+const whatsappBlock = builder.slice(builder.indexOf('  function buildWhatsAppMessage'), builder.indexOf('  function resetWhatsAppButton'));
 const quotationRenderBlock = quotation.slice(quotation.indexOf('  function renderSnapshot'), quotation.indexOf('  function waitForPrintAssets'));
 assert.doesNotMatch(updateCardSource, /coupon\.code|ZSCNO/, 'Generated card output must not receive the coupon code');
 assert.doesNotMatch(whatsappBlock, /coupon\.code|ZSCNO/, 'WhatsApp output must not receive the coupon code');

@@ -16,8 +16,7 @@ const PACKAGE_CHAT_DATA = [
     shortDescription: 'Experience the quality of Zyntra Studio’s creative services with an affordable starter plan designed for new clients.',
     features: [
       '05 Creative Social Media Posts',
-      '02 Attention-Grabbing Short Videos',
-      'Monthly Content Plan',
+      '02 Basic Edited Videos — Up to 30 Seconds Each',
       'Monthly Performance Report'
     ],
     noteLabel: 'Important note',
@@ -28,8 +27,9 @@ const PACKAGE_CHAT_DATA = [
     id: 'starter',
     name: 'STARTER PACKAGE',
     displayName: 'Starter',
-    price: 'Rs. 19,000',
+    price: 'Rs. 21,000',
     billingPeriod: 'Month',
+    platforms: ['Facebook', 'Instagram'],
     badge: 'Starter',
     theme: 'orange',
     accent: '#ff9b54',
@@ -37,10 +37,13 @@ const PACKAGE_CHAT_DATA = [
     features: [
       '10 Social Media Posts (Static)',
       '02 Short Videos/Reels (30–60 Seconds)',
-      'Caption Writing',
-      'Content Scheduling',
-      'FREE Special Days Post, such as a Poya Day post'
+      'Advanced Facebook & Instagram Management',
+      'Month-Long Ads Management & Audience Targeting',
+      'Caption Writing & Content Uploading',
+      'FREE Marketing Consultancy',
+      'FREE Special-Day Posts (e.g. Poya Day)'
     ],
+    advertisingNote: 'Advertising budget is charged separately.',
     noteLabel: 'Customisation note',
     note: 'Need something different? Every package can be customised to suit your business.',
     active: true
@@ -49,8 +52,9 @@ const PACKAGE_CHAT_DATA = [
     id: 'essential',
     name: 'ESSENTIAL PACKAGE',
     displayName: 'Essential',
-    price: 'Rs. 29,000',
+    price: 'Rs. 31,500',
     billingPeriod: 'Month',
+    platforms: ['Facebook', 'Instagram', 'TikTok'],
     badge: 'Essential',
     theme: 'magenta',
     accent: '#c86bff',
@@ -58,10 +62,13 @@ const PACKAGE_CHAT_DATA = [
     features: [
       '15 Social Media Posts (Static)',
       '04 Short Videos/Reels (30–60 Seconds)',
-      'Caption Writing',
-      'Content Scheduling',
-      'FREE Special Days Post, such as a Poya Day post'
+      'Advanced Social Media Management',
+      'Advanced Ad Campaign Management & Audience Targeting',
+      'Caption Writing & Content Uploading',
+      'FREE Marketing Consultancy',
+      'FREE Special-Day Posts (e.g. Poya Day)'
     ],
+    advertisingNote: 'Advertising budget is charged separately.',
     noteLabel: 'Customisation note',
     note: 'Need something different? Every package can be customised to suit your business.',
     active: true
@@ -70,46 +77,56 @@ const PACKAGE_CHAT_DATA = [
     id: 'growth',
     name: 'GROWTH PACKAGE',
     displayName: 'Growth',
-    price: 'Rs. 46,000',
+    price: 'Rs. 42,000',
     billingPeriod: 'Month',
+    platforms: ['Facebook', 'Instagram', 'TikTok'],
     badge: 'Most Popular',
     theme: 'gold',
     accent: '#ffd45c',
     shortDescription: 'A complete monthly content management package designed to improve brand consistency, engagement and growth.',
     features: [
-      '15 Social Media Posts (Graphics and Stories)',
+      '12 Social Media Posts (Static)',
       '08 Short Videos/Reels (30–60 Seconds)',
-      'Caption Writing',
-      'Content Scheduling',
-      'Basic Community Engagement',
-      'FREE Special Days Post, such as a Poya Day post',
-      'FREE Monthly $5 Ad Boost'
+      'Advanced Social Media Management',
+      'Advanced Ad Campaign Management & Audience Targeting',
+      'Caption Writing & Content Uploading',
+      'FREE Marketing Consultancy',
+      'FREE Special Day Posts (e.g. Poya Day)'
     ],
+    advertisingNote: 'Advertising budget is charged separately.',
     noteLabel: 'Customisation note',
     note: 'Need something different? Every package can be customised to suit your business.',
     active: true
   },
   {
-    id: 'unlimited-elite',
-    name: 'UNLIMITED ELITE PACKAGE',
-    displayName: 'Unlimited Elite',
-    price: 'Rs. 80,000',
+    id: 'business-duo',
+    name: 'BUSINESS DUO PACKAGE',
+    displayName: 'Business Duo',
+    subtitle: 'Two Businesses. One Shared Package.',
+    highlight: '2 Business Pages Managed Under One Package',
+    price: 'Rs. 48,000',
+    originalPrice: 'Rs. 57,400',
     billingPeriod: 'Month',
-    badge: 'Full-Time Partner',
+    platforms: ['Facebook', 'Instagram', 'TikTok'],
+    badge: 'SPECIAL DUO OFFER',
     theme: 'red',
     accent: '#ff6f61',
-    shortDescription: 'A high-priority creative partnership for businesses that require continuous social media content and dedicated support.',
+    shortDescription: 'Team up with a friend or another business owner and share one monthly content and management package.',
     features: [
-      'UNLIMITED Social Media Posts',
-      'UNLIMITED Video Editing',
-      'UNLIMITED Revisions',
-      'Priority Workflow',
-      'Dedicated Support',
-      'Community Engagement',
-      'Optimised Content Formats for Facebook, TikTok and YouTube',
-      'Regular Trend Monitoring to Keep Content Fresh and Relevant',
-      'FREE Special Days Post, such as a Poya Day post'
+      '16 Social Media Posts (Static)',
+      '08 Short Videos/Reels (30–60 Seconds)',
+      'Advanced Social Media Management',
+      'Advanced Ad Campaign Management & Audience Targeting',
+      'Caption Writing & Content Uploading',
+      'FREE Marketing Consultancy',
+      'FREE Special-Day Posts'
     ],
+    allowanceNote: 'Share the content allowance between two businesses.',
+    splitExample: 'Per business: 08 posts + 04 videos when split equally.',
+    allocationNote: 'Content allocation between the two businesses is agreed before work begins.',
+    scopeNote: 'Management covers two agreed business pages, one per business.',
+    campaignNote: 'Advertising management covers both businesses, with campaign scope and budgets agreed before launch.',
+    advertisingNote: 'Advertising budgets are charged separately for each business.',
     noteLabel: 'Customisation note',
     note: 'Need something different? Every package can be customised to suit your business.',
     active: true
@@ -137,8 +154,11 @@ const PACKAGE_CHAT_SERVICE_POLICY = {
   window.__zyntraPackageAssistantInitialized = true;
 
   const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
-  const WHATSAPP_NUMBER = '94706004033';
   const activePackages = PACKAGE_CHAT_DATA.filter(function (item) { return item.active === true; });
+  const duoPackage = activePackages.find(function (item) { return item.id === 'business-duo'; });
+  const duoPath = '?package=business-duo#packages';
+  const duoShareUrl = 'https://www.zyntrastudio.lk/' + duoPath;
+  let duoEntry = null;
   let typingTimer = 0;
   let conversationVersion = 0;
   let hasStarted = false;
@@ -169,6 +189,13 @@ const PACKAGE_CHAT_SERVICE_POLICY = {
       close: [['path', { d: 'm7 7 10 10M17 7 7 17' }]],
       arrow: [['path', { d: 'M5 12h14M14 7l5 5-5 5' }]],
       check: [['path', { d: 'm5 12 4 4L19 6' }]],
+      facebook: [['path', { d: 'M14 21v-8h3l.5-4H14V7c0-1 .4-2 2-2h2V2h-3c-3 0-5 2-5 5v2H7v4h3v8z', fill: 'currentColor', stroke: 'none' }]],
+      instagram: [
+        ['rect', { x: '3', y: '3', width: '18', height: '18', rx: '5' }],
+        ['circle', { cx: '12', cy: '12', r: '4' }],
+        ['circle', { cx: '17.5', cy: '6.5', r: '1', fill: 'currentColor', stroke: 'none' }]
+      ],
+      tiktok: [['path', { d: 'M14 2h3a5 5 0 0 0 5 5v3a8 8 0 0 1-5-1.75V16a6 6 0 1 1-6-6h1v3h-1a3 3 0 1 0 3 3z', fill: 'currentColor', stroke: 'none' }]],
       clock: [
         ['circle', { cx: '12', cy: '12', r: '8' }],
         ['path', { d: 'M12 8v4l3 2' }]
@@ -283,6 +310,21 @@ const PACKAGE_CHAT_SERVICE_POLICY = {
     return button;
   }
 
+  function createPlatformRow(platforms) {
+    const row = createElement('span', 'package-chat__platforms');
+    platforms.forEach(function (platform, index) {
+      if (index > 0) {
+        const separator = createElement('span', '', '·');
+        separator.setAttribute('aria-hidden', 'true');
+        row.appendChild(separator);
+      }
+      const item = createElement('span', 'package-chat__platform');
+      item.append(createSvgIcon(platform.toLowerCase()), document.createTextNode(platform));
+      row.appendChild(item);
+    });
+    return row;
+  }
+
   function renderPackageList() {
     cancelPendingResponse();
     hasStarted = true;
@@ -299,7 +341,8 @@ const PACKAGE_CHAT_SERVICE_POLICY = {
       option.type = 'button';
       option.dataset.packageId = packageItem.id;
       option.style.setProperty('--package-chat-accent', packageItem.accent);
-      option.setAttribute('aria-label', 'View details for ' + packageItem.displayName + ', ' + packageItem.price + ' per ' + packageItem.billingPeriod);
+      const platformLabel = packageItem.platforms ? ', managed platforms: ' + packageItem.platforms.join(' and ') : '';
+      option.setAttribute('aria-label', 'View details for ' + packageItem.displayName + ', ' + packageItem.price + ' per ' + packageItem.billingPeriod + platformLabel);
 
       const optionTop = createElement('span', 'package-chat__option-top');
       optionTop.appendChild(createElement('strong', '', packageItem.displayName));
@@ -311,6 +354,12 @@ const PACKAGE_CHAT_SERVICE_POLICY = {
       indicator.appendChild(createSvgIcon('arrow'));
       optionBottom.append(price, indicator);
       option.append(optionTop, optionBottom);
+      if (packageItem.platforms) option.appendChild(createPlatformRow(packageItem.platforms));
+      if (packageItem === duoPackage) {
+        price.prepend(createDuoOriginalPrice('span'));
+        option.classList.add('package-chat__duo-option');
+        option.setAttribute('aria-label', 'View Business Duo details. Offer price ' + duoPackage.price + ' per month. Original price ' + duoPackage.originalPrice + ' per month' + platformLabel + '.');
+      }
       options.appendChild(option);
     });
     messages.appendChild(options);
@@ -330,13 +379,31 @@ const PACKAGE_CHAT_SERVICE_POLICY = {
     const meta = createElement('div', 'package-chat__detail-meta');
     meta.appendChild(createElement('span', 'package-chat__detail-badge', packageItem.badge));
     meta.appendChild(createElement('span', 'package-chat__detail-id', packageItem.id));
-    response.append(meta, createElement('h3', '', packageItem.name));
+    const heading = createElement('h3', '', packageItem.name);
+    if (packageItem.id === 'starter' || packageItem.id === 'essential' || packageItem.id === 'growth' || packageItem === duoPackage) {
+      heading.classList.add('package-chat__' + packageItem.id + '-heading');
+      heading.prepend(createHighlightDot(packageItem.id));
+    }
+    if (packageItem === duoPackage) {
+      response.classList.add('package-chat__duo-detail');
+      response.append(
+        heading,
+        createElement('p', 'package-chat__duo-highlight', duoPackage.highlight),
+        meta.firstElementChild,
+        createElement('p', 'package-chat__duo-subtitle', duoPackage.subtitle),
+        createDuoOriginalPrice('p')
+      );
+    } else {
+      response.append(meta, heading);
+    }
 
     const price = createElement('p', 'package-chat__detail-price', packageItem.price);
     price.appendChild(createElement('span', '', ' / ' + packageItem.billingPeriod));
-    response.append(price, createElement('p', 'package-chat__detail-description', packageItem.shortDescription));
+    response.appendChild(price);
+    if (packageItem.platforms) response.appendChild(createPlatformRow(packageItem.platforms));
+    response.appendChild(createElement('p', 'package-chat__detail-description', packageItem.shortDescription));
 
-    response.appendChild(createElement('h4', '', 'What’s included'));
+    response.appendChild(createElement('h4', '', packageItem === duoPackage ? 'What’s included — shared totals' : 'What’s included'));
     const featureList = createElement('ul', 'package-chat__features');
     packageItem.features.forEach(function (feature) {
       const item = createElement('li');
@@ -346,6 +413,22 @@ const PACKAGE_CHAT_SERVICE_POLICY = {
       featureList.appendChild(item);
     });
     response.appendChild(featureList);
+    if (packageItem === duoPackage) {
+      const allocation = createElement('div', 'package-chat__note package-chat__duo-allocation');
+      allocation.append(
+        createElement('strong', '', duoPackage.allowanceNote),
+        createElement('p', '', duoPackage.splitExample),
+        createElement('p', '', duoPackage.allocationNote)
+      );
+      response.append(
+        allocation,
+        createElement('p', 'package-chat__duo-scope', duoPackage.scopeNote),
+        createElement('p', 'package-chat__duo-scope', duoPackage.campaignNote)
+      );
+    }
+    if (packageItem.advertisingNote) {
+      response.appendChild(createElement('p', 'package-chat__advertising-note', packageItem.advertisingNote));
+    }
 
     const note = createElement('div', 'package-chat__note');
     note.append(createElement('strong', '', packageItem.noteLabel), createElement('p', '', packageItem.note));
@@ -361,6 +444,14 @@ const PACKAGE_CHAT_SERVICE_POLICY = {
     policyButton.dataset.packageChatPolicy = 'true';
     policyButton.prepend(createSvgIcon('clock'));
     actions.append(whatsappButton, otherPackagesButton, policyButton);
+    if (packageItem === duoPackage) {
+      const shareButton = createTextButton('', 'package-chat__action package-chat__action--secondary');
+      shareButton.appendChild(createElement('span', '', 'Share Package'));
+      shareButton.dataset.duoShareUrl = duoShareUrl;
+      shareButton.dataset.duoShareTitle = duoPackage.displayName + ' Package';
+      shareButton.dataset.offerShareText = [duoPackage.name, ...duoPackageSummary()].join('\n');
+      actions.insertBefore(shareButton, otherPackagesButton);
+    }
     response.appendChild(actions);
     return response;
   }
@@ -368,6 +459,14 @@ const PACKAGE_CHAT_SERVICE_POLICY = {
   function showPackageDetails(packageItem) {
     if (!packageItem) return;
     cancelPendingResponse();
+    if (packageItem === duoPackage) {
+      hasStarted = true;
+      const detail = createDetailMessage(packageItem);
+      messages.replaceChildren(detail);
+      messages.scrollTop = 0;
+      window.requestAnimationFrame(function () { detail.focus({ preventScroll: true }); });
+      return;
+    }
     const requestVersion = conversationVersion;
     messages.replaceChildren();
     appendCustomerMessage('Show me the ' + packageItem.displayName + ' package.');
@@ -420,18 +519,129 @@ const PACKAGE_CHAT_SERVICE_POLICY = {
     }, 500);
   }
 
-  function openWhatsapp(packageItem) {
-    const message = [
+  function createHighlightDot(packageId) {
+    const dot = createElement('span', 'package-chat__' + packageId + '-dot');
+    dot.setAttribute('aria-hidden', 'true');
+    return dot;
+  }
+
+  function createDuoOriginalPrice(tag) {
+    const original = createElement(tag, 'package-chat__duo-original');
+    original.append(createElement('span', 'sr-only', 'Original price: '),
+      createElement('del', '', duoPackage.originalPrice + ' / ' + duoPackage.billingPeriod));
+    return original;
+  }
+
+  function duoPackageSummary() {
+    return [
+      duoPackage.subtitle,
+      duoPackage.highlight,
+      'Original price: ' + duoPackage.originalPrice + ' / ' + duoPackage.billingPeriod,
+      'Offer price: ' + duoPackage.price + ' / ' + duoPackage.billingPeriod,
+      'Managed platforms: ' + duoPackage.platforms.join(' · '),
+      '',
+      'Package includes — shared totals:',
+      ...duoPackage.features.map(function (feature) { return '- ' + feature; }),
+      '',
+      duoPackage.allowanceNote,
+      duoPackage.splitExample,
+      duoPackage.allocationNote,
+      duoPackage.scopeNote,
+      duoPackage.campaignNote,
+      duoPackage.advertisingNote
+    ];
+  }
+
+  function managedPackageLines(packageItem) {
+    return [
+      'Managed platforms: ' + packageItem.platforms.join(' · '),
+      '',
+      'Package includes:',
+      ...packageItem.features.map(function (feature) { return '- ' + feature; }),
+      '',
+      packageItem.advertisingNote
+    ];
+  }
+
+  function buildWhatsappUrl(packageItem) {
+    const messageLines = [
       'Hello Zyntra Studio,',
       '',
       'I’m interested in the ' + packageItem.name + ' – ' + packageItem.price + ' / ' + packageItem.billingPeriod + '.',
-      '',
-      'I would like to get more information about this package and discuss how it can be customised for my business.',
-      '',
-      'Thank you.'
-    ].join('\n');
-    window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message), '_blank', 'noopener');
+    ];
+    if (packageItem.id === 'starter-trial') {
+      messageLines.push('', 'Package includes:');
+      packageItem.features.forEach(function (feature) { messageLines.push('- ' + feature); });
+      messageLines.push('', 'Available exclusively to new clients.', 'Maximum trial period: 1 month.');
+    } else if (packageItem === duoPackage) {
+      messageLines.push('', ...duoPackageSummary(), '', 'Please send me more information about sharing this package between our two businesses.');
+    } else {
+      if (packageItem.platforms) {
+        messageLines.push('', ...managedPackageLines(packageItem));
+      }
+      messageLines.push('', 'I would like to get more information about this package and discuss how it can be customised for my business.');
+    }
+    messageLines.push('', 'Thank you.');
+    const message = messageLines.join('\n');
+    return buildCompanyWhatsAppUrl(message);
   }
+
+  function openWhatsapp(packageItem) {
+    window.open(buildWhatsappUrl(packageItem), '_blank', 'noopener');
+  }
+
+  function renderGrowthOffer() {
+    const card = document.getElementById('offer-growth-package');
+    if (!card) return;
+
+    const growth = PACKAGE_CHAT_DATA.find(function (item) { return item.id === 'growth'; });
+    const price = card.querySelector('.offer-price');
+    const period = ' / ' + growth.billingPeriod;
+    price.querySelector('strong').textContent = growth.price;
+    price.querySelector('span').textContent = period.trim();
+    price.after(createPlatformRow(growth.platforms));
+    card.querySelector('h2').prepend(createHighlightDot(growth.id));
+
+    const features = card.querySelector('.offer-features');
+    growth.features.forEach(function (feature) { features.appendChild(createElement('li', '', feature)); });
+    card.querySelector('[data-growth-advertising-note]').textContent = growth.advertisingNote;
+
+    const inquiry = card.querySelector('.offer-card__cta');
+    inquiry.href = buildWhatsappUrl(growth);
+    inquiry.setAttribute('aria-label', 'Get the ' + growth.price + ' Growth Package on WhatsApp');
+    card.querySelector('[data-offer-share]').dataset.offerShareText = [
+      'Zyntra Studio — Growth Package', growth.badge, '', growth.price + period, '',
+      ...managedPackageLines(growth), '', 'Call / WhatsApp: 070 600 4033'
+    ].join('\n');
+  }
+
+  function renderStarterPreview() {
+    const card = document.querySelector('[data-starter-preview]');
+    if (!card) return;
+
+    const starter = PACKAGE_CHAT_DATA.find(function (item) { return item.id === 'starter'; });
+    const heading = card.querySelector('h3');
+    heading.textContent = starter.name;
+    heading.prepend(createHighlightDot(starter.id));
+
+    const price = card.querySelector('.price');
+    price.textContent = starter.price;
+    price.appendChild(createElement('span', '', ' / ' + starter.billingPeriod));
+    price.after(createPlatformRow(starter.platforms));
+
+    const features = card.querySelector('ul');
+    starter.features.forEach(function (feature) {
+      // The homepage preview uses this wording without changing the assistant's list.
+      const label = feature === 'Month-Long Ads Management & Audience Targeting'
+        ? 'Advanced Ad Campaign Management & Precision Audience Targeting'
+        : feature;
+      features.appendChild(createElement('li', '', label));
+    });
+    card.querySelector('.package-note').textContent = starter.advertisingNote;
+  }
+
+  renderStarterPreview();
+  renderGrowthOffer();
 
   function openChat() {
     window.clearTimeout(closeTimer);
@@ -456,7 +666,8 @@ const PACKAGE_CHAT_SERVICE_POLICY = {
     }
     closeTimer = window.setTimeout(function () {
       panel.hidden = true;
-      trigger.focus({ preventScroll: true });
+      (duoEntry || trigger).focus({ preventScroll: true });
+      duoEntry = null;
     }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 240);
   }
 
@@ -471,7 +682,8 @@ const PACKAGE_CHAT_SERVICE_POLICY = {
   messages.addEventListener('click', function (event) {
     const packageButton = event.target.closest('[data-package-id]');
     if (packageButton) {
-      showPackageDetails(activePackages.find(function (item) { return item.id === packageButton.dataset.packageId; }));
+      const id = packageButton.dataset.packageId;
+      showPackageDetails(isDuoReference(id) ? duoPackage : activePackages.find(function (item) { return item.id === id; }));
       return;
     }
     if (event.target.closest('[data-package-chat-list]')) {
@@ -488,6 +700,48 @@ const PACKAGE_CHAT_SERVICE_POLICY = {
       if (packageItem) openWhatsapp(packageItem);
     }
   });
+
+  function isDuoReference(value) {
+    if (!value) return false;
+    const slug = value.toLowerCase().trim().replace(/\s+/g, '-');
+    return /^(?:offer-)?(?:business-duo|unlimited-elite)(?:-package)?$/.test(slug);
+  }
+
+  function revealDuo(entry) {
+    if (!duoPackage) return;
+    duoEntry = entry;
+    openChat();
+    showPackageDetails(duoPackage);
+  }
+
+  function revealLinkedDuo() {
+    const params = new URLSearchParams(window.location.search);
+    const hash = new URLSearchParams('ref=' + window.location.hash.slice(1)).get('ref');
+    if ([params.get('package'), params.get('offer'), hash].some(isDuoReference)) revealDuo(null);
+  }
+
+  const duoPromo = document.querySelector('[data-duo-promo]');
+  if (duoPromo && duoPackage) {
+    const title = duoPromo.querySelector('h3');
+    title.prepend(createHighlightDot(duoPackage.id));
+    title.appendChild(document.createTextNode('NEW — ' + duoPackage.displayName + ' Package'));
+    duoPromo.querySelector('[data-duo-subtitle]').textContent = duoPackage.subtitle;
+    const promoPrice = duoPromo.querySelector('[data-duo-price]');
+    promoPrice.textContent = duoPackage.price + ' / ' + duoPackage.billingPeriod;
+    promoPrice.after(createPlatformRow(duoPackage.platforms));
+    const promoLink = duoPromo.querySelector('a');
+    promoLink.href = duoPath;
+    promoLink.setAttribute('aria-controls', panel.id);
+    promoLink.setAttribute('aria-haspopup', 'dialog');
+    promoLink.addEventListener('click', function (event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      revealDuo(promoLink);
+    });
+    duoPromo.hidden = false;
+  }
+  window.addEventListener('hashchange', revealLinkedDuo);
+  revealLinkedDuo();
 
   document.addEventListener('keydown', function (event) {
     if (event.key === 'Escape' && root.classList.contains('is-open')) {

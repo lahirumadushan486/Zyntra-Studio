@@ -21,13 +21,17 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var requestedOffer = new URLSearchParams(window.location.search).get('offer');
   var offerTargets = {
-    'starter-trial': { id: 'offer-starter-trial', name: 'Starter Trial Package' },
+    'starter-trial': {
+      id: 'offer-starter-trial',
+      name: 'Starter Trial Package',
+      shareTitle: 'Zyntra Studio — Starter Trial Package',
+      shareText: 'Zyntra Studio — Starter Trial Package\nNew Client Offer\n\nRs. 8,000 / Month\n\n05 Creative Social Media Posts\n02 Basic Edited Videos — Up to 30 Seconds Each\nMonthly Performance Report\n\nAvailable exclusively to new clients.\nMaximum trial period: 1 month.\n\nCall / WhatsApp: 070 600 4033'
+    },
     'facebook-management': { id: 'offer-facebook-management', name: 'Full Facebook Management' },
     'growth-package': {
       id: 'offer-growth-package',
       name: 'Growth Package',
-      shareTitle: 'Zyntra Studio \u2014 Growth Package',
-      shareText: 'Zyntra Studio \u2014 Growth Package\nMost Popular\n\nRs. 46,000 / Month\n\nFREE MONTHLY US$10 AD BOOST\n\n20 Social Media Posts \u2014 Graphics + Stories\n08 Short Videos / Reels \u2014 30\u201360 seconds\nCaption Writing and Scheduling\nBasic Community Engagement\nFree Special Days Posts\n\nAdditional advertising spend is charged separately.\n\nCall / WhatsApp: 070 600 4033'
+      shareTitle: 'Zyntra Studio \u2014 Growth Package'
     }
   };
 
@@ -129,7 +133,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function initializeOfferSharing() {
     var shareButtons = document.querySelectorAll('[data-offer-share]');
-    if (!shareButtons.length) return;
 
     function buildOfferUrl(slug) {
       var url = new URL('https://www.zyntrastudio.lk/');
@@ -165,7 +168,7 @@ document.addEventListener('DOMContentLoaded', function () {
       window.clearTimeout(button.offerFeedbackTimer);
       labelElement.textContent = label;
       button.offerFeedbackTimer = window.setTimeout(function () {
-        labelElement.textContent = 'Share Offer';
+        labelElement.textContent = button.dataset.duoShareUrl ? 'Share Package' : 'Share Offer';
       }, 2000);
     }
 
@@ -179,32 +182,38 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     }
 
+    function shareOffer(button) {
+      var slug = button.getAttribute('data-offer-share');
+      var offer = button.dataset.duoShareUrl ? { name: button.dataset.duoShareTitle } : offerTargets[slug];
+      if (!offer) return;
+
+      var url = button.dataset.duoShareUrl || buildOfferUrl(slug);
+      var message = button.dataset.offerShareText || offer.shareText || ('Zyntra Studio Offers\n\n' + offer.name + '\nView the complete package details, included services and pricing using the link below:\n\n' + url);
+
+      if (typeof navigator.share === 'function') {
+        showButtonFeedback(button, 'Sharing...');
+        navigator.share({ title: offer.shareTitle || offer.name, text: message, url: url })
+          .then(function () { showButtonFeedback(button, 'Shared'); })
+          .catch(function (error) {
+            if (error && error.name === 'AbortError') {
+              showButtonFeedback(button, button.dataset.duoShareUrl ? 'Share Package' : 'Share Offer');
+              return;
+            }
+            console.warn('Native offer sharing failed; copying the link instead.', error);
+            copyWithFeedback(button, url);
+          });
+        return;
+      }
+
+      copyWithFeedback(button, url);
+    }
+
     shareButtons.forEach(function (button) {
-      button.addEventListener('click', function () {
-        var slug = button.getAttribute('data-offer-share');
-        var offer = offerTargets[slug];
-        if (!offer) return;
-
-        var url = buildOfferUrl(slug);
-        var message = offer.shareText || ('Zyntra Studio Offers\n\n' + offer.name + '\nView the complete package details, included services and pricing using the link below:\n\n' + url);
-
-        if (typeof navigator.share === 'function') {
-          showButtonFeedback(button, 'Sharing...');
-          navigator.share({ title: offer.shareTitle || offer.name, text: message, url: url })
-            .then(function () { showButtonFeedback(button, 'Shared'); })
-            .catch(function (error) {
-              if (error && error.name === 'AbortError') {
-                showButtonFeedback(button, 'Share Offer');
-                return;
-              }
-              console.warn('Native offer sharing failed; copying the link instead.', error);
-              copyWithFeedback(button, url);
-            });
-          return;
-        }
-
-        copyWithFeedback(button, url);
-      });
+      button.addEventListener('click', function () { shareOffer(button); });
+    });
+    document.addEventListener('click', function (event) {
+      var button = event.target.closest('#package-chat [data-duo-share-url]');
+      if (button) shareOffer(button);
     });
   }
 
@@ -491,12 +500,31 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
-  var whatsappNumber = '94706004033';
+  function getStarterPreviewSummary(card) {
+    var platforms = Array.from(card.querySelectorAll('.package-chat__platform'), function (item) { return item.textContent.trim(); });
+    var features = Array.from(card.querySelectorAll('li'), function (item) { return '- ' + item.textContent.trim(); });
+    return ['Managed platforms: ' + platforms.join(' · '), '', ...features, '', card.querySelector('.package-note').textContent.trim()].join('\n');
+  }
+
   document.querySelectorAll('.pkg-whatsapp').forEach(function (button) {
     button.addEventListener('click', function () {
       var selectedPackage = button.getAttribute('data-package');
-      var message = 'Hi Zyntra Studio! I’m interested in the ' + selectedPackage + ' package. My business name is ______. Please send me more information.';
-      window.open('https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(message), '_blank', 'noopener');
+      var card = button.closest('.package-card');
+      var price = card && card.querySelector('.price');
+      var priceLabel = price && /^Rs\./.test(price.textContent.trim()) ? ' (' + price.textContent.trim().replace(/\s*\/\s*/g, ' / ') + ')' : '';
+      var message = 'Hi Zyntra Studio! I’m interested in the ' + selectedPackage + ' package' + priceLabel + '. My business name is ______. Please send me more information.';
+      if (selectedPackage === 'Starter Trial') {
+        var starterCard = button.closest('.package-card');
+        var starterFeatures = starterCard ? Array.prototype.map.call(starterCard.querySelectorAll('li'), function (item) {
+          return '- ' + item.textContent.trim();
+        }) : [];
+        message = 'Hi Zyntra Studio! I’m interested in the Starter Trial package (Rs. 8,000 / month).\n\nPackage details:\n' + starterFeatures.join('\n') + '\n\nMy business name is ______. Please send me more information.';
+      }
+      var preview = button.closest('[data-starter-preview]');
+      if (preview) {
+        message = 'Hi Zyntra Studio! I’m interested in the ' + preview.querySelector('h3').textContent.trim() + ' (' + preview.querySelector('.price').textContent.trim() + ').\n\n' + getStarterPreviewSummary(preview) + '\n\nMy business name is ______. Please send me more information.';
+      }
+      window.open(buildCompanyWhatsAppUrl(message), '_blank', 'noopener');
     });
   });
 
@@ -586,6 +614,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var nameNode = card.querySelector('h3');
       var priceNode = card.querySelector('.price');
       var descriptionNode = card.querySelector('li');
+      var features = Array.prototype.map.call(card.querySelectorAll('li'), function (item) { return item.textContent.trim(); });
       var url = new URL(window.location.href);
       url.search = '';
       url.searchParams.set('package', card.getAttribute('data-package-id'));
@@ -594,6 +623,8 @@ document.addEventListener('DOMContentLoaded', function () {
         name: nameNode ? nameNode.textContent.trim() : 'Zyntra Studio package',
         price: priceNode ? priceNode.textContent.trim().replace(/\s+/g, ' ') : '',
         description: descriptionNode ? descriptionNode.textContent.trim() : '',
+        features: features,
+        id: card.getAttribute('data-package-id'),
         url: url.toString()
       };
     }
@@ -672,6 +703,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function findPackageCard(packageId) {
+      if (packageId === 'budget-monthly') packageId = 'starter';
       return Array.prototype.find.call(document.querySelectorAll('.package-card[data-package-id]'), function (card) {
         return card.getAttribute('data-package-id') === packageId;
       }) || null;
@@ -741,7 +773,9 @@ document.addEventListener('DOMContentLoaded', function () {
     nativeOption.addEventListener('click', function () {
       if (!activePackage || typeof navigator.share !== 'function') return;
       var data = getPackageData(activePackage);
-      var shareText = 'Zyntra Studio – ' + data.name + '\n\n' + data.description + '\nPrice: ' + data.price + '\n\nView full package details:';
+      var packageSummary = data.id === 'starter-trial' ? data.features.join('\n') : data.description;
+      if (activePackage.hasAttribute('data-starter-preview')) packageSummary = getStarterPreviewSummary(activePackage);
+      var shareText = 'Zyntra Studio – ' + data.name + '\n\n' + packageSummary + '\nPrice: ' + data.price + '\n\nView full package details:';
       closeSharePopover(true);
       navigator.share({ title: 'Zyntra Studio – ' + data.name, text: shareText, url: data.url }).catch(function (error) {
         if (!error || error.name !== 'AbortError') showShareToast('Unable to open sharing options');
@@ -1503,7 +1537,7 @@ document.addEventListener('DOMContentLoaded', function () {
       ];
       formStatus.style.color = 'var(--success)';
       formStatus.textContent = 'WhatsApp will open with your project details. Please review the message and tap Send.';
-      window.open('https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+      window.open(buildCompanyWhatsAppUrl(lines.join('\n')), '_blank', 'noopener');
     });
   }
 
