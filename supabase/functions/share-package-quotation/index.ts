@@ -1,5 +1,6 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.112.3';
 import { COUPON_CONFIG } from '../../../js/coupon-config.js';
+import { QUOTATION_PRICING, QUOTATION_VERSION, calculateQuotationTotal } from '../../../js/quotation-schema.js';
 
 const BUCKET = 'quotation-images';
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
@@ -17,17 +18,6 @@ const allowedOrigins = new Set([
 const allowedPlatforms = new Set(['Facebook', 'Instagram', 'TikTok', 'YouTube']);
 const allowedEditingTypes = new Set(['basic', 'professional', 'advanced']);
 const allowedAddOns = new Set(['thumbnail', 'subtitles', 'introOutro', 'motionGraphics']);
-const pricing = Object.freeze({
-  managementFirstPlatform: 7000,
-  managementAdditionalPlatform: 1000,
-  staticPosts: Object.freeze({ standardRate: 1000, bulkRate: 900, bulkRateStartsAt: 11, fullOrderBulkRateStartsAt: 20 }),
-  video25: 2000,
-  video50: 3000,
-  story: 1400,
-  aiVideo45: 3500,
-  aiVideo90: 5500,
-  maximumQuantity: 999
-});
 
 type JsonRecord = Record<string, unknown>;
 type ValidPackage = { total: number; quoteOnly: boolean };
@@ -62,17 +52,7 @@ function readDefaultKey(dictionaryName: string, legacyName: string) {
 }
 
 function readQuantity(value: unknown) {
-  return Number.isSafeInteger(value) && Number(value) >= 0 && Number(value) <= pricing.maximumQuantity ? Number(value) : null;
-}
-
-function calculateStaticPostsPrice(quantity: number) {
-  const standardPostLimit = pricing.staticPosts.bulkRateStartsAt - 1;
-  if (quantity <= standardPostLimit) return quantity * pricing.staticPosts.standardRate;
-  if (quantity < pricing.staticPosts.fullOrderBulkRateStartsAt) {
-    return standardPostLimit * pricing.staticPosts.standardRate +
-      (quantity - standardPostLimit) * pricing.staticPosts.bulkRate;
-  }
-  return quantity * pricing.staticPosts.bulkRate;
+  return Number.isSafeInteger(value) && Number(value) >= 0 && Number(value) <= QUOTATION_PRICING.maximumQuantity ? Number(value) : null;
 }
 
 function readCoupon(value: unknown) {
@@ -98,6 +78,8 @@ function validateAndPricePackage(value: unknown): ValidPackage | null {
   if ([posts, video25, video50, stories, aiVideo45, aiVideo90].some((quantity) => quantity === null)) return null;
 
   const management = value.management === true;
+  const adCampaignManagement = value.adCampaignManagement;
+  if (adCampaignManagement !== undefined && typeof adCampaignManagement !== 'boolean') return null;
   if (!Array.isArray(value.platforms) || value.platforms.length > allowedPlatforms.size) return null;
   const platforms = value.platforms.filter((platform): platform is string => typeof platform === 'string');
   if (platforms.length !== value.platforms.length || new Set(platforms).size !== platforms.length || platforms.some((platform) => !allowedPlatforms.has(platform))) return null;
@@ -118,8 +100,12 @@ function validateAndPricePackage(value: unknown): ValidPackage | null {
 
   const mainContentCount = posts! + video25! + video50! + aiVideo45! + aiVideo90!;
   if (mainContentCount === 0 && !youtubeValid) return null;
-  const managementTotal = management ? pricing.managementFirstPlatform + Math.max(platforms.length - 1, 0) * pricing.managementAdditionalPlatform : 0;
-  const originalTotal = managementTotal + calculateStaticPostsPrice(posts!) + video25! * pricing.video25 + video50! * pricing.video50 + stories! * pricing.story + aiVideo45! * pricing.aiVideo45 + aiVideo90! * pricing.aiVideo90;
+  const originalTotal = calculateQuotationTotal({
+    management,
+    adCampaignManagement: adCampaignManagement === true,
+    platforms,
+    quantities: { posts: posts!, video25: video25!, video50: video50!, stories: stories!, aiVideo45: aiVideo45!, aiVideo90: aiVideo90! }
+  }, adCampaignManagement === undefined ? 2 : QUOTATION_VERSION);
   const coupon = readCoupon(value.coupon);
   if (coupon === undefined || (coupon && coupon.amount >= originalTotal)) return null;
   const total = originalTotal - (coupon ? coupon.amount : 0);

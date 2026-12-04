@@ -146,8 +146,9 @@ async function run() {
   const managementQuote = await evaluate(`(() => ({ included: document.querySelector('#quotation-included').innerText, notice: document.querySelector('#quotation-advertising-notice').textContent, label: document.querySelector('#quotation-total-label').textContent }))()`);
   assert.match(managementQuote.included, /Content scheduling/);
   assert.match(managementQuote.included, /Page maintenance/);
-  assert.match(managementQuote.included, /Ad boosting support/);
-  assert.match(managementQuote.notice, /support is included/);
+  assert.match(managementQuote.included, /Uploading/);
+  assert.doesNotMatch(managementQuote.included, /Ad boosting support/);
+  assert.match(managementQuote.notice, /ad boosting management are not included/);
   assert.equal(managementQuote.label, 'MONTHLY PACKAGE TOTAL');
 
   await navigate('http://127.0.0.1:4173/index.html#build-your-package');
@@ -170,6 +171,7 @@ async function run() {
       const input=document.getElementById(id); input.value='1'; input.dispatchEvent(new Event('input',{bubbles:true}));
     });
     const management=document.querySelector('#custom-management-enabled'); management.checked=true; management.dispatchEvent(new Event('change',{bubbles:true}));
+    const ads=document.querySelector('#custom-ad-management-enabled'); ads.checked=true; ads.dispatchEvent(new Event('change',{bubbles:true}));
     document.querySelectorAll('input[name="custom-platform"]').forEach(input => { input.checked=true; input.dispatchEvent(new Event('change',{bubbles:true})); });
     for(let index=1; index<20; index+=1) document.querySelector('#custom-youtube-increase').click();
     document.querySelectorAll('input[name="custom-youtube-addon"]').forEach(input => { input.checked=true; input.dispatchEvent(new Event('change',{bubbles:true})); });
@@ -177,7 +179,7 @@ async function run() {
   })()`);
   for (let attempt = 0; attempt < 100 && !(await evaluate(`location.pathname.endsWith('/quotation.html') && document.querySelector('#quotation-document') && !document.querySelector('#quotation-document').hidden`)); attempt += 1) await new Promise((resolve) => setTimeout(resolve, 50));
   const longQuote = await evaluate(`(() => ({ rows: document.querySelectorAll('#quotation-services tr').length, aiRows: Array.from(document.querySelectorAll('#quotation-services tr')).filter(row => row.firstChild.textContent === 'AI Videos').length, youtubeDetails: document.querySelector('#quotation-services tr:last-child td:last-child').textContent, amounts: (document.body.innerText.match(/Rs\\./g)||[]).length }))()`);
-  assert.equal(longQuote.rows, 8);
+  assert.equal(longQuote.rows, 9);
   assert.equal(longQuote.aiRows, 2);
   assert.match(longQuote.youtubeDetails, /20 videos/);
   assert.equal(longQuote.amounts, 1);
@@ -220,12 +222,133 @@ async function run() {
     ['custom-post-count','custom-video-25-count','custom-video-50-count','custom-story-count','custom-ai-video-90-count'].forEach(id => { const input=document.getElementById(id); input.value='0'; input.dispatchEvent(new Event('input',{bubbles:true})); });
     const ai=document.querySelector('#custom-ai-video-45-count'); ai.value='1'; ai.dispatchEvent(new Event('input',{bubbles:true}));
     const management=document.querySelector('#custom-management-enabled'); management.checked=false; management.dispatchEvent(new Event('change',{bubbles:true}));
+    const ads=document.querySelector('#custom-ad-management-enabled'); ads.checked=false; ads.dispatchEvent(new Event('change',{bubbles:true}));
     const youtube=document.querySelector('#custom-youtube-enabled'); youtube.checked=false; youtube.dispatchEvent(new Event('change',{bubbles:true}));
     document.querySelector('#custom-package-form').requestSubmit();
     document.querySelector('#custom-package-download').click();
   })()`);
   for (let attempt = 0; attempt < 100 && !(await evaluate(`location.pathname.endsWith('/quotation.html') && document.querySelector('#quotation-document') && !document.querySelector('#quotation-document').hidden`)); attempt += 1) await new Promise((resolve) => setTimeout(resolve, 50));
   assert.equal(await evaluate(`document.querySelector('#quotation-services tr:first-child td:first-child').textContent`), 'AI Videos', 'The in-memory same-tab fallback must render when browser storage writes fail');
+
+  // Exercise the actual controls, saved drafts, share links and print route.
+  await navigate('http://127.0.0.1:4173/index.html?zpkg=1&posts=1&management=1&platforms=YouTube#build-your-package');
+  const readOptions = `(() => ({
+    page: document.querySelector('#custom-management-enabled').checked,
+    ads: document.querySelector('#custom-ad-management-enabled').checked,
+    platforms: [...document.querySelectorAll('[name="custom-platform"]:checked')].map(input => input.value)
+  }))()`;
+  assert.deepEqual(await evaluate(readOptions), { page: true, ads: false, platforms: ['YouTube'] });
+  assert.equal(await evaluate(`document.querySelector('#custom-package-result').hidden`), true);
+
+  const setOptions = (page, ads, count) => evaluate(`(() => {
+    const set = (input, checked) => {
+      input.checked = checked;
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+    set(document.querySelector('#custom-management-enabled'), ${page});
+    set(document.querySelector('#custom-ad-management-enabled'), ${ads});
+    document.querySelectorAll('[name="custom-platform"]').forEach((input, index) => set(input, index < ${count}));
+  })()`);
+  const generated = () => evaluate(`(() => ({
+    total: document.querySelector('#custom-card-total').textContent,
+    rows: [...document.querySelectorAll('#custom-card-management > div')].map(row => [...row.children].map(el => el.textContent)),
+    advertising: document.querySelector('#custom-card-notice').textContent,
+    reference: JSON.parse(sessionStorage.getItem('zyntra.customPackageBuilder.v1')).quotationReference
+  }))()`);
+  for (const ads of [false, true]) {
+    for (let count = 0; count <= 4; count++) {
+      await setOptions(count > 0, ads, count);
+      const expected = 1000 + (ads ? [6000, 7000, 8000, 9000, 10000] : [0, 3000, 4000, 5000, 6000])[count];
+      assert.doesNotMatch(await evaluate(`document.querySelector('#custom-package-total').textContent`), /Rs\./);
+      await evaluate(`document.querySelector('#custom-package-form').requestSubmit()`);
+      const quote = await generated();
+      assert.equal(quote.total, 'Rs. ' + expected.toLocaleString('en-US'));
+      assert.deepEqual(quote.rows.map(row => row[0]), [
+        ...(count ? ['Page Management'] : []), ...(ads ? ['Ad Campaign Management'] : [])
+      ]);
+      assert.doesNotMatch(JSON.stringify(quote.rows), /Rs\./);
+      if (ads) assert.match(quote.advertising, /Advertising spend is charged separately\. Advertising platforms and campaign scope will be confirmed before work begins\./);
+    }
+  }
+  const previous = await generated();
+  await setOptions(true, true, 0);
+  assert.equal(await evaluate(`document.querySelector('#custom-package-create').disabled`), true);
+  assert.match(await evaluate(`document.querySelector('#custom-package-validation').textContent`), /Select at least one platform/);
+  await setOptions(true, false, 4);
+  await setOptions(true, true, 4);
+  assert.deepEqual(await generated(), previous);
+  assert.equal(await evaluate(`document.querySelector('#custom-package-download').disabled && document.querySelector('#custom-package-whatsapp').disabled`), true);
+
+  await setOptions(true, true, 1);
+  await evaluate(`document.querySelector('#custom-coupon-code').value='ZSCNO8000'; document.querySelector('#custom-coupon-apply').click()`);
+  assert.match(await evaluate(`document.querySelector('#custom-coupon-status').textContent`), /higher than its discount value/);
+  await evaluate(`document.querySelector('#custom-coupon-code').value='ZSCNO750'; document.querySelector('#custom-coupon-apply').click(); document.querySelector('#custom-package-form').requestSubmit()`);
+  const withCoupon = await generated();
+  assert.equal(withCoupon.total, 'Rs. 7,250');
+  assert.equal(await evaluate(`document.querySelector('#custom-card-original-total').textContent`), 'Rs. 8,000');
+  assert.doesNotMatch(await evaluate(`document.querySelector('#custom-package-card').textContent`), /ZSCNO750/);
+
+  await evaluate(`Object.defineProperty(navigator, 'clipboard', { configurable:true, value:{ writeText(url) { window.testBuilderLink=url; return Promise.resolve(); } } }); document.querySelector('#custom-package-copy-link').click()`);
+  const sharedUrl = new URL(await evaluate('window.testBuilderLink'));
+  assert.equal(sharedUrl.searchParams.get('adManagement'), '1');
+  assert.equal(sharedUrl.searchParams.get('platforms'), 'Facebook');
+  assert.doesNotMatch(sharedUrl.href, /ZSCNO|7250/);
+
+  await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+  for (const theme of ['light', 'dark']) {
+    const appearance = await evaluate(`(() => {
+      const root = document.documentElement;
+      if (root.dataset.theme !== '${theme}') document.querySelector('[data-theme-toggle]').click();
+      const panel = document.querySelector('#custom-platforms');
+      const button = panel.querySelector('label:has(input:checked)');
+      return { theme: root.dataset.theme, panel: getComputedStyle(panel).backgroundColor, label: getComputedStyle(button).color,
+        overflow: panel.scrollWidth > panel.clientWidth, checked: document.querySelector('#custom-ad-management-enabled').checked };
+    })()`);
+    assert.equal(appearance.theme, theme);
+    assert.equal(appearance.overflow, false);
+    assert.equal(appearance.checked, true);
+    assert.equal((await generated()).reference, withCoupon.reference);
+    if (theme === 'light') assert.equal(appearance.panel, 'rgb(232, 241, 254)');
+  }
+  await send('Emulation.clearDeviceMetricsOverride');
+  await evaluate(`document.querySelector('#custom-package-download').click()`);
+  for (let attempt = 0; attempt < 100 && !(await evaluate(`location.pathname.endsWith('/quotation.html') && document.querySelector('#quotation-document') && !document.querySelector('#quotation-document').hidden`)); attempt += 1) await new Promise(resolve => setTimeout(resolve, 50));
+  const printed = await evaluate(`(() => ({
+    total: document.querySelector('#quotation-total').textContent,
+    rows: [...document.querySelectorAll('#quotation-services tr')].map(row => [...row.cells].map(cell => cell.textContent)),
+    text: document.querySelector('#quotation-document').innerText
+  }))()`);
+  assert.equal(printed.total, withCoupon.total);
+  assert.deepEqual(printed.rows.slice(1), withCoupon.rows);
+  assert.doesNotMatch(printed.text, /ZSCNO750|Ad boosting support/);
+  assert.equal(await printPageCount(), 1);
+  await navigate(sharedUrl.href);
+  assert.deepEqual(await evaluate(readOptions), { page: true, ads: true, platforms: ['Facebook'] });
+  assert.equal(await evaluate(`document.querySelector('#custom-package-result').hidden`), true);
+
+  await evaluate(`document.querySelector('#custom-package-form').requestSubmit()`);
+  await send('Fetch.enable', { patterns: [{ urlPattern: 'https://wa.me/*' }] });
+  const outgoingWhatsApp = new Promise((resolve, reject) => {
+    const timeout = setTimeout(() => reject(new Error('WhatsApp navigation did not reach the browser')), 5000);
+    const onMessage = async (event) => {
+      const message = JSON.parse(event.data);
+      if (message.method !== 'Fetch.requestPaused') return;
+      cdp.socket.removeEventListener('message', onMessage);
+      clearTimeout(timeout);
+      try {
+        await send('Fetch.failRequest', { requestId: message.params.requestId, errorReason: 'Aborted' });
+        resolve(message.params.request.url);
+      } catch (error) { reject(error); }
+    };
+    cdp.socket.addEventListener('message', onMessage);
+  });
+  await evaluate(`document.querySelector('#custom-package-whatsapp').click()`);
+  const whatsapp = new URL(await outgoingWhatsApp);
+  assert.equal(whatsapp.pathname, '/94706004033');
+  const messageText = whatsapp.searchParams.get('text');
+  assert.match(messageText, /Page Management\nManaged Platforms: Facebook\nAd Campaign Management/);
+  assert.match(messageText, /FINAL PACKAGE TOTAL\nRs\. 8,000/);
+  assert.equal((messageText.match(/Rs\./g) || []).length, 1);
 
   cdp.socket.close();
   console.log(JSON.stringify({ status: 'PASS', shortPages: 1, longPages, exceptionalPages, checked: ['initial gating', 'no live total', 'dirty snapshot', 'regeneration', 'posts-only', 'management', 'AI selections', 'quote-only YouTube', 'refresh stability', 'builder restoration', 'reference-isolated quotations', 'storage-blocked in-memory fallback', 'multi-page print', 'mobile overflow', 'expired state', 'missing/malformed recovery'] }));

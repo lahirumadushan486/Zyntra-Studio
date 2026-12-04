@@ -37,9 +37,8 @@
 #custom-package-builder .custom-package-builder__platform:first-child svg{fill:currentColor;stroke:none}
 #custom-package-builder .custom-package-builder__platform:has(input:checked){color:#fff;border-color:rgba(84,216,255,.7);background:linear-gradient(135deg,rgba(40,100,255,.42),rgba(128,109,255,.3));box-shadow:0 0 18px rgba(40,100,255,.14)}
 #custom-package-builder .custom-package-builder__platform:has(input:focus-visible){outline:2px solid var(--cyan-accent);outline-offset:3px}
-#custom-package-builder .custom-package-builder__included{display:flex;gap:7px 18px;flex-wrap:wrap;margin:14px 0 0;padding:0;list-style:none}
-#custom-package-builder .custom-package-builder__included li{position:relative;padding-left:14px;color:var(--text-muted);font-size:.74rem}
-#custom-package-builder .custom-package-builder__included li::before{content:"";position:absolute;top:.65em;left:0;width:5px;height:5px;border-radius:50%;background:var(--cyan-accent)}
+#custom-package-builder .custom-package-builder__management-description{margin:8px 0 0;color:var(--text-secondary);font-size:.82rem}
+#custom-package-builder .custom-package-builder__management .custom-package-builder__platforms+.custom-package-builder__toggle{margin-top:14px}
 #custom-package-builder .custom-package-builder__service-list{display:grid;gap:10px}
 #custom-package-builder .custom-package-builder__service{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;min-width:0;padding:16px;border:1px solid rgba(116,153,255,.16);border-radius:14px;background:rgba(7,13,27,.66)}
 #custom-package-builder .custom-package-builder__service--addon{border-style:dashed}

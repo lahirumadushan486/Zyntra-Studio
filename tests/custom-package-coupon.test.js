@@ -48,11 +48,11 @@ assert.deepEqual(
 );
 
 assert.match(builder, /if \(couponResult\.amount >= originalTotal\) \{[\s\S]*This coupon requires a package total higher than its discount value\./);
-assert.match(builder, /generatedTotal = originalTotal - \(generatedSelection\.coupon \? generatedSelection\.coupon\.amount : 0\)/);
+assert.match(quotationSchema, /final: original - discount/);
 assert.doesNotMatch(builder, /generatedTotal\s*-=|total\s*-=\s*coupon/i, 'Coupon deduction must be derived once, not stacked');
 assert.match(builder, /appliedCoupon = \{ code: couponResult\.code, amount: couponResult\.amount \}/, 'Applying a second coupon replaces the first');
 assert.match(builder, /couponRemoveButton\.addEventListener[\s\S]*appliedCoupon = null/, 'Coupon removal must clear the applied coupon');
-assert.match(builder, /isDirty = isGenerated && selectionKey\(draftSelection\) !== selectionKey\(generatedSelection\)/);
+assert.match(builder, /isDirty = isGenerated && \(isDirty \|\| selectionKey\(draftSelection\) !== selectionKey\(generatedSelection\)\)/);
 assert.match(builder, /coupon: selection\.coupon/, 'Applied coupon must participate in draft/generated snapshot comparison');
 
 assert.match(html, /id="custom-coupon-code"[\s\S]*id="custom-coupon-apply"[\s\S]*id="custom-coupon-remove"/);
@@ -71,13 +71,13 @@ assert.match(builder, /Coupon Discount: −['"] \+ formatRupees\(outputTotals\.c
 const outputTotalsSource = builder.match(/function createCouponOutputTotals\(state\) \{[\s\S]*?\n  \}/);
 const whatsappSource = builder.match(/function buildWhatsAppMessage\(state, quotationUrl\) \{[\s\S]*?\n  \}/);
 assert.ok(outputTotalsSource && whatsappSource, 'Code-free display model and WhatsApp quotation builder must exist');
-const whatsappContext = { YOUTUBE_ADDONS: {}, formatRupees: (amount) => `Rs. ${amount.toLocaleString('en-US')}` };
+const whatsappContext = { managementServices: () => [], YOUTUBE_ADDONS: {}, formatRupees: (amount) => `Rs. ${amount.toLocaleString('en-US')}` };
 vm.createContext(whatsappContext);
 vm.runInContext(`${outputTotalsSource[0]} ${whatsappSource[0]}`, whatsappContext);
 const whatsappMessage = whatsappContext.buildWhatsAppMessage({
   platforms: [], management: false, quoteOnly: false,
   quantities: { posts: 10, video25: 0, video50: 10, stories: 0, aiVideo45: 0, aiVideo90: 0 },
-  youtube: { enabled: false }, coupon: { code: 'ZSCNO2750', amount: 2750 }, originalTotal: 40000, total: 37250
+  youtube: { enabled: false }, coupon: { code: 'ZSCNO2750', amount: 2750 }, couponDiscount: 2750, originalTotal: 40000, total: 37250
 }, '');
 assert.match(whatsappMessage, /Package Total: Rs\. 40,000/);
 assert.match(whatsappMessage, /Coupon Discount: −Rs\. 2,750/);

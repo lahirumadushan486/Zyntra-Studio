@@ -9,8 +9,8 @@ const schema = fs.readFileSync('js/quotation-schema.js', 'utf8');
 const styles = fs.readFileSync('css/custom-package-builder.css', 'utf8');
 
 // Existing prices are contract values and YouTube long-form must never alter them.
-assert.match(schema, /managementFirstPlatform:\s*7000/);
-assert.match(schema, /managementAdditionalPlatform:\s*1000/);
+assert.match(schema, /pageManagementBase:\s*3000/);
+assert.match(schema, /additionalManagementPlatform:\s*1000/);
 assert.match(schema, /standardRate:\s*1000/);
 assert.match(schema, /bulkRate:\s*900/);
 assert.match(schema, /bulkRateStartsAt:\s*11/);
@@ -29,7 +29,7 @@ assert.match(script, /var youtubeLongForm = \{[\s\S]*enabled: false[\s\S]*videos
 assert.match(script, /videos\.length >= 1 && videos\.length <= 20/);
 assert.match(script, /video\.durationMinutes >= 1 && video\.durationMinutes <= 180/);
 assert.match(script, /hasPrimaryContent = mainContentCount > 0 \|\| youtube\.valid/);
-assert.match(script, /state\.quoteOnly = state\.youtube\.enabled && state\.originalTotal === 0/);
+assert.match(script, /quoteOnly: snapshot\.quoteOnly/);
 assert.match(script, /CUSTOM QUOTE REQUIRED/g);
 assert.match(script, /does not include YouTube long-form video editing/);
 
@@ -50,7 +50,7 @@ assert.match(script, /if \(params\.get\('zpkg'\) !== '1'\) return false/, 'Old l
 
 assert.match(styles, /custom-package-builder__durations\{[^}]*grid-template-columns:repeat\(2/);
 assert.match(styles, /@media\(max-width:700px\)\{[^}]*custom-package-builder__youtube/);
-assert.match(script, /add\('youtube', 'YouTube Long-Form Editing', youtubeDetails\)/);
+assert.match(schema, /add\('youtube', 'YouTube Long-Form Editing', details\)/);
 assert.match(schema, /hasQuoteOnlyService: selection\.youtube\.enabled/);
 
 console.log('Custom package YouTube long-form contract tests: PASS');

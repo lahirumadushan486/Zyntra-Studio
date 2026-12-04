@@ -13,7 +13,7 @@ const quotationSchema = fs.readFileSync('js/quotation-schema.js', 'utf8');
 assert.match(indexHtml, /View \/ Print Quotation/);
 assert.doesNotMatch(indexHtml, /Download Package Image|html2canvas\.min\.js/);
 assert.doesNotMatch(builderScript, /html2canvas|renderQuotationBlob|canvasToBlob|createObjectURL/);
-assert.match(builderScript, /createQuotationSnapshot\(generatedState\)/);
+assert.match(builderScript, /createQuotationSnapshot\(draftSelection\)/);
 assert.match(quotationSchema, /expiryDate: addQuotationDays\(input\.issueDate, 28\)/);
 assert.match(builderScript, /window\.location\.assign\('quotation\.html\?quote='/);
 assert.match(quotationHtml, /YOUR SELECTED SERVICES/);

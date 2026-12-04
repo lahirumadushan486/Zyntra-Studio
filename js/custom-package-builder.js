@@ -2,11 +2,13 @@ import { COUPON_CONFIG } from './coupon-config.js';
 import {
   QUOTATION_PRICING,
   QUOTATION_VERSION,
+  AD_CAMPAIGN_NOTICE,
   addQuotationDays,
   calculateQuotationTotal,
   calculateStaticPostsPrice as calculateSharedStaticPostsPrice,
   createQuotationSnapshot as createSharedQuotationSnapshot,
   createWindowNameEnvelope,
+  getManagementAdvertisingNotice,
   normalizeAndValidateQuotationSnapshot,
   quotationStorageKey
 } from './quotation-schema.js';
@@ -22,6 +24,8 @@ import {
 
   var form = root.querySelector('#custom-package-form');
   var managementToggle = root.querySelector('#custom-management-enabled');
+  var adManagementToggle = root.querySelector('#custom-ad-management-enabled');
+  var adManagementNote = root.querySelector('#custom-ad-management-note');
   var platformsPanel = root.querySelector('#custom-platforms');
   var platformInputs = Array.prototype.slice.call(root.querySelectorAll('input[name="custom-platform"]'));
   var quantityInputs = {
@@ -81,7 +85,6 @@ import {
   var shareStatus = root.querySelector('#custom-package-share-status');
   var draftSelection = null;
   var generatedSelection = null;
-  var generatedTotal = null;
   var isGenerated = false;
   var isDirty = false;
   var isSharing = false;
@@ -258,8 +261,7 @@ import {
         ? 'Submit or share these requirements with Zyntra Studio to receive the final quotation.'
         : 'The package total does not include YouTube long-form video editing. Its final price will be confirmed separately.');
     }
-    if (state.management && state.platforms.length) messages.push('Ad boosting support is included with your selected social media management package. Advertising spend/ad budget is not included and will be discussed separately.');
-    else messages.push('Advertising spend and ad boosting management are not included in this content package.');
+    messages.push(getManagementAdvertisingNotice(state));
     return messages.join(' ');
   }
 
@@ -276,18 +278,17 @@ import {
     var mainContentCount = quantities.posts + quantities.video25 + quantities.video50 + quantities.aiVideo45 + quantities.aiVideo90;
     var youtube = getYoutubeState();
     var hasPrimaryContent = mainContentCount > 0 || youtube.valid;
-    var selection = { quantities: quantities, quantitiesValid: quantitiesValid, platforms: selectedPlatforms, management: management, youtube: youtube, coupon: appliedCoupon ? { code: appliedCoupon.code, amount: appliedCoupon.amount } : null };
-    var originalTotal = calculatePackageTotal(selection);
-    var couponTotalValid = !selection.coupon || originalTotal > selection.coupon.amount;
+    var selection = { quantities: quantities, quantitiesValid: quantitiesValid, platforms: selectedPlatforms, management: management, adCampaignManagement: adManagementToggle.checked, youtube: youtube, coupon: appliedCoupon ? { code: appliedCoupon.code, amount: appliedCoupon.amount } : null };
+    var couponTotalValid = !selection.coupon || calculatePackageTotal(selection) > selection.coupon.amount;
     var valid = quantitiesValid && hasPrimaryContent && (!management || selectedPlatforms.length > 0) && (!youtube.enabled || youtube.valid) && couponTotalValid;
     var message = 'Your package is ready to create.';
     if (!quantitiesValid) message = 'Enter whole-number quantities from 0 to ' + PRICING.maximumQuantity + '.';
     else if (youtube.enabled && !youtube.durationsValid) message = 'Enter a whole-number duration from 1 to 180 minutes for every YouTube video.';
     else if (youtube.enabled && !youtube.editingTypeValid) message = 'Select an editing type for YouTube long-form video editing.';
     else if (!hasPrimaryContent && quantities.stories > 0) message = 'Story videos are an add-on. Add a static post, professional video, AI video or valid YouTube long-form request.';
-    else if (!hasPrimaryContent && management) message = 'Management requires a static post, professional video, AI video or valid YouTube long-form request.';
+    else if (!hasPrimaryContent && (management || selection.adCampaignManagement)) message = 'Management requires a static post, professional video, AI video or valid YouTube long-form request.';
     else if (!hasPrimaryContent) message = 'Choose a static post, professional video, AI video or YouTube long-form editing request to create a package.';
-    else if (management && selectedPlatforms.length === 0) message = 'Select at least one platform for social media management.';
+    else if (management && selectedPlatforms.length === 0) message = 'Select at least one platform for Page Management.';
     else if (!couponTotalValid) message = 'This coupon requires a package total higher than its discount value.';
     selection.valid = valid;
     selection.message = message;
@@ -308,6 +309,7 @@ import {
       quantities: selection.quantities,
       platforms: selection.platforms,
       management: selection.management,
+      adCampaignManagement: selection.adCampaignManagement === true,
       youtube: {
         enabled: selection.youtube.enabled,
         videos: selection.youtube.videos,
@@ -324,6 +326,7 @@ import {
       quantities: selection.quantities,
       platforms: selection.platforms,
       management: selection.management,
+      adCampaignManagement: selection.adCampaignManagement === true,
       youtube: {
         enabled: selection.youtube.enabled,
         videos: selection.youtube.videos,
@@ -334,42 +337,30 @@ import {
   }
 
   function createGeneratedState() {
-    var state = cloneSelection(generatedSelection);
-    state.originalTotal = calculatePackageTotal(generatedSelection);
-    state.total = generatedTotal;
-    state.quoteOnly = state.youtube.enabled && state.originalTotal === 0;
-    return state;
+    var snapshot = currentQuotationSnapshot;
+    return Object.assign({}, snapshot.selection, {
+      services: snapshot.services,
+      originalTotal: snapshot.totals.original,
+      total: snapshot.totals.final,
+      couponDiscount: snapshot.totals.discount,
+      quoteOnly: snapshot.quoteOnly,
+      monthly: snapshot.monthly
+    });
   }
 
-  function buildQuotationServices(state) {
-    var services = [];
-    function add(id, service, details) {
-      services.push({ id: id, service: service, details: details });
-    }
-    if (state.quantities.posts > 0) add('posts', 'Static Posts', state.quantities.posts + (state.quantities.posts === 1 ? ' post' : ' posts'));
-    if (state.quantities.video25 > 0) add('video25', 'Professional Videos', state.quantities.video25 + (state.quantities.video25 === 1 ? ' video' : ' videos') + ' · Up to 25 seconds each');
-    if (state.quantities.video50 > 0) add('video50', 'Professional Videos', state.quantities.video50 + (state.quantities.video50 === 1 ? ' video' : ' videos') + ' · Up to 50 seconds each');
-    if (state.quantities.stories > 0) add('stories', 'Simple Story Videos', state.quantities.stories + (state.quantities.stories === 1 ? ' story video' : ' story videos') + ' · Up to 20 seconds each');
-    if (state.quantities.aiVideo45 > 0) add('aiVideo45', 'AI Videos', state.quantities.aiVideo45 + (state.quantities.aiVideo45 === 1 ? ' video' : ' videos') + ' · Up to 45 seconds each');
-    if (state.quantities.aiVideo90 > 0) add('aiVideo90', 'AI Videos', state.quantities.aiVideo90 + (state.quantities.aiVideo90 === 1 ? ' video' : ' videos') + ' · Up to 1.5 minutes each');
-    if (state.management && state.platforms.length) add('management', 'Social Media Management', 'Platforms: ' + state.platforms.join(', '));
-    if (state.youtube.enabled) {
-      var youtubeDetails = state.youtube.videoCount + (state.youtube.videoCount === 1 ? ' video' : ' videos') +
-        ' · Durations: ' + state.youtube.videos.map(function (video) { return video.durationMinutes + ' min'; }).join(', ') +
-        ' · ' + state.youtube.editingTypeLabel;
-      if (state.youtube.addOns.length) youtubeDetails += ' · Add-ons: ' + state.youtube.addOns.map(function (key) { return YOUTUBE_ADDONS[key]; }).join(', ');
-      add('youtube', 'YouTube Long-Form Editing', youtubeDetails);
-    }
-    return services;
+  function managementServices(state) {
+    return state.services.filter(function (service) {
+      return ['pageManagement', 'adCampaignManagement', 'management'].includes(service.id);
+    });
   }
 
-  function createQuotationSnapshot(state) {
+  function createQuotationSnapshot(selection) {
     var issueDate = datePartsToIso(getColomboDateParts(new Date()));
     return createSharedQuotationSnapshot({
       reference: createQuotationReference(issueDate),
       issueDate: issueDate,
-      selection: cloneSelection(generatedSelection),
-      discountAmount: state.coupon ? state.coupon.amount : 0,
+      selection: selection,
+      discountAmount: selection.coupon ? selection.coupon.amount : 0,
       createdAt: new Date().toISOString()
     });
   }
@@ -380,7 +371,8 @@ import {
       version: QUOTATION_VERSION,
       draft: cloneSelection(draftSelection),
       generated: generatedSelection ? cloneSelection(generatedSelection) : null,
-      total: generatedTotal,
+      total: currentQuotationSnapshot ? currentQuotationSnapshot.totals.final : null,
+      needsUpdate: isDirty,
       quotationReference: currentQuotationSnapshot ? currentQuotationSnapshot.reference : null
     });
   }
@@ -388,17 +380,17 @@ import {
   function createCouponOutputTotals(state) {
     return {
       packageTotal: state.originalTotal,
-      couponDiscount: state.coupon ? state.coupon.amount : 0,
+      couponDiscount: state.couponDiscount,
       finalPackageTotal: state.total
     };
   }
 
   function updateCard(state) {
     var outputTotals = createCouponOutputTotals(state);
-    cardTotalLabel.textContent = state.quoteOnly ? 'YOUTUBE EDITING' : (state.coupon ? 'FINAL PACKAGE TOTAL' : (state.management ? 'MONTHLY PACKAGE TOTAL' : 'PACKAGE TOTAL'));
+    cardTotalLabel.textContent = state.quoteOnly ? 'YOUTUBE EDITING' : (state.couponDiscount ? 'FINAL PACKAGE TOTAL' : (state.monthly ? 'MONTHLY PACKAGE TOTAL' : 'PACKAGE TOTAL'));
     cardTotal.textContent = state.quoteOnly ? 'CUSTOM QUOTE REQUIRED' : formatRupees(outputTotals.finalPackageTotal);
-    cardPriceBreakdown.hidden = !state.coupon;
-    if (state.coupon) {
+    cardPriceBreakdown.hidden = !state.couponDiscount;
+    if (state.couponDiscount) {
       cardOriginalTotal.textContent = formatRupees(outputTotals.packageTotal);
       cardCouponLabel.textContent = 'COUPON DISCOUNT';
       cardCouponDiscount.textContent = '−' + formatRupees(outputTotals.couponDiscount);
@@ -449,19 +441,32 @@ import {
       youtubeItem.append(youtubeTitle, youtubeDetailsList, youtubeQuoteNotice);
       cardItems.appendChild(youtubeItem);
     }
-    cardManagement.hidden = !state.management;
+    cardManagement.replaceChildren();
+    managementServices(state).forEach(function (service) {
+      var row = document.createElement('div');
+      row.className = 'custom-package-card__management';
+      var title = document.createElement('strong');
+      var details = document.createElement('span');
+      title.textContent = service.service;
+      details.textContent = service.details;
+      row.append(title, details);
+      cardManagement.appendChild(row);
+    });
+    cardManagement.hidden = !cardManagement.childElementCount;
   }
 
   function updateDraftState() {
     draftSelection = readDraftSelection();
-    isDirty = isGenerated && selectionKey(draftSelection) !== selectionKey(generatedSelection);
+    isDirty = isGenerated && (isDirty || selectionKey(draftSelection) !== selectionKey(generatedSelection));
 
     validation.textContent = draftSelection.message;
     validation.classList.toggle('is-valid', draftSelection.valid);
-    validation.classList.toggle('is-error', !draftSelection.valid && (draftSelection.quantities.stories > 0 || draftSelection.management || draftSelection.youtube.enabled || !draftSelection.quantitiesValid));
+    validation.classList.toggle('is-error', !draftSelection.valid && (draftSelection.quantities.stories > 0 || draftSelection.management || draftSelection.adCampaignManagement || draftSelection.youtube.enabled || !draftSelection.quantitiesValid));
     createButton.disabled = !draftSelection.valid;
     createButton.textContent = 'Create My Package';
     notice.textContent = getPackageNotice(draftSelection);
+    adManagementNote.textContent = AD_CAMPAIGN_NOTICE;
+    adManagementNote.hidden = !draftSelection.adCampaignManagement;
 
     if (!isGenerated) {
       totalLabel.textContent = 'PACKAGE PRICING';
@@ -647,15 +652,14 @@ import {
     updateDraftState();
     if (!draftSelection.valid) return;
 
+    var snapshot = createQuotationSnapshot(draftSelection);
+    if (!snapshot) return;
     generatedSelection = cloneSelection(draftSelection);
-    generatedTotal = calculatePackageTotal(generatedSelection);
-    var originalTotal = generatedTotal;
-    generatedTotal = originalTotal - (generatedSelection.coupon ? generatedSelection.coupon.amount : 0);
+    currentQuotationSnapshot = snapshot;
     isGenerated = true;
     isDirty = false;
 
     var generatedState = createGeneratedState();
-    currentQuotationSnapshot = createQuotationSnapshot(generatedState);
     persistQuotationSnapshot(currentQuotationSnapshot);
     updateCard(generatedState);
     preparedWhatsappUrl = buildCompanyWhatsAppUrl(buildWhatsAppMessage(generatedState, ''));
@@ -683,6 +687,7 @@ import {
       url.searchParams.set('management', '1');
       url.searchParams.set('platforms', state.platforms.join(','));
     }
+    if (state.adCampaignManagement) url.searchParams.set('adManagement', '1');
     if (state.youtube.enabled) {
       url.searchParams.set('yt', '1');
       url.searchParams.set('ytDurations', state.youtube.videos.map(function (video) { return video.durationMinutes === null ? '' : video.durationMinutes; }).join(','));
@@ -717,6 +722,7 @@ import {
       return allowedPlatforms.includes(platform) && values.indexOf(platform) === index;
     });
     managementToggle.checked = params.get('management') === '1';
+    adManagementToggle.checked = params.get('adManagement') === '1';
     platformsPanel.hidden = !managementToggle.checked;
     platformInputs.forEach(function (input) { input.checked = managementToggle.checked && sharedPlatforms.includes(input.value); });
 
@@ -762,12 +768,14 @@ import {
       Array.isArray(youtube.addOns) && youtube.addOns.every(function (key) { return Object.prototype.hasOwnProperty.call(YOUTUBE_ADDONS, key); });
     var couponSafe = selection.coupon === null || (selection.coupon && validateCouponCode(selection.coupon.code).valid &&
       validateCouponCode(selection.coupon.code).code === selection.coupon.code && validateCouponCode(selection.coupon.code).amount === selection.coupon.amount);
-    return quantitiesAreSafe && platformsAreSafe && youtubeSafe && couponSafe && typeof selection.management === 'boolean';
+    return quantitiesAreSafe && platformsAreSafe && youtubeSafe && couponSafe && typeof selection.management === 'boolean' &&
+      (selection.adCampaignManagement === undefined || typeof selection.adCampaignManagement === 'boolean');
   }
 
   function applySelectionToBuilder(selection) {
     Object.keys(quantityInputs).forEach(function (key) { quantityInputs[key].value = String(selection.quantities[key]); });
     managementToggle.checked = selection.management;
+    adManagementToggle.checked = selection.adCampaignManagement === true;
     platformsPanel.hidden = !selection.management;
     platformInputs.forEach(function (input) { input.checked = selection.management && selection.platforms.includes(input.value); });
     youtubeLongForm.enabled = selection.youtube.enabled;
@@ -788,16 +796,15 @@ import {
 
   function restoreStoredBuilderState() {
     var stored = readSessionJson(BUILDER_STORAGE_KEY);
-    if (!stored || stored.version !== QUOTATION_VERSION || !isSafeStoredSelection(stored.draft)) return false;
+    if (!stored || (stored.version !== QUOTATION_VERSION && stored.version !== 2) || !isSafeStoredSelection(stored.draft)) return false;
     applySelectionToBuilder(stored.draft);
     var snapshot = readPersistedQuotation(stored.quotationReference);
     var storedDiscount = stored.generated && stored.generated.coupon ? stored.generated.coupon.amount : 0;
     if (isSafeStoredSelection(stored.generated) && snapshot && snapshot.totals.discount === storedDiscount &&
         quotationSelectionKey(snapshot.selection) === quotationSelectionKey(stored.generated)) {
       generatedSelection = cloneSelection(stored.generated);
-      var restoredOriginalTotal = calculatePackageTotal(generatedSelection);
-      generatedTotal = restoredOriginalTotal - (generatedSelection.coupon ? generatedSelection.coupon.amount : 0);
       isGenerated = true;
+      isDirty = stored.needsUpdate === true || snapshot.version !== QUOTATION_VERSION;
       currentQuotationSnapshot = snapshot;
       var generatedState = createGeneratedState();
       updateCard(generatedState);
@@ -912,7 +919,6 @@ import {
       'I created a custom package through your website. Please review my quotation.',
       ''
     ];
-    if (state.platforms.length) lines.push('Platforms: ' + state.platforms.join(', '));
     if (state.quantities.posts > 0) lines.push('Static Posts: ' + state.quantities.posts);
     if (state.quantities.video25 > 0) lines.push('Professional Videos up to 25 seconds: ' + state.quantities.video25);
     if (state.quantities.video50 > 0) lines.push('Professional Videos up to 50 seconds: ' + state.quantities.video50);
@@ -926,8 +932,11 @@ import {
       if (state.youtube.addOns.length) youtubeDetails += '; requirements: ' + state.youtube.addOns.map(function (key) { return YOUTUBE_ADDONS[key]; }).join(', ');
       lines.push('YouTube Long-Form Videos: ' + youtubeDetails);
     }
-    if (state.management) lines.push('Social Media Management: Included');
-    if (state.coupon) {
+    managementServices(state).forEach(function (service) {
+      lines.push(service.service, service.details);
+    });
+    if (state.adCampaignManagement) lines.push(AD_CAMPAIGN_NOTICE);
+    if (state.couponDiscount) {
       lines.push('', 'Package Total: ' + formatRupees(outputTotals.packageTotal));
       lines.push('Coupon Discount: −' + formatRupees(outputTotals.couponDiscount));
     }

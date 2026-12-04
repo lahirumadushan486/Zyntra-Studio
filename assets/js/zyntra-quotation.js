@@ -1,5 +1,6 @@
 import {
   LEGACY_QUOTATION_STORAGE_KEY,
+  getManagementAdvertisingNotice,
   normalizeAndValidateQuotationSnapshot,
   quotationStorageKey,
   readWindowNameEnvelope
@@ -61,7 +62,8 @@ import {
     printButton.disabled = true;
   }
 
-  function buildIncludedServices(selection) {
+  function buildIncludedServices(snapshot) {
+    var selection = snapshot.selection;
     var items = [];
     function add(value) { if (!items.includes(value)) items.push(value); }
     if (selection.quantities.video25 > 0) {
@@ -79,7 +81,9 @@ import {
       selection.youtube.addOns.forEach(function (addon) { add(addonLabels[addon]); });
     }
     if (selection.management && selection.platforms.length) {
-      add('Content scheduling'); add('Page maintenance'); add('Ad boosting support');
+      add('Content scheduling'); add('Page maintenance');
+      if (snapshot.notes.adBoostingSupportIncluded) add('Ad boosting support');
+      else add('Uploading');
     }
     return items;
   }
@@ -111,7 +115,7 @@ import {
       servicesBody.appendChild(row);
     });
 
-    var includedItems = buildIncludedServices(snapshot.selection);
+    var includedItems = buildIncludedServices(snapshot);
     if (includedItems.length) {
       var includedList = document.getElementById('quotation-included');
       includedItems.forEach(function (item) {
@@ -133,9 +137,8 @@ import {
       document.getElementById('quotation-coupon-row').hidden = false;
     }
     document.getElementById('quotation-quote-only-notice').hidden = !snapshot.hasQuoteOnlyService;
-    document.getElementById('quotation-advertising-notice').textContent = snapshot.notes.adBoostingSupportIncluded
-      ? 'Ad boosting support is included with your selected social media management package. Advertising spend/ad budget is not included and will be discussed separately.'
-      : 'Advertising spend and ad boosting management are not included in this content package.';
+    document.getElementById('quotation-advertising-notice').textContent =
+      getManagementAdvertisingNotice(snapshot.selection, snapshot.notes.adBoostingSupportIncluded);
 
     if (getColomboToday() > snapshot.expiryDate) document.getElementById('quotation-expired').hidden = false;
     messageElement.hidden = true;

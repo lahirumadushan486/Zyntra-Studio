@@ -21,18 +21,18 @@ assert.doesNotMatch(builderHtml, /id="custom-package-total"[^>]*>\s*Rs\./);
 assert.doesNotMatch(builderHtml, /id="custom-card-total"[^>]*>\s*Rs\./);
 
 // Draft edits validate and mark staleness but never calculate, format, publish, or share prices.
-assert.match(script, /var draftSelection = null;[\s\S]*var generatedSelection = null;[\s\S]*var generatedTotal = null;[\s\S]*var isGenerated = false;[\s\S]*var isDirty = false;/);
+assert.match(script, /var draftSelection = null;[\s\S]*var generatedSelection = null;[\s\S]*var isGenerated = false;[\s\S]*var isDirty = false;/);
 assert.match(draftUpdate, /draftSelection = readDraftSelection\(\)/);
-assert.match(draftUpdate, /isDirty = isGenerated && selectionKey\(draftSelection\) !== selectionKey\(generatedSelection\)/);
+assert.match(draftUpdate, /isDirty = isGenerated && \(isDirty \|\| selectionKey\(draftSelection\) !== selectionKey\(generatedSelection\)\)/);
 assert.doesNotMatch(draftUpdate, /calculatePackageTotal|calculateStaticPostsPrice|calculateAiVideosPrice|formatRupees|updateCard|buildWhatsAppMessage/);
 assert.match(draftUpdate, /Your selections have changed\. Click Create My Package to update your quotation\./);
 assert.match(draftUpdate, /result\.hidden = true;[\s\S]*downloadButton\.disabled = true;[\s\S]*whatsappButton\.disabled = true;/);
 
 // A valid submit snapshots the draft and is the sole caller of the aggregate calculator.
 assert.match(submitHandler, /generatedSelection = cloneSelection\(draftSelection\)/);
-assert.match(submitHandler, /generatedTotal = calculatePackageTotal\(generatedSelection\)/);
+assert.match(submitHandler, /var snapshot = createQuotationSnapshot\(draftSelection\)/);
 assert.match(submitHandler, /updateCard\(generatedState\)/);
-assert.match(submitHandler, /currentQuotationSnapshot = createQuotationSnapshot\(generatedState\)/);
+assert.match(submitHandler, /currentQuotationSnapshot = snapshot/);
 assert.match(submitHandler, /persistQuotationSnapshot\(currentQuotationSnapshot\)/);
 
 // Download and WhatsApp can only use a clean generated snapshot.

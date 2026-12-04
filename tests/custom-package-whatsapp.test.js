@@ -20,31 +20,39 @@ assert.match(helper, /const COMPANY_WHATSAPP_NUMBER = '94706004033'/);
 assert.match(script, /cardWhatsappContact\.textContent = 'Call \/ WhatsApp: ' \+ formatLocalWhatsappNumber\(COMPANY_WHATSAPP_NUMBER\)/);
 assert.doesNotMatch(script, /wa\.me|94706004033|947046004033/, 'The builder must use the shared URL helper');
 const displayTotals = script.match(/function createCouponOutputTotals\(state\) \{[\s\S]*?\n  \}/);
+const managementServices = script.match(/function managementServices\(state\) \{[\s\S]*?\n  \}/);
 const start = script.indexOf('  function buildWhatsAppMessage');
 const end = script.indexOf('  function resetWhatsAppButton', start);
 assert.ok(displayTotals && start >= 0 && end > start, 'WhatsApp message, display totals and URL builders must exist');
 const context = {
+  AD_CAMPAIGN_NOTICE: 'Advertising spend is charged separately. Advertising platforms and campaign scope will be confirmed before work begins.',
   YOUTUBE_ADDONS: { thumbnail: 'Thumbnail Design', subtitles: 'Subtitles', introOutro: 'Intro / Outro', motionGraphics: 'Motion Graphics' },
   formatRupees: (amount) => 'Rs. ' + amount.toLocaleString('en-US'),
   encodeURIComponent
 };
 vm.createContext(context);
-vm.runInContext(`${helper}\n${displayTotals[0]}\n${script.slice(start, end)}`, context);
+vm.runInContext(`${helper}\n${displayTotals[0]}\n${managementServices[0]}\n${script.slice(start, end)}`, context);
 
 const state = {
   platforms: ['Facebook', 'Instagram'],
   quantities: { posts: 20, video25: 1, video50: 0, stories: 0, aiVideo45: 1, aiVideo90: 0 },
   management: true,
+  adCampaignManagement: true,
+  services: [
+    { id: 'pageManagement', service: 'Page Management', details: 'Managed Platforms: Facebook, Instagram' },
+    { id: 'adCampaignManagement', service: 'Ad Campaign Management', details: 'Monthly ad campaign setup, monitoring and audience targeting.' }
+  ],
   youtube: { enabled: false, videoCount: 1, videos: [{ durationMinutes: 1 }], editingTypeLabel: '', addOns: [] },
   quoteOnly: false,
   total: 31500
 };
 const message = context.buildWhatsAppMessage(state, 'https://example.test/quotation');
-assert.match(message, /Platforms: Facebook, Instagram/);
+assert.match(message, /Page Management\nManaged Platforms: Facebook, Instagram/);
 assert.match(message, /Static Posts: 20/);
 assert.match(message, /Professional Videos up to 25 seconds: 1/);
 assert.match(message, /AI Videos up to 45 seconds: 1/);
-assert.match(message, /Social Media Management: Included/);
+assert.match(message, /Ad Campaign Management\nMonthly ad campaign setup/);
+assert.match(message, /Advertising spend is charged separately/);
 assert.match(message, /FINAL PACKAGE TOTAL\nRs\. 31,500/);
 assert.match(message, /Quotation Image: https:\/\/example\.test\/quotation/);
 assert.doesNotMatch(message, /Professional Videos up to 50 seconds|Simple Story Videos|AI Videos up to 1\.5 minutes/);

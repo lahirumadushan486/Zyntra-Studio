@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Zyntra Studio Offers | Creative &amp; Digital Solutions</title>
+<script src="js/theme.js"></script>
 <meta name="description" content="Explore the latest creative service and Facebook management offers from Zyntra Studio.">
 <meta property="og:title" content="Zyntra Studio Offers">
 <meta property="og:description" content="Explore our latest creative service packages, included services and pricing.">
@@ -24,6 +25,7 @@
 <link rel="stylesheet" href="css/cursor-effects.css">
 <link rel="stylesheet" href="css/snowfall.css">
 <link rel="stylesheet" href="assets/css/zyntra-loader.css">
+<link rel="stylesheet" href="css/theme.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -598,10 +600,11 @@
           <fieldset class="custom-package-builder__group custom-package-builder__management">
             <legend>Optional Social Media Management</legend>
             <label class="custom-package-builder__toggle" for="custom-management-enabled">
-              <input type="checkbox" id="custom-management-enabled">
+              <input type="checkbox" id="custom-management-enabled" aria-controls="custom-platforms" aria-describedby="custom-page-management-description">
               <span class="custom-package-builder__toggle-track" aria-hidden="true"><span></span></span>
-              <span>Add Social Media Management</span>
+              <span>Add Page Management</span>
             </label>
+            <p class="custom-package-builder__management-description" id="custom-page-management-description">Content scheduling, uploading and page maintenance.</p>
 
             <div class="custom-package-builder__platforms" id="custom-platforms" hidden>
               <p>Select at least one platform</p>
@@ -627,10 +630,14 @@
                   <span>YouTube</span>
                 </label>
               </div>
-              <ul class="custom-package-builder__included">
-                <li>Content scheduling</li><li>Page maintenance</li><li>Ad boosting support</li>
-              </ul>
             </div>
+            <label class="custom-package-builder__toggle" for="custom-ad-management-enabled">
+              <input type="checkbox" id="custom-ad-management-enabled" aria-describedby="custom-ad-management-description">
+              <span class="custom-package-builder__toggle-track" aria-hidden="true"><span></span></span>
+              <span>Add Ad Campaign Management</span>
+            </label>
+            <p class="custom-package-builder__management-description" id="custom-ad-management-description">Monthly ad campaign setup, monitoring and audience targeting.</p>
+            <p class="custom-package-builder__management-description" id="custom-ad-management-note" hidden></p>
           </fieldset>
 
           <fieldset class="custom-package-builder__group">
@@ -773,7 +780,7 @@
             <h3 id="custom-package-card-title">Your Custom Package</h3>
             <div class="custom-package-card__platforms" id="custom-card-platforms" hidden></div>
             <ul class="custom-package-card__items" id="custom-card-items"></ul>
-            <div class="custom-package-card__management" id="custom-card-management" hidden><strong>Social Media Management</strong><span>Content scheduling · Page maintenance · Ad boosting support</span></div>
+            <div id="custom-card-management" hidden></div>
           </div>
           <footer class="custom-package-card__footer">
             <div class="custom-package-card__price-breakdown" id="custom-card-price-breakdown" hidden>

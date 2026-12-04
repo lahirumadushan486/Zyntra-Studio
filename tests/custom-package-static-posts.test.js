@@ -53,14 +53,14 @@ assert.ok(context.calculateStaticPostsPrice(20) < context.calculateStaticPostsPr
 assert.equal(context.calculateStaticPostsPrice(10), 10000, '11 → 10 removes the additional post');
 assert.equal(context.calculateStaticPostsPrice(11), 10900, 'Posts-only package total');
 assert.equal(context.calculateStaticPostsPrice(11) + context.QUOTATION_PRICING.video25, 12900, 'Posts plus professional video total');
-assert.equal(context.calculateStaticPostsPrice(11) + context.QUOTATION_PRICING.managementFirstPlatform, 17900, 'Posts plus one-platform management total');
+assert.equal(context.calculateStaticPostsPrice(11) + context.QUOTATION_PRICING.pageManagementBase, 13900, 'Posts plus one-platform management total');
 
 assert.match(calculatorSource[0], /if \(count <= standardLimit\) return count \* QUOTATION_PRICING\.staticPosts\.standardRate;/);
 assert.match(calculatorSource[0], /if \(count < QUOTATION_PRICING\.staticPosts\.fullOrderBulkRateStartsAt\)/);
 assert.match(calculatorSource[0], /return count \* QUOTATION_PRICING\.staticPosts\.bulkRate;/);
 assert.match(quotationScript, /quotation-schema\.js/, 'Printable quotation must use the shared pricing and schema module');
-assert.match(shareFunction, /staticPosts: Object\.freeze\(\{ standardRate: 1000, bulkRate: 900, bulkRateStartsAt: 11, fullOrderBulkRateStartsAt: 20 \}\)/, 'Server-side share validation must use the same thresholds and rates');
-assert.match(shareFunction, /if \(quantity < pricing\.staticPosts\.fullOrderBulkRateStartsAt\)[\s\S]*return quantity \* pricing\.staticPosts\.bulkRate;/, 'Server-side share validation must apply the full-order bulk tier');
+assert.match(shareFunction, /calculateQuotationTotal\(\{/, 'Server-side share validation must call the shared pricing function');
+assert.match(shareFunction, /from '\.\.\/\.\.\/\.\.\/js\/quotation-schema\.js'/);
 assert.match(script, /return calculateQuotationTotal\(selection\);/);
 assert.match(script, /\[quantityInputs\.posts, quantityInputs\.aiVideo45, quantityInputs\.aiVideo90\]\.forEach\(addWholeQuantityInputGuards\);/);
 assert.match(html, /Posts 1–10 are Rs\. 1,000 each\. Posts 11–19 add Rs\. 900 each; at 20 or more, every post is Rs\. 900\./);
@@ -68,7 +68,7 @@ assert.match(html, /Posts 1–10 are Rs\. 1,000 each\. Posts 11–19 add Rs\. 90
 // Public calculator and generated/exported card expose only the final package total.
 assert.doesNotMatch(html, /(?:post|posts)[ -]?subtotal/i);
 assert.doesNotMatch(script, /(?:post|posts)[ -]?subtotal/i);
-assert.match(script, /if \(state\.quantities\.posts > 0\) add\('posts'/, 'Quotation snapshot must include selected static posts');
+assert.match(schema, /if \(q\.posts > 0\) add\('posts'/, 'Quotation snapshot must include selected static posts');
 assert.match(script, /quantityInputs\.posts\.value = String\(readSharedInteger\(params, 'posts', 0, PRICING\.maximumQuantity, 0\)\);/, 'Shared post quantity must restore safely');
 
 console.log('Static Posts pricing tests passed.');
