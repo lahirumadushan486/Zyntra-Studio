@@ -8,7 +8,7 @@ const script = fs.readFileSync('js/snowfall.js', 'utf8');
 const styles = fs.readFileSync('css/snowfall.css', 'utf8');
 const home = fs.readFileSync('index.html', 'utf8');
 const offers = fs.readFileSync('offers.html', 'utf8');
-const excludedPages = ['admin-dashboard.html', 'admin-login.html', 'client-login.html', 'client-portal.html', 'client-register.html', 'portal-access.html', 'quotation.html'];
+const excludedPages = ['quotation.html', 'mobile-shoot-quotation.html'];
 
 for (const key of ['enabled', 'desktopParticleLimit', 'mobileParticleLimit', 'minimumSize', 'maximumSize', 'fallSpeed', 'opacity', 'colours', 'excludedRoutes']) {
   assert.match(script, new RegExp(`${key}:`), `Central configuration must contain ${key}`);

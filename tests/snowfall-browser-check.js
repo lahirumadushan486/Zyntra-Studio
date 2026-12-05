@@ -110,8 +110,8 @@ async function run() {
 
   await navigate('quotation.html');
   assert.equal(await evaluate(`document.querySelectorAll('.zyntra-snowfall').length`), 0, 'Printable quotations must not load snowfall');
-  await navigate('portal-access.html');
-  assert.equal(await evaluate(`document.querySelectorAll('.zyntra-snowfall').length`), 0, 'Portal access must not load snowfall');
+  await navigate('mobile-shoot-quotation.html');
+  assert.equal(await evaluate(`document.querySelectorAll('.zyntra-snowfall').length`), 0, 'Printable mobile shoot quotations must not load snowfall');
   assert.deepEqual(errors, [], 'Snowfall checks must not produce runtime errors');
 
   cdp.socket.close();

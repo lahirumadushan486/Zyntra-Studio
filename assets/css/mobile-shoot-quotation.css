@@ -1,0 +1,27 @@
+.mobile-shoot-client dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px;margin:0;padding:13px 15px;border:1px solid var(--line);background:#fbfcfe}
+.mobile-shoot-client dl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;min-width:0}
+.mobile-shoot-client dt{color:var(--muted);font-size:.7rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.mobile-shoot-client dd{margin:0;color:var(--ink);font-size:.8rem;font-weight:600;overflow-wrap:anywhere;white-space:pre-wrap}
+.mobile-shoot-document__status{max-width:70%;font-size:.82rem!important;line-height:1.35!important}
+.mobile-shoot-document .quotation-notes p:first-child{color:var(--muted);font-weight:400}
+.mobile-shoot-document .quotation-notes .mobile-shoot-document__editing{color:var(--ink);font-weight:700}
+@media(max-width:700px){.mobile-shoot-client dl{grid-template-columns:1fr}.mobile-shoot-client dl div{grid-template-columns:1fr;gap:2px}.mobile-shoot-document__status{max-width:none}}
+@page{size:A4 portrait;margin:9mm 11mm}
+@media print{
+  .mobile-shoot-document{font-size:9pt!important}
+  .mobile-shoot-document .quotation-header{padding-bottom:11px}
+  .mobile-shoot-document .quotation-brand img{width:52px;height:52px}
+  .mobile-shoot-document .quotation-heading h1{font-size:1.65rem}
+  .mobile-shoot-document .quotation-meta{padding:11px 0 13px}
+  .mobile-shoot-document .quotation-section{margin-top:13px}
+  .mobile-shoot-document .quotation-services th,.mobile-shoot-document .quotation-services td{padding:7px 9px;font-size:.74rem;line-height:1.35}
+  .mobile-shoot-document .quotation-included ul{gap:2px 20px;padding-top:9px;padding-bottom:9px}
+  .mobile-shoot-document .quotation-total{margin-top:14px;padding:10px 13px;gap:6px}
+  .mobile-shoot-document .quotation-notes{margin-top:11px;padding-top:9px}
+  .mobile-shoot-document .quotation-notes p{margin:3px 0;font-size:.67rem;line-height:1.38}
+  .mobile-shoot-document .quotation-footer{margin-top:13px;padding-top:10px}
+  .mobile-shoot-document .quotation-validity{margin-top:8px;padding-top:7px}
+  .mobile-shoot-client dl{gap:5px 18px;padding:9px 12px}
+  .mobile-shoot-client dl div{break-inside:avoid;page-break-inside:avoid}
+  .mobile-shoot-document .quotation-total{break-inside:avoid;page-break-inside:avoid}
+}

@@ -1,5 +1,9 @@
 # Zyntra Studio portal setup
 
+The website panels have been retired. Former portal URLs now redirect to the
+homepage. The portal setup instructions below are retained for backend
+reference. The public quotation-sharing setup is independent of the panels.
+
 1. In **Supabase Dashboard → Authentication → Users**, create the initial
    administrator Auth user. Create or reset that password through Supabase
    Authentication. Never place a password or service-role key in this website.

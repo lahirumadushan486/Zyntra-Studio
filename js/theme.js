@@ -73,29 +73,10 @@
     if (!config.enabled || document.querySelector('[data-theme-toggle]')) return;
     var button = createToggle();
     var publicHeader = document.querySelector('.header-inner');
-    var topbarActions = document.querySelector('.cp-topbar-actions');
-    var registerHeader = document.querySelector('.client-register-header');
-    var accessHeader = document.querySelector('.portal-access-header');
-    var loginShell = document.querySelector('.cp-login-shell');
 
-    if (publicHeader) {
-      button.classList.add('theme-toggle--header');
-      publicHeader.insertBefore(button, publicHeader.querySelector('.hamburger'));
-    } else if (topbarActions) {
-      button.classList.add('theme-toggle--topbar');
-      topbarActions.insertBefore(button, topbarActions.firstChild);
-    } else if (registerHeader) {
-      button.classList.add('theme-toggle--page-header');
-      registerHeader.insertBefore(button, registerHeader.lastElementChild);
-    } else if (accessHeader) {
-      button.classList.add('theme-toggle--page-header');
-      accessHeader.insertBefore(button, accessHeader.lastElementChild);
-    } else if (loginShell) {
-      button.classList.add('theme-toggle--floating');
-      loginShell.insertBefore(button, loginShell.firstElementChild.nextSibling);
-    } else {
-      return;
-    }
+    if (!publicHeader) return;
+    button.classList.add('theme-toggle--header');
+    publicHeader.insertBefore(button, publicHeader.querySelector('.hamburger'));
     updateToggle(root.getAttribute('data-theme') || 'dark');
   }
 

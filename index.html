@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Zyntra Studio Offers | Creative &amp; Digital Solutions</title>
 <script src="js/theme.js"></script>
+<script>
+  (() => {
+    const redirectLegacyForm = () => {
+      if (location.hash === '#mobile-shoot-form') location.replace('plan-mobile-shoot.html');
+    };
+    redirectLegacyForm();
+    window.addEventListener('hashchange', redirectLegacyForm);
+  })();
+</script>
 <meta name="description" content="Explore the latest creative service and Facebook management offers from Zyntra Studio.">
 <meta property="og:title" content="Zyntra Studio Offers">
 <meta property="og:description" content="Explore our latest creative service packages, included services and pricing.">
@@ -22,6 +31,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="css/package-chat.css">
 <link rel="stylesheet" href="css/custom-package-builder.css">
+<link rel="stylesheet" href="css/mobile-shoot.css">
 <link rel="stylesheet" href="css/cursor-effects.css">
 <link rel="stylesheet" href="css/snowfall.css">
 <link rel="stylesheet" href="assets/css/zyntra-loader.css">
@@ -97,10 +107,6 @@
       <a href="#" class="facebook-link facebook-link--header" data-social-link="facebook" data-nav target="_blank" rel="noopener noreferrer" aria-label="Follow Zyntra Studio on Facebook" title="Follow Zyntra Studio on Facebook">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-9h3l.5-3.5h-3.5V7.2c0-1 .3-1.7 1.8-1.7H17V2.4c-.8-.1-1.8-.2-3-.2-3 0-5.1 1.8-5.1 5.2v2.1H6V13h2.9v9h4.6Z"></path></svg>
         <span class="facebook-link__label">Facebook</span>
-      </a>
-      <a href="/portal" class="nav-portal-button" data-nav aria-label="Open secure Portal access">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>
-        <span>Portal</span>
       </a>
       <a href="index.html#contact" class="btn btn-primary nav-cta" data-nav>Start a Project</a>
     </nav>
@@ -217,28 +223,43 @@
     </div>
   </section>
 
-  <!-- 3. Mobile shooting highlight -->
-  <section class="section shoot-highlight" id="mobile-shooting">
-    <div class="section-inner shoot-grid">
-      <div class="shoot-media reveal">
-        <!-- Replace with images/mobile-shooting.jpg: phone on DJI-style gimbal shooting a product/business scene -->
-        <img src="https://res.cloudinary.com/tqdnopaj/image/upload/v1788956617/Iphone_Filmmaking.jpg" alt="Smartphone mounted on a mobile gimbal filming a business product on location" loading="lazy">
-      </div>
-      <div class="shoot-copy reveal">
-        <p class="eyebrow">On location</p>
-        <h2>Your Location.<br>Our Creative Eye.</h2>
-        <p>We visit your shop, office or business location to shoot your products, services, space and team using a professional mobile production setup.</p>
-        <ul class="check-list">
-          <li>Professional mobile shooting</li>
-          <li>DJI Osmo Mobile 7 or similar professional gimbal setup</li>
-          <li>Product and business footage</li>
-          <li>Vertical social media videos</li>
-          <li>Professional editing</li>
-          <li>Social media publishing support</li>
-          <li>Facebook advertising and boosting support</li>
-          <li>Packages designed according to the client's budget</li>
-        </ul>
-        <a href="https://wa.me/94706004033?text=Hi%20Zyntra%20Studio!%20I%27d%20like%20to%20plan%20a%20content%20shoot." class="btn btn-primary" target="_blank" rel="noopener">Plan a Shoot</a>
+  <!-- 3. Mobile shooting service and public quotation flow -->
+  <section class="section shoot-highlight mobile-shoot" id="mobile-shooting" data-mobile-shoot aria-labelledby="mobile-shoot-title">
+    <div class="section-inner">
+      <div class="mobile-shoot__hero">
+        <div class="shoot-media mobile-shoot__media reveal">
+          <img src="https://res.cloudinary.com/tqdnopaj/image/upload/v1788956617/Iphone_Filmmaking.jpg" alt="Smartphone mounted on a mobile gimbal filming a business product on location" loading="lazy">
+        </div>
+        <div class="shoot-copy mobile-shoot__copy reveal">
+          <p class="eyebrow">ON-LOCATION MOBILE PRODUCTION</p>
+          <h2 id="mobile-shoot-title">Your Location.<br>Our Creative Eye.</h2>
+          <div class="mobile-shoot__package-heading">
+            <div>
+              <h3>5-Hour Mobile Shoot Package</h3>
+              <p class="mobile-shoot__price">Rs. 13,000</p>
+            </div>
+            <span class="mobile-shoot__badge">Colombo Area</span>
+          </div>
+          <p>We visit your business location to capture the photos, video footage, or both that your business needs.</p>
+          <ul class="check-list mobile-shoot__includes">
+            <li>iPhone 17 Pro Max</li>
+            <li>DJI Osmo Mobile 7 Gimbal</li>
+            <li>LED Light Stick × 01</li>
+            <li>Up to 5 Hours of On-Location Shooting</li>
+            <li>Photography, Video Capture, or Both</li>
+            <li>Equipment Setup &amp; Shoot Coordination</li>
+            <li>Travel within the agreed Colombo service area</li>
+          </ul>
+          <p class="mobile-shoot__travel-note">The Rs. 13,000 package covers the agreed Colombo service area. For locations outside Colombo, contact Zyntra Studio to confirm additional travel charges.</p>
+          <p class="mobile-shoot__hint">Final video editing and photo retouching are not included in the shoot package and are quoted separately.</p>
+          <p class="mobile-shoot__hint">Additional shooting time or locations require a separate agreement.</p>
+          <div class="mobile-shoot__hero-actions">
+            <a href="plan-mobile-shoot.html" class="btn btn-primary">Plan My Shoot</a>
+            <button class="btn btn-outline mobile-shoot__share-page" type="button" data-share-page>Share This Page</button>
+            <button class="mobile-shoot__copy-link" type="button" data-copy-page>Copy Link</button>
+          </div>
+          <p class="mobile-shoot__share-status" data-page-share-status role="status" aria-live="polite"></p>
+        </div>
       </div>
     </div>
   </section>
@@ -831,8 +852,8 @@
           <span class="detail-num">02</span>
           <div>
             <h3>On-Location Mobile Shooting</h3>
-            <p>Professional mobile video shoots at your shop, office, event or business location—ideal for social media content, Reels, product promotions and short video advertisements.</p>
-            <p class="detail-includes">Includes: shop/office/site shoots, product shots, service demos, staff footage, behind-the-scenes, DJI Osmo Mobile 7 or similar gimbal, vertical framing, shot-list prep, editing and upload support. Travel charges may apply depending on location. Shooting prices depend on duration, location and project requirements. Advertising budget is separate.</p>
+            <p>On-location photography, video capture or both at your shop, office or business location using the mobile production package described above.</p>
+            <p class="detail-includes">The five-hour package uses an iPhone 17 Pro Max, DJI Osmo Mobile 7 Gimbal and LED Light Stick × 01. Final editing, retouching, additional shooting time, extra locations and outside-Colombo travel are quoted separately.</p>
           </div>
         </article>
 
@@ -1314,11 +1335,6 @@
   </div>
 
   <div class="footer-bottom">
-    <nav class="footer-portal-access" aria-label="Portal Access">
-      <span class="footer-portal-access__title"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>Portal Access</span>
-      <a href="/portal/login">Client Login</a>
-      <a href="/admin/login">Admin Login</a>
-    </nav>
     <p>&copy; <span id="year"></span> Zyntra Studio. All rights reserved.</p>
   </div>
 </footer>
@@ -1331,5 +1347,6 @@
 <script src="js/cursor-effects.js"></script>
 <script src="js/package-chat.js"></script>
 <script type="module" src="js/custom-package-builder.js"></script>
+<script type="module" src="js/mobile-shoot.js"></script>
 </body>
 </html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zyntra Studio Mobile Shoot Quotation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/zyntra-quotation.css">
+  <link rel="stylesheet" href="assets/css/mobile-shoot-quotation.css">
+</head>
+<body>
+  <nav class="quotation-toolbar" aria-label="Quotation actions">
+    <a class="quotation-button quotation-button--secondary" href="plan-mobile-shoot.html">Back to Mobile Shoot Planner</a>
+    <button class="quotation-button quotation-button--primary" id="shoot-quotation-print" type="button" disabled>Print / Save as PDF</button>
+  </nav>
+
+  <main class="quotation-stage">
+    <section class="quotation-message" id="shoot-quotation-message" role="status" aria-live="polite" hidden>
+      <h1>Quotation unavailable</h1>
+      <p id="shoot-quotation-message-text">Generate a mobile shoot quotation before opening this page.</p>
+      <a href="plan-mobile-shoot.html">Return to the Mobile Shoot Planner</a>
+    </section>
+
+    <article class="quotation-document mobile-shoot-document" id="shoot-quotation-document" aria-labelledby="shoot-print-title" hidden>
+      <header class="quotation-header">
+        <div class="quotation-brand">
+          <img id="shoot-quotation-logo" src="assets/images/zyntra-logo.png.png" alt="Zyntra Studio logo" width="84" height="84">
+          <div>
+            <p class="quotation-brand__name">ZYNTRA STUDIO</p>
+            <p class="quotation-brand__tagline">Your Partner in Digital Success.</p>
+          </div>
+        </div>
+        <div class="quotation-heading">
+          <p id="shoot-quotation-kind">SHOOT QUOTATION</p>
+          <h1 id="shoot-print-title">MOBILE SHOOT QUOTATION</h1>
+        </div>
+      </header>
+
+      <section class="quotation-meta" aria-label="Quotation details">
+        <dl>
+          <div><dt>Quotation reference</dt><dd id="shoot-reference"></dd></div>
+          <div><dt>Issue date</dt><dd id="shoot-issued"></dd></div>
+          <div><dt>Valid until</dt><dd id="shoot-expiry"></dd></div>
+        </dl>
+      </section>
+
+      <section class="quotation-section mobile-shoot-client" aria-labelledby="shoot-client-title">
+        <h2 id="shoot-client-title">CLIENT &amp; REQUEST DETAILS</h2>
+        <dl id="shoot-client-details"></dl>
+      </section>
+
+      <section class="quotation-section quotation-services" aria-labelledby="shoot-services-title">
+        <h2 id="shoot-services-title">MOBILE SHOOT SCOPE</h2>
+        <table>
+          <colgroup><col class="quotation-service-column"><col></colgroup>
+          <thead><tr><th>Item</th><th>Details</th></tr></thead>
+          <tbody id="shoot-services"></tbody>
+        </table>
+      </section>
+
+      <section class="quotation-section quotation-included" aria-labelledby="shoot-included-title">
+        <h2 id="shoot-included-title">PACKAGE EQUIPMENT &amp; INCLUSIONS</h2>
+        <ul id="shoot-included"></ul>
+      </section>
+
+      <section class="quotation-total" aria-label="Quotation total and travel status">
+        <div class="quotation-total__row"><p>SHOOT PACKAGE</p><strong id="shoot-package-total">Rs. 13,000</strong></div>
+        <div class="quotation-total__row"><p>TRAVEL STATUS</p><strong class="mobile-shoot-document__status" id="shoot-travel-status"></strong></div>
+        <div class="quotation-total__row quotation-total__row--final"><p>FINAL PAYABLE TOTAL</p><strong id="shoot-final-total"></strong></div>
+      </section>
+
+      <section class="quotation-notes" aria-label="Important quotation notes" id="shoot-notes"></section>
+
+      <footer class="quotation-footer">
+        <p class="quotation-thanks">Thank you for choosing Zyntra Studio.</p>
+        <address>
+          <span>Call / WhatsApp: <a href="tel:+94706004033">070 600 4033</a></span>
+          <span>Email: <a href="mailto:zyntrastudio97@gmail.com">zyntrastudio97@gmail.com</a></span>
+          <span>Web: <a href="https://www.zyntrastudio.lk/">www.zyntrastudio.lk</a></span>
+        </address>
+        <div class="quotation-validity">
+          <p>Quoted prices are valid for 28 days from the quotation date.</p>
+          <p>Quotation validity does not reserve your requested shoot date. Availability must be confirmed separately.</p>
+          <p id="shoot-validity-date"></p>
+        </div>
+      </footer>
+    </article>
+  </main>
+  <script type="module" src="assets/js/mobile-shoot-quotation.js"></script>
+</body>
+</html>

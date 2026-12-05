@@ -1,6 +1,6 @@
 # Christmas snowfall
 
-The public website snowfall is implemented by `js/snowfall.js` and `css/snowfall.css`. It is loaded only by `index.html` and `offers.html`. Admin, client, portal, printable quotation, and exported document pages do not load it.
+The public website snowfall is implemented by `js/snowfall.js` and `css/snowfall.css`. It is loaded only by `index.html`, `offers.html` and `plan-mobile-shoot.html`. Printable quotation and exported document pages do not load it.
 
 ## Disable it after Christmas
 

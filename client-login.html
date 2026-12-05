@@ -2,58 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="robots" content="noindex,nofollow">
-  <title>Client Sign In | Zyntra Studio</title>
-  <script src="js/theme.js"></script>
-  <meta name="description" content="Secure Zyntra Studio client portal sign in.">
-  <link rel="icon" href="data:,">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/client-portal.css">
-  <link rel="stylesheet" href="css/portal-session-timeout.css">
-  <link rel="stylesheet" href="css/theme.css">
+  <meta name="robots" content="noindex,follow">
+  <title>Zyntra Studio</title>
+  <script>location.replace('/');</script>
+  <meta http-equiv="refresh" content="0;url=/">
 </head>
-<body class="client-login-page" data-login-role="client">
-  <main class="cp-login-shell">
-    <a class="cp-brand" href="index.html" aria-label="Zyntra Studio home"><span>ZS</span><strong>Zyntra <i>Studio</i></strong></a>
-    <section class="cp-login-card" aria-labelledby="login-title">
-      <div class="cp-login-header">
-        <div class="cp-login-copy">
-          <p class="cp-eyebrow">Secure client access</p>
-          <h1 id="login-title">Welcome back.</h1>
-          <p>Sign in to review projects, approve drafts and download completed work.</p>
-        </div>
-        <button class="cp-login-share" type="button" data-share-url="https://zyntrastudio.lk/portal/login" data-share-title="Zyntra Studio Client Portal" data-share-text="Use this secure link to access your Zyntra Studio Client Portal." data-tooltip="Share Client Login" aria-label="Share Client Login"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"></path></svg></button>
-      </div>
-      <form id="portal-login-form" class="cp-form" novalidate>
-        <label class="cp-field"><span>Email or Client ID</span><input id="login-identifier" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="name@example.com or ZYN-CLIENT01" maxlength="254" required></label>
-        <label class="cp-field"><span>Password</span><span class="cp-password-field"><input id="login-password" type="password" autocomplete="current-password" minlength="8" maxlength="128" placeholder="Enter your password" required><button id="toggle-password" type="button" aria-label="Show password">Show</button></span></label>
-        <button id="forgot-password" class="cp-text-button" type="button">Forgot Password?</button>
-        <div id="client-login-captcha" class="cp-captcha" aria-label="Security verification"></div>
-        <button id="login-submit" class="cp-button cp-button--primary" type="submit"><span data-button-label>Sign In</span><i class="cp-spinner" aria-hidden="true"></i></button>
-        <p id="login-status" class="cp-form-status" role="status" aria-live="polite"></p>
-        <a id="role-help-link" class="cp-role-help" hidden></a>
-      </form>
-      <form id="password-request-form" class="cp-form" hidden novalidate>
-        <div class="cp-reset-heading"><h2>Reset Your Password</h2><p class="cp-reset-intro">Enter the email address connected to your Zyntra Studio client account. We will send you a secure password reset link.</p></div>
-        <label class="cp-field"><span>Registered email address</span><input id="reset-email" type="email" autocomplete="email" inputmode="email" maxlength="254" required></label>
-        <button id="password-request-submit" class="cp-button cp-button--primary" type="submit">Send Reset Link</button>
-        <button id="password-request-cancel" class="cp-text-button" type="button">Back to Sign In</button>
-        <p id="password-request-status" class="cp-form-status" role="status" aria-live="polite"></p>
-      </form>
-      <a class="cp-back-link" href="index.html">← Back to the Zyntra Studio website</a>
-    </section>
-  </main>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/supabase-config.js"></script>
-  <script src="js/portal-session-timeout.js"></script>
-  <script src="js/client-auth.js"></script>
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
-  <script src="js/captcha.js"></script>
-  <div class="portal-share-toast" data-share-toast role="status" aria-live="polite"></div>
-  <script src="js/login.js"></script>
-  <script src="js/portal-share.js"></script>
-</body>
+<body></body>
 </html>

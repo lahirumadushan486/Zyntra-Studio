@@ -160,7 +160,7 @@ async function run() {
   assert.equal(await desktop.evaluate(`document.documentElement.dataset.theme`), 'light');
   assert.equal(await desktop.evaluate(`document.querySelectorAll('[data-theme-toggle]').length`), 1);
 
-  for (const path of ['portal-access.html', 'client-login.html', 'admin-login.html', 'client-register.html', 'client-portal.html', 'admin-dashboard.html', 'client/reset-password/']) {
+  for (const path of ['plan-mobile-shoot.html']) {
     await desktop.navigate(path);
     await desktop.waitFor(`document.querySelector('[data-theme-toggle]')`);
     const pageState = await desktop.evaluate(`({ theme: document.documentElement.dataset.theme, count: document.querySelectorAll('[data-theme-toggle]').length, overflow: document.documentElement.scrollWidth <= innerWidth })`);
@@ -192,10 +192,10 @@ async function run() {
   await mobile.waitFor(`!document.querySelector('#zyntra-page-loader')`);
   await capture(mobile, '.codex-theme-mobile.png');
 
-  await mobile.navigate('client-portal.html');
+  await mobile.navigate('plan-mobile-shoot.html');
   await mobile.waitFor(`document.querySelector('[data-theme-toggle]')`);
-  const portalMobile = await mobile.evaluate(`(() => { const r = document.querySelector('[data-theme-toggle]').getBoundingClientRect(); return { overflow: document.documentElement.scrollWidth <= innerWidth, visible: r.width >= 40 && r.right <= innerWidth }; })()`);
-  assert.deepEqual(portalMobile, { overflow: true, visible: true });
+  const plannerMobile = await mobile.evaluate(`(() => { const r = document.querySelector('[data-theme-toggle]').getBoundingClientRect(); return { overflow: document.documentElement.scrollWidth <= innerWidth, visible: r.width >= 40 && r.right <= innerWidth }; })()`);
+  assert.deepEqual(plannerMobile, { overflow: true, visible: true });
 
   const disabled = await createPage(cdp, { width: 1200, height: 800, deviceScaleFactor: 1, mobile: false }, `window.ZyntraThemeConfig = { enabled: false };`);
   await disabled.navigate('index.html');
@@ -225,7 +225,7 @@ async function run() {
   assert.deepEqual(meaningfulErrors, [], `Console errors: ${meaningfulErrors.join('; ')}`);
   for (const page of [desktop, mobile, disabled, blockedStorage, reduced]) await cdp.send('Target.closeTarget', { targetId: page.targetId });
   cdp.socket.close();
-  console.log('Theme default, persistence, state, accessibility, responsive, portal, disable and document-isolation checks: PASS');
+  console.log('Theme default, persistence, state, accessibility, responsive, planner, disable and document-isolation checks: PASS');
 }
 
 run().catch((error) => {

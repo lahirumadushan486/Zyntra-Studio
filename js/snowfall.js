@@ -11,7 +11,6 @@
     opacity: Object.freeze({ minimum: 0.12, maximum: 0.42 }),
     colours: Object.freeze(['255,255,255', '220,239,255', '174,220,255']),
     excludedRoutes: Object.freeze([
-      '/admin', '/portal', '/client', 'admin-', 'client-', 'portal-access',
       'quotation', 'quotation-image', 'invoice', '/export', '.pdf'
     ])
   });

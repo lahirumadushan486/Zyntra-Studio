@@ -21,7 +21,7 @@ for (const [name, html] of [['home', home], ['offers', offers]]) {
   assert.equal((html.match(/title="Follow Zyntra Studio on Facebook"/g) || []).length, 2);
   assert.equal((html.match(/target="_blank"/g) || []).filter(Boolean).length >= 2, true);
   assert.equal((html.match(/rel="noopener noreferrer"/g) || []).filter(Boolean).length >= 2, true);
-  assert.match(html, /nav-review-button[\s\S]*facebook-link facebook-link--header[\s\S]*(?:nav-portal-button|nav-cta)/, `${name} header link must stay in the existing action area`);
+  assert.match(html, /nav-review-button[\s\S]*facebook-link facebook-link--header[\s\S]*nav-cta/, `${name} header link must stay in the existing action area`);
   assert.match(html, /footer-brand[\s\S]*facebook-link facebook-link--footer[\s\S]*Follow Zyntra Studio[\s\S]*@zyntrastudio97/, `${name} footer link must stay with contact details`);
 }
 
