@@ -506,6 +506,22 @@ document.addEventListener('DOMContentLoaded', function () {
     return ['Managed platforms: ' + platforms.join(' · '), '', ...features, '', card.querySelector('.package-note').textContent.trim()].join('\n');
   }
 
+  function getLimitedOfferPreviewSummary(card) {
+    var platforms = Array.from(card.querySelectorAll('.package-chat__platform'), function (item) { return item.textContent.trim(); });
+    var features = Array.from(card.querySelectorAll('li'), function (item) { return '- ' + item.textContent.trim(); });
+    return [
+      card.querySelector('[data-offer-discount]').textContent.trim(),
+      'Original price: ' + card.querySelector('[data-offer-original-price]').textContent.trim(),
+      'Offer price: ' + card.querySelector('[data-offer-price]').textContent.trim() + ' / Month',
+      'Managed platforms: ' + platforms.join(' · '),
+      '',
+      'Package includes:',
+      ...features,
+      '',
+      card.querySelector('[data-offer-advertising-note]').textContent.trim()
+    ].join('\n');
+  }
+
   document.querySelectorAll('.pkg-whatsapp').forEach(function (button) {
     button.addEventListener('click', function () {
       var selectedPackage = button.getAttribute('data-package');
@@ -519,6 +535,10 @@ document.addEventListener('DOMContentLoaded', function () {
           return '- ' + item.textContent.trim();
         }) : [];
         message = 'Hi Zyntra Studio! I’m interested in the Starter Trial package (Rs. 8,000 / month).\n\nPackage details:\n' + starterFeatures.join('\n') + '\n\nMy business name is ______. Please send me more information.';
+      }
+      var limitedOffer = button.closest('[data-limited-offer-preview]');
+      if (limitedOffer) {
+        message = 'Hi Zyntra Studio! I’m interested in the Starter Limited Offer — Rs.13,000 / Month.\n\n' + getLimitedOfferPreviewSummary(limitedOffer) + '\n\nMy business name is ______. Please send me more information.';
       }
       var preview = button.closest('[data-starter-preview]');
       if (preview) {
@@ -619,9 +639,15 @@ document.addEventListener('DOMContentLoaded', function () {
       url.search = '';
       url.searchParams.set('package', card.getAttribute('data-package-id'));
       url.hash = 'packages';
+      var packageName = nameNode ? nameNode.textContent.trim() : 'Zyntra Studio package';
+      var packagePrice = priceNode ? priceNode.textContent.trim().replace(/\s+/g, ' ') : '';
+      if (card.hasAttribute('data-limited-offer-preview')) {
+        packageName = 'Starter Limited Offer';
+        packagePrice = 'Rs. 13,000 / Month';
+      }
       return {
-        name: nameNode ? nameNode.textContent.trim() : 'Zyntra Studio package',
-        price: priceNode ? priceNode.textContent.trim().replace(/\s+/g, ' ') : '',
+        name: packageName,
+        price: packagePrice,
         description: descriptionNode ? descriptionNode.textContent.trim() : '',
         features: features,
         id: card.getAttribute('data-package-id'),
@@ -775,6 +801,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var data = getPackageData(activePackage);
       var packageSummary = data.id === 'starter-trial' ? data.features.join('\n') : data.description;
       if (activePackage.hasAttribute('data-starter-preview')) packageSummary = getStarterPreviewSummary(activePackage);
+      if (activePackage.hasAttribute('data-limited-offer-preview')) packageSummary = getLimitedOfferPreviewSummary(activePackage);
       var shareText = 'Zyntra Studio – ' + data.name + '\n\n' + packageSummary + '\nPrice: ' + data.price + '\n\nView full package details:';
       closeSharePopover(true);
       navigator.share({ title: 'Zyntra Studio – ' + data.name, text: shareText, url: data.url }).catch(function (error) {

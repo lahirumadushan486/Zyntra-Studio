@@ -24,9 +24,41 @@ const PACKAGE_CHAT_DATA = [
     active: true
   },
   {
+    id: 'starter-limited-offer',
+    name: 'STARTER PACKAGE',
+    displayName: 'Starter Limited Offer',
+    selectionName: 'Starter - Limited Offer',
+    enquiryName: 'Starter Limited Offer',
+    enquiryPrice: 'Rs.13,000',
+    price: 'Rs. 13,000',
+    originalPrice: 'Rs. 18,000',
+    billingPeriod: 'Month',
+    discount: '27.78% OFF',
+    platforms: ['Facebook', 'Instagram'],
+    badge: 'NEW',
+    offerLabel: 'LIMITED TIME OFFER',
+    theme: 'emerald',
+    accent: '#2fd6a2',
+    shortDescription: 'An affordable monthly package combining creative content, Facebook and Instagram management, and two ad campaigns.',
+    features: [
+      '06 Social Media Posts (Static)',
+      '02 Short Videos ( Up to 30 Seconds Each )',
+      'Advanced Facebook & Instagram Management',
+      '02 Ad Campaigns per Month',
+      'Caption Writing & Content Uploading',
+      'FREE Marketing Consultancy',
+      'FREE Special-Day Posts (e.g. Poya Day)'
+    ],
+    advertisingNote: 'Advertising budget is paid separately by the client.',
+    noteLabel: 'Customisation note',
+    note: 'Need something different? Every package can be customised to suit your business.',
+    active: true
+  },
+  {
     id: 'starter',
     name: 'STARTER PACKAGE',
     displayName: 'Starter',
+    selectionName: 'Existing Starter',
     price: 'Rs. 21,000',
     billingPeriod: 'Month',
     platforms: ['Facebook', 'Instagram'],
@@ -342,10 +374,11 @@ const PACKAGE_CHAT_SERVICE_POLICY = {
       option.dataset.packageId = packageItem.id;
       option.style.setProperty('--package-chat-accent', packageItem.accent);
       const platformLabel = packageItem.platforms ? ', managed platforms: ' + packageItem.platforms.join(' and ') : '';
-      option.setAttribute('aria-label', 'View details for ' + packageItem.displayName + ', ' + packageItem.price + ' per ' + packageItem.billingPeriod + platformLabel);
+      const selectionName = packageItem.selectionName || packageItem.displayName;
+      option.setAttribute('aria-label', 'View details for ' + selectionName + ', ' + packageItem.price + ' per ' + packageItem.billingPeriod + platformLabel);
 
       const optionTop = createElement('span', 'package-chat__option-top');
-      optionTop.appendChild(createElement('strong', '', packageItem.displayName));
+      optionTop.appendChild(createElement('strong', '', selectionName));
       optionTop.appendChild(createElement('em', '', packageItem.badge));
       const optionBottom = createElement('span', 'package-chat__option-bottom');
       const price = createElement('span', 'package-chat__option-price', packageItem.price);
@@ -354,6 +387,7 @@ const PACKAGE_CHAT_SERVICE_POLICY = {
       indicator.appendChild(createSvgIcon('arrow'));
       optionBottom.append(price, indicator);
       option.append(optionTop, optionBottom);
+      if (packageItem.offerLabel) option.classList.add('package-chat__limited-offer-option');
       if (packageItem.platforms) option.appendChild(createPlatformRow(packageItem.platforms));
       if (packageItem === duoPackage) {
         price.prepend(createDuoOriginalPrice('span'));
@@ -393,10 +427,20 @@ const PACKAGE_CHAT_SERVICE_POLICY = {
         createElement('p', 'package-chat__duo-subtitle', duoPackage.subtitle),
         createDuoOriginalPrice('p')
       );
+    } else if (packageItem.offerLabel) {
+      response.classList.add('package-chat__limited-offer-detail');
+      response.append(meta, createElement('span', 'package-chat__offer-label', packageItem.offerLabel), heading,
+        createElement('p', 'package-chat__discount', packageItem.discount));
     } else {
       response.append(meta, heading);
     }
 
+    if (packageItem.originalPrice && packageItem !== duoPackage) {
+      const original = createElement('p', 'package-chat__original-price');
+      original.append(createElement('span', 'sr-only', 'Original price: '),
+        createElement('del', '', packageItem.originalPrice + ' / ' + packageItem.billingPeriod));
+      response.appendChild(original);
+    }
     const price = createElement('p', 'package-chat__detail-price', packageItem.price);
     price.appendChild(createElement('span', '', ' / ' + packageItem.billingPeriod));
     response.appendChild(price);
@@ -553,7 +597,7 @@ const PACKAGE_CHAT_SERVICE_POLICY = {
   }
 
   function managedPackageLines(packageItem) {
-    return [
+    const lines = [
       'Managed platforms: ' + packageItem.platforms.join(' · '),
       '',
       'Package includes:',
@@ -561,13 +605,19 @@ const PACKAGE_CHAT_SERVICE_POLICY = {
       '',
       packageItem.advertisingNote
     ];
+    if (packageItem.originalPrice) {
+      lines.unshift('Offer price: ' + packageItem.price + ' / ' + packageItem.billingPeriod,
+        'Original price: ' + packageItem.originalPrice + ' / ' + packageItem.billingPeriod,
+        packageItem.discount, '');
+    }
+    return lines;
   }
 
   function buildWhatsappUrl(packageItem) {
     const messageLines = [
       'Hello Zyntra Studio,',
       '',
-      'I’m interested in the ' + packageItem.name + ' – ' + packageItem.price + ' / ' + packageItem.billingPeriod + '.',
+      'I’m interested in the ' + (packageItem.enquiryName || packageItem.name) + ' — ' + (packageItem.enquiryPrice || packageItem.price) + ' / ' + packageItem.billingPeriod + '.',
     ];
     if (packageItem.id === 'starter-trial') {
       messageLines.push('', 'Package includes:');
@@ -640,7 +690,31 @@ const PACKAGE_CHAT_SERVICE_POLICY = {
     card.querySelector('.package-note').textContent = starter.advertisingNote;
   }
 
+  function renderStarterLimitedOfferPreview() {
+    const card = document.querySelector('[data-limited-offer-preview]');
+    if (!card) return;
+
+    const offer = PACKAGE_CHAT_DATA.find(function (item) { return item.id === 'starter-limited-offer'; });
+    card.style.setProperty('--package-offer-accent', offer.accent);
+    card.querySelector('[data-offer-badge]').textContent = offer.badge;
+    card.querySelector('[data-offer-label]').textContent = offer.offerLabel;
+    card.querySelector('h3').textContent = offer.name;
+    card.querySelector('[data-offer-discount]').textContent = offer.discount;
+    card.querySelector('[data-offer-original-price]').textContent = offer.originalPrice + ' / ' + offer.billingPeriod;
+    card.querySelector('[data-offer-price]').textContent = offer.price;
+    card.querySelector('[data-offer-period]').textContent = ' / ' + offer.billingPeriod;
+    card.querySelector('.starter-limited-offer__pricing').after(createPlatformRow(offer.platforms));
+    card.querySelector('[data-offer-description]').textContent = offer.shortDescription;
+
+    const features = card.querySelector('ul');
+    offer.features.forEach(function (feature) { features.appendChild(createElement('li', '', feature)); });
+    card.querySelector('[data-offer-advertising-note]').textContent = offer.advertisingNote;
+    card.querySelector('[data-offer-note-label]').textContent = offer.noteLabel;
+    card.querySelector('[data-offer-note]').textContent = offer.note;
+  }
+
   renderStarterPreview();
+  renderStarterLimitedOfferPreview();
   renderGrowthOffer();
 
   function openChat() {

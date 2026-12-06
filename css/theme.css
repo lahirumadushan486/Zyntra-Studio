@@ -476,6 +476,29 @@ html[data-theme="light"] .package-chat__duo-detail .package-chat__duo-highlight 
   }
 }
 
+/* Starter limited offer in light mode. */
+html[data-theme="light"] .starter-limited-offer-card {
+  border-color: rgba(8, 122, 91, .48);
+  background: linear-gradient(150deg, #fff 36%, #e7f8f2);
+  box-shadow: 0 14px 38px rgba(8, 122, 91, .11), inset 0 1px #fff;
+}
+html[data-theme="light"] .starter-limited-offer-card:hover,
+html[data-theme="light"] .starter-limited-offer-card.is-shared-package { border-color: #087a5b; box-shadow: 0 20px 48px rgba(8, 122, 91, .16), inset 0 1px #fff; }
+html[data-theme="light"] .starter-limited-offer__new,
+html[data-theme="light"] .starter-limited-offer__label { color: #066b50; border-color: rgba(8, 122, 91, .35); background: #e4f7f0; }
+html[data-theme="light"] .starter-limited-offer__discount,
+html[data-theme="light"] .starter-limited-offer__customisation strong { color: #087a5b; }
+html[data-theme="light"] .starter-limited-offer__original,
+html[data-theme="light"] .starter-limited-offer__description,
+html[data-theme="light"] .starter-limited-offer__customisation p,
+html[data-theme="light"] .starter-limited-offer-card .package-chat__platforms { color: #425e56; }
+html[data-theme="light"] .starter-limited-offer__advertising-note,
+html[data-theme="light"] .starter-limited-offer__customisation { color: #37584f; border-color: rgba(8, 122, 91, .28); background: rgba(8, 122, 91, .07); }
+html[data-theme="light"] .starter-limited-offer__cta { color: #fff; background: #087a5b; }
+html[data-theme="light"] .package-chat__limited-offer-detail { background: linear-gradient(145deg, #fff, #e8f7f2); }
+html[data-theme="light"] .package-chat__original-price { color: #536d65!important; }
+html[data-theme="light"] .package-chat__limited-offer-detail .package-chat__action--primary { color: #fff; background: #087a5b; }
+
 /* Theme controls and website decoration never become part of printed documents. */
 @media print {
   .theme-toggle,
