@@ -59,7 +59,9 @@ const ENABLE_ZYNTRA_PAGE_LOADER = true;
 
   try {
     loader = document.getElementById("zyntra-page-loader");
-    if (!loader || !ENABLE_ZYNTRA_PAGE_LOADER) {
+    if (!loader || !ENABLE_ZYNTRA_PAGE_LOADER ||
+        (window.location && (window.location.hash || window.location.search)) ||
+        (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
       removeLoader();
       return;
     }
@@ -70,6 +72,7 @@ const ENABLE_ZYNTRA_PAGE_LOADER = true;
         return;
       }
       window.sessionStorage.setItem(sessionKey, "1");
+      if (document.documentElement) document.documentElement.classList.add("cu-intro");
     } catch (storageError) {
       removeLoader();
       return;

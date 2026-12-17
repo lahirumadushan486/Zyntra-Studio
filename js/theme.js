@@ -62,8 +62,18 @@
         '<svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24"><path d="M20.1 15.5A8.4 8.4 0 0 1 8.5 3.9 8.5 8.5 0 1 0 20.1 15.5Z"></path></svg>' +
       '</span>' +
       '<span class="sr-only" data-theme-state></span>';
-    button.addEventListener('click', function () {
+    button.addEventListener('click', function (event) {
       var nextTheme = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      if (event.isTrusted && document.startViewTransition && !root.hasAttribute('data-still') &&
+          window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        var box = button.getBoundingClientRect();
+        root.style.setProperty('--cu-origin', (box.left + box.width / 2) + 'px ' + (box.top + box.height / 2) + 'px');
+        root.classList.add('cu-switching');
+        document.startViewTransition(function () {
+          applyTheme(nextTheme, true);
+        }).finished.finally(function () { root.classList.remove('cu-switching'); });
+        return;
+      }
       applyTheme(nextTheme, true);
     });
     return button;

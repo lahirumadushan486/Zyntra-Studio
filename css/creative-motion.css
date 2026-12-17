@@ -1,0 +1,133 @@
+﻿/* Independent animation properties leave the existing reveal and hover transforms intact. */
+@keyframes cu-wipe { from { clip-path:inset(0 100% 0 0 round 14px) } to { clip-path:inset(0 round 0) } }
+@keyframes cu-line { from { opacity:.15; clip-path:inset(0 0 100%); transform:perspective(700px) translateY(.6em) rotateX(-32deg) } to { clip-path:inset(-8%); transform:none } }
+@keyframes cu-rise { from { translate:0 20px; opacity:.25 } }
+@keyframes cu-breathe { to { scale:1.055 } }
+@keyframes cu-drift { to { translate:-2% -6%; rotate:-2deg } }
+@keyframes cu-spectrum { to { background-position:100% 50% } }
+@keyframes cu-focus { from { clip-path:circle(10%); filter:blur(9px) } to { clip-path:circle(74%); filter:none } }
+@keyframes cu-split { from { clip-path:inset(48% 0) } to { clip-path:inset(0) } }
+@keyframes cu-layers { from { clip-path:polygon(0 0,0 0,0 100%,0 100%) } to { clip-path:polygon(0 0,120% 0,100% 100%,0 100%) } }
+@keyframes cu-sketch { from { stroke-dashoffset:350 } to { stroke-dashoffset:0 } }
+@keyframes cu-scan { to { translate:80px 0 } }
+@keyframes cu-color { from { filter:grayscale(1); scale:1.1 } }
+@keyframes cu-ring { 80%,100% { scale:1.65; opacity:0 } }
+@keyframes cu-pulse { 50% { opacity:.55 } }
+@keyframes cu-track { from { translate:-110% 0 } to { translate:270% 0 } }
+@keyframes cu-flash { from { filter:brightness(.92) } 50% { filter:brightness(1.55) } }
+@keyframes cu-inward { from { scale:3; opacity:0 } 65% { opacity:1 } to { scale:.4; opacity:0 } }
+@keyframes cu-letters { from { letter-spacing:.42em; opacity:0 } }
+@keyframes cu-open { from { clip-path:circle(0 at var(--cu-origin)) } to { clip-path:circle(150vmax at var(--cu-origin)) } }
+@keyframes cu-exit { to { opacity:0; scale:.99 } }
+@keyframes cu-expand { from { clip-path:inset(18% 24% round 30px) } to { clip-path:inset(0 round 24px) } }
+@keyframes cu-icon { 50% { translate:0 -5px; rotate:3deg } }
+@keyframes cu-photo { from { opacity:.35; translate:4% 0 } }
+@keyframes cu-tilt { from { rotate:y 4deg } to { rotate:y -4deg } }
+@keyframes cu-pan { from { object-position:45% 38% } to { object-position:55% 64% } }
+@keyframes cu-highlight { from { box-shadow:0 0 0 4px var(--theme-accent-soft) } }
+@keyframes cu-border { from { border-color:var(--cu-lilac) } to { border-color:var(--tint) } }
+
+.cu-arrows[hidden] { display:none }
+.cu-ring { pointer-events:none; position:fixed; inset:-10px auto auto -10px; z-index:3010; height:20px; width:20px; border-radius:50%; border:1px solid var(--cu-cyan); opacity:.65; transition:translate 100ms ease-out,scale .2s,opacity .2s }
+.cu-ring.cu-hover { scale:1.65; opacity:.42 }
+.cu-intro { --delay:.83s }
+#zyntra-page-loader { pointer-events:none }
+#zyntra-page-loader.zyntra-loader-exit { background:transparent }
+.zyntra-loader-progress::after { width:40%; transform:none; animation:cu-track .75s ease-in-out infinite }
+::highlight(cu-lit) { color:var(--theme-text) }
+@media(prefers-reduced-motion:no-preference) {
+  @view-transition { navigation:auto }
+  ::view-transition-old(root) { animation:cu-exit .22s both }
+  ::view-transition-new(root) { animation:cu-layers .5s var(--cu-ease) both }
+  .cu-switching::view-transition-old(root) { animation:none }
+  .cu-switching::view-transition-new(root) { mix-blend-mode:normal; animation:cu-open .56s var(--cu-ease) both }
+  .theme-toggle__icon { transition:rotate .6s var(--cu-ease) }
+  [data-current-theme=light] .theme-toggle__icon { rotate:1turn }
+  .zyntra-loader-content::before {
+    content:""; position:absolute; width:230px; height:230px; top:-45px; border-radius:50%;
+    background:radial-gradient(circle at 20% 32%,#fff 1px,transparent 2px),radial-gradient(circle at 75% 68%,#779bff 1px,transparent 2px),radial-gradient(circle at 78% 13%,#ad8dff 1px,transparent 2px),radial-gradient(circle at 27% 87%,#6cdaff 1px,transparent 2px),radial-gradient(#315bff77,transparent 68%);
+    animation:cu-inward .8s both; z-index:-1
+  }
+  .zyntra-loader-logo { animation:cu-flash .6s .2s }
+  .zyntra-loader-content::after { content:""; position:absolute; top:0; width:132px; height:132px; background:linear-gradient(115deg,transparent 37%,#fff9,transparent 63%) 160% 0/300% 100%; animation:cu-spectrum .65s .14s reverse }
+  .zyntra-loader-copy { animation:cu-letters .38s .26s both }
+  html:not([data-still]) #home h1 span { display:inline-block; animation:cu-line .88s var(--cu-ease) var(--delay,0s) both }
+  html:not([data-still]) #home h1 .accent { animation:cu-line .88s var(--cu-ease) calc(var(--delay,0s) + .12s) both,cu-spectrum 6s ease-in-out infinite alternate }
+  #home .hero-media { animation:cu-layers 1.1s var(--cu-ease) var(--delay,0s) backwards }
+  #home .hero-sub,#home .hero-actions { animation:cu-rise .8s var(--cu-ease) calc(var(--delay,0s) + .24s) both }
+  .section-head.is-visible h2,.offers-page-header.is-visible h1,.about-copy.is-visible h2,.site-footer:not(.cu-away) .cu-sign { animation:cu-line .85s var(--cu-ease) }
+  .cu-stage img,.portfolio-card.is-visible img,.shoot-media.is-visible img { animation:cu-wipe .8s var(--cu-ease) }
+  .cu-stage[data-scene="1"] img,.shoot-media.is-visible img { animation-name:cu-focus }
+  .cu-stage[data-scene="2"] img { animation-name:cu-split }
+  .cu-stage[data-scene="3"] img,.cu-stage[data-scene="5"] img { animation-name:cu-photo }
+  .cu-stage[data-scene="4"] img { animation:cu-focus .85s steps(12) }
+  .cu-stage[data-scene="6"] img { animation-name:cu-rise }
+  .cu-stage:not([data-scene="3"],[data-scene="4"]) svg path { stroke-dasharray:350; animation:cu-sketch 1.35s var(--cu-ease) }
+  .cu-stage .cu-head { animation:cu-scan 3s linear infinite }
+  .cu-stage[data-scene="4"] path { animation:cu-sketch 5s linear }
+  .cu-stage svg rect,.cu-stage svg circle { animation:cu-rise .65s var(--cu-ease) }
+  .modal-overlay.is-open .modal { animation:cu-expand .4s var(--cu-ease) }
+  .portfolio-card.is-visible h3,.package-card.is-visible .price,.offer-card.is-visible .offer-price,.package-chat__details,.package-chat__platform,.package-chat__package-option,.form-status:not(:empty),.field-error:not(:empty) { animation:cu-rise .52s var(--cu-ease) both }
+  .package-chat__package-option:nth-child(2n),.package-chat__platform:nth-child(2n) { animation-delay:.07s }
+  .package-chat__package-option:nth-child(3n),.package-chat__platform:nth-child(3n) { animation-delay:.14s }
+  .custom-package-builder__quantity button:active,.btn:active { scale:.97 }
+  .custom-package-builder__platform:has(input:checked),.custom-package-builder__coupon-status:not(:empty) { animation:cu-highlight .45s }
+  .starter-limited-offer__discount::before,.announce p::before { animation:cu-pulse 2.3s ease infinite }
+  @keyframes cu-whatsapp { 50% { box-shadow:0 0 0 6px #35d99524 } }
+  .contact-btn-row a[href*="wa.me"] { animation:cu-whatsapp 3s ease infinite }
+  .cu-pin { transform-box:fill-box; transform-origin:center; animation:cu-ring 2.5s infinite }
+  .cu-meridians { animation:cu-drift 14s ease-in-out infinite alternate }
+  .about-media.is-visible img,.personal-portfolio-card.is-visible .personal-portfolio-card__portrait img { animation:cu-color 1.8s var(--cu-ease) }
+  .personal-portfolio-card__badge img { animation:cu-icon 4.5s ease-in-out infinite }
+  .personal-portfolio-card__badge:nth-child(even) img { animation-delay:-2s }
+  .personal-portfolio-card__badge:nth-child(3n) img { animation-delay:-1s }
+  .site-footer a:hover svg { rotate:-9deg; transition:rotate .35s }
+  .cu-sign { transform:perspective(850px) rotateY(calc((var(--sx,50%) - 50%) / 1% * .05deg)) }
+  @media(min-width:960px) {
+    #home .hero-media { transform:perspective(1500px) rotateY(calc(var(--glow-x,0px) / 1px * .045deg)) translate(var(--glow-x,0px),var(--glow-y,0px)) scale(calc(1.07 - .07 * var(--depth,0))); transition:transform .45s ease-out }
+    #home .hero-media img { animation:cu-breathe 16s ease-in-out infinite alternate }
+    .hero-copy { translate:0 calc(var(--depth,0)*62px) }
+    .cu-wave { animation:cu-drift 10s ease-in-out infinite alternate; translate:0 calc(var(--depth,0)*-48px) }
+    #about::before { animation:cu-drift 12s ease-in-out infinite alternate }
+    @supports (animation-timeline:view()) {
+      .about-media img { animation:cu-pan linear both; animation-timeline:view() }
+      .cu-rail .portfolio-card:not(:hover) { animation:cu-tilt linear both; animation-timeline:view(inline) }
+    }
+  }
+  @media(hover:hover) and (pointer:fine) {
+    :is(.portfolio-card,.package-card,.offer-card):hover { transform:perspective(1300px) translateY(-5px) rotateY(calc((var(--sx,50%) - 50%) / 1% * .05deg)) rotateX(calc((50% - var(--sy,50%)) / 1% * .045deg)) }
+    :is(.package-card,.offer-card):hover { animation:cu-border 2.5s ease-in-out infinite alternate }
+    .cu-rail .portfolio-card:hover img { transform:scale(1.055) }
+  }
+  @media(max-width:959px) {
+    #services .service-card.is-visible .service-num { animation:cu-wipe .65s ease }
+    .main-nav.is-open { animation:cu-split .32s var(--cu-ease) }
+  }
+}
+:is(.cu-away,[data-still]) :is(.ticker-track,.reviews-track,.cu-wave,.hero-media img,.hero-heading .accent,.cu-head,.cu-meridians,.cu-pin,.personal-portfolio-card__badge img,.ambient-light,.contact-btn-row a,.process-journey__status,.starter-limited-offer__label),
+:is(.cu-away,[data-still]) .starter-limited-offer__discount::before,[data-still] .announce p::before,
+#about.cu-away::before,[data-still] #about::before { animation-play-state:paused!important }
+[data-still] :is(.zyntra-cursor-effects,.cu-ring) { display:none }
+[data-still] #home .hero-media { transform:none; animation:none }
+[data-still] :is(.hero-copy,.cu-wave) { translate:none }
+@media(prefers-reduced-motion:reduce) {
+  .cu-pause,.cu-ring,#zyntra-page-loader { display:none }
+  .zyntra-loader-progress::after { animation:none }
+}
+
+[data-still] :is(.package-card.is-popular,.offers-preview)::before,
+[data-still] :is(.offer-highlight--growth,.process-journey__status i,.package-chat__business-duo-dot,.package-chat__offer-label,.package-card:hover,.offer-card:hover),
+.cu-away .process-journey__status i { animation-play-state:paused!important }
+[data-still] .cu-stage .cu-head { animation:none }
+@media(prefers-reduced-motion:no-preference) {
+  .cu-stage[data-scene="1"] svg { animation:cu-breathe 1.5s var(--cu-ease) reverse }
+  .cu-stage[data-scene="2"] img { animation:cu-split .75s var(--cu-ease),cu-breathe 5s ease-out forwards }
+  .cu-stage[data-scene="6"] svg rect:last-child { animation:cu-rise .65s .25s var(--cu-ease) both }
+  .cu-stage[data-scene="5"] svg path { animation-delay:.2s }
+  .cu-stage[data-scene="3"] path:first-child { animation:cu-layers .85s var(--cu-ease) }
+  .cu-stage[data-scene="4"] path:nth-child(odd) { animation-direction:reverse }
+  .personal-portfolio-card__badge:nth-child(5) img { animation-delay:-3.2s }
+  .hero-heading { transition:translate .45s ease-out }
+  html:not([data-still]) .hero-heading { translate:calc(var(--glow-x,0px) * -.065) calc(var(--glow-y,0px) * -.065) }
+  .cu-rail .portfolio-card__image { transition:transform .6s var(--cu-ease) }
+}
