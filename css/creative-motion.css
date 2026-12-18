@@ -104,7 +104,7 @@
     .main-nav.is-open { animation:cu-split .32s var(--cu-ease) }
   }
 }
-:is(.cu-away,[data-still]) :is(.ticker-track,.reviews-track,.cu-wave,.hero-media img,.hero-heading .accent,.cu-head,.cu-meridians,.cu-pin,.personal-portfolio-card__badge img,.ambient-light,.contact-btn-row a,.process-journey__status,.starter-limited-offer__label),
+:is(.cu-away,[data-still]) :is(.ticker-track,.cu-wave,.hero-media img,.hero-heading .accent,.cu-head,.cu-meridians,.cu-pin,.personal-portfolio-card__badge img,.ambient-light,.contact-btn-row a,.process-journey__status,.starter-limited-offer__label),
 :is(.cu-away,[data-still]) .starter-limited-offer__discount::before,[data-still] .announce p::before,
 #about.cu-away::before,[data-still] #about::before { animation-play-state:paused!important }
 [data-still] :is(.zyntra-cursor-effects,.cu-ring) { display:none }

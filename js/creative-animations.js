@@ -49,47 +49,6 @@
     decor(hero,'cu-wave','<svg width="100%" height="100%" viewBox="0 0 1440 340" preserveAspectRatio="none"><defs><linearGradient id="cu-ribbon"><stop stop-color="#405eff"/><stop offset=".38" stop-color="#36ceff"/><stop offset=".67" stop-color="#315bff"/><stop offset="1" stop-color="#ba6cff"/></linearGradient></defs><g fill="none" stroke="url(#cu-ribbon)">'+lines+'</g></svg>');
   }
 
-  // Keep one sticky illustration, using the original photos and no duplicate project controls.
-  const services = all('#services .service-card');
-  const grid = one('#services .services-grid');
-  const projects = all('.portfolio-card__image');
-  let stage, current = -1;
-  if (grid && projects.length >= 6) {
-    const wrap = document.createElement('div');
-    wrap.className = 'cu-showcase';
-    grid.before(wrap);
-    stage = decor(wrap,'cu-stage');
-    wrap.append(grid);
-  }
-  const frames = '<path d="M12 34V12H34 M66 12H88V34 M88 66V88H66 M34 88H12V66"/>';
-  const scenes = [
-    frames+'<path d="M17 80Q25 18 80 24"/><circle cx="17" cy="80" r="2"/><circle cx="80" cy="24" r="2"/>',
-    frames+'<circle cx="50" cy="50" r="14"/><path d="M45 50H55M50 45V55"/>',
-    '<path d="M0 15H100M0 85H100" stroke-dasharray="5 3" stroke-width="4"/>',
-    '<path d="M5 73H95M5 80H95M5 87H95" stroke-width="4" stroke-dasharray="14 1 23 2"/><path class="cu-head" d="M9 65V91" stroke="white"/>',
-    Array.from({length:12},(_,i)=>'<path stroke-dasharray="1 5" d="M5 '+(18+i*6)+'h90"/>').join(''),
-    '<rect x="12" y="55" width="76" height="32" rx="4" fill="#090f27aa"/><path d="M20 80L35 65L49 73L64 61L80 72"/><circle cx="35" cy="65" r="2"/>',
-    '<rect x="12" y="22" width="68" height="50" rx="3"/><path d="M12 31H80M17 26H25"/><rect x="65" y="44" width="22" height="38" rx="3" fill="#07133399"/>'
-  ];
-  function showService(index) {
-    if (!stage || index === current || !desktop.matches) return;
-    services[current]?.classList.remove('cu-current');
-    current = index;
-    services[index].classList.add('cu-current');
-    const src = [projects[1],one('.shoot-media img'),projects[4],projects[2],projects[3],projects[0],projects[5]][index];
-    if (!src) return;
-    const image = new Image();
-    image.alt = '';
-    image.src = src.src;
-    stage.dataset.scene = index;
-    stage.innerHTML = '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width=".5">'+scenes[index]+'</svg>';
-    stage.prepend(image);
-  }
-  services.forEach((el,i) => {
-    el.addEventListener('focusin',()=>showService(i));
-    el.addEventListener('pointerenter',()=>showService(i));
-  });
-
   const rail = one('.portfolio-grid');
   if (rail) {
     rail.classList.add('cu-rail');
@@ -157,17 +116,10 @@
   let count = -1, pending = false, previousY = scrollY;
   const ticker = one('.ticker-track');
   const visible = new Set();
-  const tracked = all('.hero,.cu-showcase,.ticker,.about-copy,#about,.site-footer,.personal-portfolio-card,.reviews-viewport,.starter-limited-offer-card,#process');
+  const tracked = all('.hero,.ticker,.about-copy,#about,.site-footer,.personal-portfolio-card,.starter-limited-offer-card,#process');
   function paint() {
     pending = false;
     if (document.hidden) return;
-    if (stage && visible.has(stage.parentNode) && desktop.matches) {
-      const distances = services.map(el=>{
-        const r = el.getBoundingClientRect();
-        return Math.abs(r.top+r.height/2-innerHeight*.5);
-      });
-      showService(distances.indexOf(Math.min(...distances)));
-    }
     if (still()) return;
     if (visible.has(hero) && desktop.matches) {
       const p = clamp(-hero.getBoundingClientRect().top / hero.offsetHeight);

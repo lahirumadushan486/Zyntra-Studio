@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-liquid lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -39,6 +39,15 @@
 <link rel="stylesheet" href="css/creative-theme.css" media="screen">
 <link rel="stylesheet" href="css/creative-motion.css" media="screen">
 <script defer src="js/creative-animations.js"></script>
+<link rel="stylesheet" href="css/zyntra-motion.css" media="screen">
+<script defer src="js/zyntra-motion.js"></script>
+<link rel="stylesheet" href="css/nova.css" media="screen">
+<link rel="stylesheet" href="css/reviews.css" media="screen">
+<script defer src="js/nova.js"></script>
+<link rel="stylesheet" href="css/service-stack.css" media="screen">
+<script defer src="js/service-stack.js"></script>
+<link rel="stylesheet" href="css/mobile-shoot-editorial.css" media="screen">
+<script defer src="js/mobile-shoot-editorial.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -171,49 +180,119 @@
         <h2>Everything your brand needs to be seen, heard and remembered.</h2>
       </div>
 
-      <div class="services-grid">
-        <article class="service-card reveal">
-          <span class="service-num">01</span>
-          <h3>Graphic Design</h3>
-          <p>Social posts, adverts, posters, banners and print-ready artwork that keep your brand consistent and professional.</p>
-          <a href="#services-full" class="text-link service-link" data-nav>See details</a>
-        </article>
-        <article class="service-card reveal">
-          <span class="service-num">02</span>
-          <h3>On-Location Mobile Shooting</h3>
-          <p>Professional mobile video shoots at your shop, office, event or business location—ideal for social media content, Reels, product promotions and short video advertisements.</p>
-          <a href="#services-full" class="text-link service-link" data-nav>See details</a>
-        </article>
-        <article class="service-card reveal">
-          <span class="service-num">03</span>
-          <h3>Creative Production</h3>
-          <p>Complete on-location creative production for video advertisements, corporate events, product shoots and professional photoshoots.</p>
-          <a href="#creative-production" class="text-link service-link" data-nav>See details</a>
-        </article>
-        <article class="service-card reveal">
-          <span class="service-num">04</span>
-          <h3>Video Editing</h3>
-          <p>Reels, promos and long-form videos edited with clean pacing, colour correction and captions ready for social media.</p>
-          <a href="#services-full" class="text-link service-link" data-nav>See details</a>
-        </article>
-        <article class="service-card reveal">
-          <span class="service-num">05</span>
-          <h3>AI Content Creation</h3>
-          <p>AI-assisted visuals and video concepts for ideas that are difficult or expensive to shoot with a traditional crew.</p>
-          <a href="#services-full" class="text-link service-link" data-nav>See details</a>
-        </article>
-        <article class="service-card reveal">
-          <span class="service-num">06</span>
-          <h3>Social Media Management</h3>
-          <p>Monthly content planning, scheduling and page management so your brand stays active and consistent online.</p>
-          <a href="#services-full" class="text-link service-link" data-nav>See details</a>
-        </article>
-        <article class="service-card reveal">
-          <span class="service-num">07</span>
-          <h3>Website Design &amp; Development</h3>
-          <p>Responsive business and portfolio websites with WhatsApp integration and a clean, mobile-friendly structure.</p>
-          <a href="#services-full" class="text-link service-link" data-nav>See details</a>
-        </article>
+      <div class="service-stack">
+        <div class="service-stack__row">
+          <div class="service-stack__surface">
+            <span class="service-stack__word" aria-hidden="true"><span>CREATIVE</span></span>
+            <article class="service-stack__card">
+              <div class="service-stack__content">
+                <h3>Graphic Design</h3>
+                <p>Social posts, adverts, posters, banners and print-ready artwork that keep your brand consistent and professional.</p>
+                <div class="service-stack__footer">
+                  <a href="#services-full" class="text-link service-link" data-nav>See details<span class="service-stack__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
+                  <span class="service-stack__number">01</span>
+                </div>
+              </div>
+            </article>
+            <span class="service-stack__word service-stack__word--end" aria-hidden="true"><span>SOLUTIONS</span></span>
+          </div>
+        </div>
+        <div class="service-stack__row">
+          <div class="service-stack__surface">
+            <span class="service-stack__word" aria-hidden="true"><span>CREATIVE</span></span>
+            <article class="service-stack__card">
+              <div class="service-stack__content">
+                <h3>On-Location Mobile Shooting</h3>
+                <p>Professional mobile video shoots at your shop, office, event or business location—ideal for social media content, Reels, product promotions and short video advertisements.</p>
+                <div class="service-stack__footer">
+                  <a href="#services-full" class="text-link service-link" data-nav>See details<span class="service-stack__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
+                  <span class="service-stack__number">02</span>
+                </div>
+              </div>
+            </article>
+            <span class="service-stack__word service-stack__word--end" aria-hidden="true"><span>SOLUTIONS</span></span>
+          </div>
+        </div>
+        <div class="service-stack__row">
+          <div class="service-stack__surface">
+            <span class="service-stack__word" aria-hidden="true"><span>CREATIVE</span></span>
+            <article class="service-stack__card">
+              <div class="service-stack__content">
+                <h3>Creative Production</h3>
+                <p>Complete on-location creative production for video advertisements, corporate events, product shoots and professional photoshoots.</p>
+                <div class="service-stack__footer">
+                  <a href="#creative-production" class="text-link service-link" data-nav>See details<span class="service-stack__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
+                  <span class="service-stack__number">03</span>
+                </div>
+              </div>
+            </article>
+            <span class="service-stack__word service-stack__word--end" aria-hidden="true"><span>SOLUTIONS</span></span>
+          </div>
+        </div>
+        <div class="service-stack__row">
+          <div class="service-stack__surface">
+            <span class="service-stack__word" aria-hidden="true"><span>CREATIVE</span></span>
+            <article class="service-stack__card">
+              <div class="service-stack__content">
+                <h3>Video Editing</h3>
+                <p>Reels, promos and long-form videos edited with clean pacing, colour correction and captions ready for social media.</p>
+                <div class="service-stack__footer">
+                  <a href="#services-full" class="text-link service-link" data-nav>See details<span class="service-stack__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
+                  <span class="service-stack__number">04</span>
+                </div>
+              </div>
+            </article>
+            <span class="service-stack__word service-stack__word--end" aria-hidden="true"><span>SOLUTIONS</span></span>
+          </div>
+        </div>
+        <div class="service-stack__row">
+          <div class="service-stack__surface">
+            <span class="service-stack__word" aria-hidden="true"><span>CREATIVE</span></span>
+            <article class="service-stack__card">
+              <div class="service-stack__content">
+                <h3>AI Content Creation</h3>
+                <p>AI-assisted visuals and video concepts for ideas that are difficult or expensive to shoot with a traditional crew.</p>
+                <div class="service-stack__footer">
+                  <a href="#services-full" class="text-link service-link" data-nav>See details<span class="service-stack__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
+                  <span class="service-stack__number">05</span>
+                </div>
+              </div>
+            </article>
+            <span class="service-stack__word service-stack__word--end" aria-hidden="true"><span>SOLUTIONS</span></span>
+          </div>
+        </div>
+        <div class="service-stack__row">
+          <div class="service-stack__surface">
+            <span class="service-stack__word" aria-hidden="true"><span>CREATIVE</span></span>
+            <article class="service-stack__card">
+              <div class="service-stack__content">
+                <h3>Social Media Management</h3>
+                <p>Monthly content planning, scheduling and page management so your brand stays active and consistent online.</p>
+                <div class="service-stack__footer">
+                  <a href="#services-full" class="text-link service-link" data-nav>See details<span class="service-stack__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
+                  <span class="service-stack__number">06</span>
+                </div>
+              </div>
+            </article>
+            <span class="service-stack__word service-stack__word--end" aria-hidden="true"><span>SOLUTIONS</span></span>
+          </div>
+        </div>
+        <div class="service-stack__row">
+          <div class="service-stack__surface">
+            <span class="service-stack__word" aria-hidden="true"><span>CREATIVE</span></span>
+            <article class="service-stack__card">
+              <div class="service-stack__content">
+                <h3>Website Design &amp; Development</h3>
+                <p>Responsive business and portfolio websites with WhatsApp integration and a clean, mobile-friendly structure.</p>
+                <div class="service-stack__footer">
+                  <a href="#services-full" class="text-link service-link" data-nav>See details<span class="service-stack__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
+                  <span class="service-stack__number">07</span>
+                </div>
+              </div>
+            </article>
+            <span class="service-stack__word service-stack__word--end" aria-hidden="true"><span>SOLUTIONS</span></span>
+          </div>
+        </div>
       </div>
 
       <div class="custom-service-cta reveal">
@@ -227,41 +306,71 @@
   </section>
 
   <!-- 3. Mobile shooting service and public quotation flow -->
-  <section class="section shoot-highlight mobile-shoot" id="mobile-shooting" data-mobile-shoot aria-labelledby="mobile-shoot-title">
+  <section class="section shoot-editorial" id="mobile-shooting" data-mobile-shoot aria-labelledby="mobile-shoot-title">
     <div class="section-inner">
-      <div class="mobile-shoot__hero">
-        <div class="shoot-media mobile-shoot__media reveal">
-          <img src="https://res.cloudinary.com/tqdnopaj/image/upload/v1788956617/Iphone_Filmmaking.jpg" alt="Smartphone mounted on a mobile gimbal filming a business product on location" loading="lazy">
+      <svg class="shoot-editorial__symbols" aria-hidden="true" focusable="false">
+        <symbol id="shoot-editorial-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 5h4m-3 14h2"/></symbol>
+        <symbol id="shoot-editorial-gimbal" viewBox="0 0 24 24"><rect x="3" y="3" width="14" height="8" rx="2"/><path d="M17 7h3v7h-8"/><rect x="9" y="12" width="4" height="9" rx="1"/></symbol>
+        <symbol id="shoot-editorial-light" viewBox="0 0 24 24"><path d="M4 18 15 7l3 3L7 21Zm12-15V1m4 5h3m-4 10 2 2M7 8 5 6"/></symbol>
+        <symbol id="shoot-editorial-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+        <symbol id="shoot-editorial-camera" viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3Z"/><circle cx="12" cy="13" r="3"/></symbol>
+        <symbol id="shoot-editorial-setup" viewBox="0 0 24 24"><path d="M12 3v18M5 8h14m-7 4-7 9m7-9 7 9"/><circle cx="12" cy="5" r="2"/></symbol>
+        <symbol id="shoot-editorial-location" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+      </svg>
+      <div class="shoot-editorial__layout">
+        <div class="shoot-editorial__intro">
+          <p class="shoot-editorial__label" data-shoot-reveal>On-location shooting</p>
+          <h2 id="mobile-shoot-title">
+            <span class="shoot-editorial__mask"><span data-shoot-reveal>Your Location.</span></span>
+            <span class="shoot-editorial__mask"><span data-shoot-reveal>Our Creative Eye.</span></span>
+          </h2>
+          <p class="shoot-editorial__description" data-shoot-reveal>We visit your business location to capture the photos, video footage, or both that your business needs.</p>
         </div>
-        <div class="shoot-copy mobile-shoot__copy reveal">
-          <p class="eyebrow">ON-LOCATION MOBILE PRODUCTION</p>
-          <h2 id="mobile-shoot-title">Your Location.<br>Our Creative Eye.</h2>
-          <div class="mobile-shoot__package-heading">
-            <div>
-              <h3>5-Hour Mobile Shoot Package</h3>
-              <p class="mobile-shoot__price">Rs. 13,000</p>
-            </div>
-            <span class="mobile-shoot__badge">Colombo Area</span>
+        <figure class="shoot-editorial__visual">
+          <div class="shoot-editorial__frame" data-shoot-reveal>
+            <img src="https://res.cloudinary.com/tqdnopaj/image/upload/v1788956617/Iphone_Filmmaking.jpg" alt="Smartphone mounted on a mobile gimbal filming a business product on location" loading="lazy">
           </div>
-          <p>We visit your business location to capture the photos, video footage, or both that your business needs.</p>
-          <ul class="check-list mobile-shoot__includes">
-            <li>iPhone 17 Pro Max</li>
-            <li>DJI Osmo Mobile 7 Gimbal</li>
-            <li>LED Light Stick × 01</li>
-            <li>Up to 5 Hours of On-Location Shooting</li>
-            <li>Photography, Video Capture, or Both</li>
-            <li>Equipment Setup &amp; Shoot Coordination</li>
-            <li>Travel within the agreed Colombo service area</li>
+          <ul class="shoot-editorial__callouts" aria-hidden="true">
+            <li data-shoot-reveal><div><svg><use href="#shoot-editorial-phone"/></svg><span>iPhone 17 Pro Max</span></div></li>
+            <li data-shoot-reveal><div><svg><use href="#shoot-editorial-gimbal"/></svg><span>DJI Osmo Mobile 7 Gimbal</span></div></li>
+            <li data-shoot-reveal><div><svg><use href="#shoot-editorial-clock"/></svg><span>5-Hour Shooting Session</span></div></li>
+            <li data-shoot-reveal><div><svg><use href="#shoot-editorial-camera"/></svg><span>Photography &amp; Video Capture</span></div></li>
           </ul>
-          <p class="mobile-shoot__travel-note">The Rs. 13,000 package covers the agreed Colombo service area. For locations outside Colombo, contact Zyntra Studio to confirm additional travel charges.</p>
-          <p class="mobile-shoot__hint">Final video editing and photo retouching are not included in the shoot package and are quoted separately.</p>
-          <p class="mobile-shoot__hint">Additional shooting time or locations require a separate agreement.</p>
-          <div class="mobile-shoot__hero-actions">
-            <a href="plan-mobile-shoot.html" class="btn btn-primary">Plan My Shoot</a>
-            <button class="btn btn-outline mobile-shoot__share-page" type="button" data-share-page>Share This Page</button>
-            <button class="mobile-shoot__copy-link" type="button" data-copy-page>Copy Link</button>
+        </figure>
+        <div class="shoot-editorial__offer" data-shoot-reveal>
+          <h3>5-Hour Mobile Shoot Package</h3>
+          <div class="shoot-editorial__offer-meta">
+            <p class="shoot-editorial__price">Rs. 13,000</p>
+            <span class="shoot-editorial__badge">Colombo Area</span>
           </div>
-          <p class="mobile-shoot__share-status" data-page-share-status role="status" aria-live="polite"></p>
+        </div>
+        <div class="shoot-editorial__features">
+          <h3>Package Inclusions</h3>
+          <ul>
+            <li data-shoot-reveal><svg aria-hidden="true"><use href="#shoot-editorial-phone"/></svg><span>iPhone 17 Pro Max</span></li>
+            <li data-shoot-reveal><svg aria-hidden="true"><use href="#shoot-editorial-gimbal"/></svg><span>DJI Osmo Mobile 7 Gimbal</span></li>
+            <li data-shoot-reveal><svg aria-hidden="true"><use href="#shoot-editorial-light"/></svg><span>LED Light Stick × 01</span></li>
+            <li data-shoot-reveal><svg aria-hidden="true"><use href="#shoot-editorial-clock"/></svg><span>Up to 5 Hours of On-Location Shooting</span></li>
+            <li data-shoot-reveal><svg aria-hidden="true"><use href="#shoot-editorial-camera"/></svg><span>Photography, Video Capture, or Both</span></li>
+            <li data-shoot-reveal><svg aria-hidden="true"><use href="#shoot-editorial-setup"/></svg><span>Equipment Setup &amp; Shoot Coordination</span></li>
+            <li data-shoot-reveal><svg aria-hidden="true"><use href="#shoot-editorial-location"/></svg><span>Travel within the agreed Colombo service area</span></li>
+          </ul>
+        </div>
+        <div class="shoot-editorial__terms">
+          <p>The Rs. 13,000 package covers the agreed Colombo service area. For locations outside Colombo, contact Zyntra Studio to confirm additional travel charges.</p>
+          <p>Final video editing and photo retouching are not included in the shoot package and are quoted separately.</p>
+          <p>Additional shooting time or locations require a separate agreement.</p>
+        </div>
+        <div class="shoot-editorial__actions" data-shoot-reveal>
+          <div class="shoot-editorial__buttons">
+            <a href="plan-mobile-shoot.html" class="shoot-editorial__button shoot-editorial__button--primary">
+              Plan My Shoot
+              <span class="shoot-editorial__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+            </a>
+            <button class="shoot-editorial__button" type="button" data-share-page>Share This Page</button>
+            <button class="shoot-editorial__button" type="button" data-copy-page>Copy Link</button>
+          </div>
+          <p class="shoot-editorial__status" data-page-share-status role="status" aria-live="polite"></p>
         </div>
       </div>
     </div>
@@ -1091,23 +1200,43 @@
   <!-- 9. Client reviews -->
   <section class="section reviews-section" id="reviews" aria-labelledby="reviews-title">
     <div class="section-inner reviews-section__inner">
-      <div class="reviews-heading reveal">
+      <div class="reviews-heading">
         <p class="eyebrow">CLIENT REVIEWS</p>
-        <h2 id="reviews-title">What Our Clients Say</h2>
+        <div class="reviews-heading__mask"><h2 id="reviews-title">What Our Clients Say</h2></div>
         <p>Real feedback from clients who have worked with Zyntra Studio.</p>
       </div>
 
-      <div class="reviews-viewport reveal" id="reviews-viewport" tabindex="0" aria-label="Customer reviews. This row moves automatically; focus or touch it to pause.">
-        <div class="reviews-track" id="reviews-track"></div>
+      <div class="reviews-layout">
+        <aside class="reviews-rating" aria-label="Customer rating summary">
+          <p class="reviews-rating__label">Average Rating</p>
+          <p class="reviews-rating__score" hidden><strong id="reviews-average"></strong><span> / 5</span></p>
+          <div class="review-card__stars reviews-rating__stars" id="reviews-average-stars" aria-hidden="true"></div>
+          <p class="reviews-rating__count" id="reviews-count" role="status">Loading reviews…</p>
+        </aside>
+        <div class="reviews-carousel" role="region" aria-roledescription="carousel" aria-label="Customer reviews">
+          <div class="reviews-viewport" id="reviews-viewport">
+            <div class="reviews-track" id="reviews-track"></div>
+          </div>
+          <p class="reviews-empty" id="reviews-empty" hidden></p>
+          <div class="reviews-controls" hidden>
+            <button type="button" id="reviews-pause" aria-controls="reviews-track">Pause autoplay</button>
+            <button type="button" id="reviews-prev" aria-label="Previous review" aria-controls="reviews-track"><span aria-hidden="true">←</span></button>
+            <button type="button" id="reviews-next" aria-label="Next review" aria-controls="reviews-track"><span aria-hidden="true">→</span></button>
+          </div>
+        </div>
       </div>
 
       <!-- REVIEW SHARE LINK START -->
-      <div class="reviews-action reveal">
-        <button class="btn btn-primary" id="add-review-button" type="button">Add Your Review</button>
-        <button class="btn btn-outline review-share-button" id="share-review-button" type="button">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"></path></svg>
-          <span>Share Review Link</span>
-        </button>
+      <div class="reviews-cta">
+        <h3>Share Your Experience</h3>
+        <p>We would love to hear your feedback about Zyntra Studio.</p>
+        <div class="reviews-action">
+          <button class="btn btn-primary" id="add-review-button" type="button">Add Your Review</button>
+          <button class="btn btn-outline review-share-button" id="share-review-button" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"></path></svg>
+            <span>Share Review Link</span>
+          </button>
+        </div>
       </div>
       <!-- REVIEW SHARE LINK END -->
     </div>
