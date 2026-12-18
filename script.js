@@ -283,7 +283,8 @@ document.addEventListener('DOMContentLoaded', function () {
       var href = link.getAttribute('href') || '';
       var hashIndex = href.indexOf('#');
       var linkSection = hashIndex >= 0 ? href.slice(hashIndex + 1) : '';
-      var active = activeId === 'offers' ? href === 'offers.html' : linkSection === activeId;
+      var active = activeId === 'offers' ? href === 'offers.html' :
+        activeId === 'packages' ? href === 'packages.html' || linkSection === activeId : linkSection === activeId;
       link.classList.toggle('is-active', active);
       if (active) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
@@ -385,68 +386,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  var filterButtons = document.querySelectorAll('.filter-btn');
-  var portfolioCards = document.querySelectorAll('.portfolio-card');
-
-  function selectPortfolioCard(selectedCard) {
-    portfolioCards.forEach(function (card) {
-      card.classList.toggle('is-selected', card === selectedCard);
-    });
-  }
-
-  portfolioCards.forEach(function (card) {
-    card.addEventListener('click', function () { selectPortfolioCard(card); });
-
-    if (!isReduced && !isTouch && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      card.addEventListener('pointermove', function (event) {
-        var bounds = card.getBoundingClientRect();
-        card.style.setProperty('--mouse-x', event.clientX - bounds.left + 'px');
-        card.style.setProperty('--mouse-y', event.clientY - bounds.top + 'px');
-        card.classList.add('is-pointer-active');
-      }, { passive: true });
-      card.addEventListener('pointerleave', function () {
-        card.classList.remove('is-pointer-active');
-      }, { passive: true });
-    }
-  });
-
-  document.addEventListener('click', function (event) {
-    if (!event.target.closest('.portfolio-card')) selectPortfolioCard(null);
-  });
-
-  filterButtons.forEach(function (button) {
-    button.addEventListener('click', function () {
-      var filter = button.getAttribute('data-filter');
-      filterButtons.forEach(function (item) {
-        item.classList.toggle('is-active', item === button);
-        item.setAttribute('aria-selected', String(item === button));
-      });
-      portfolioCards.forEach(function (card) {
-        var visible = filter === 'all' || card.getAttribute('data-category') === filter;
-        if (card._portfolioFilterTimer) window.clearTimeout(card._portfolioFilterTimer);
-        if (isReduced || !card.animate) {
-          card.classList.toggle('is-hidden', !visible);
-          return;
-        }
-        if (visible) {
-          card.classList.remove('is-hidden');
-          card.animate([
-            { opacity: 0, transform: 'translateY(6px)' },
-            { opacity: 1, transform: 'translateY(0)' }
-          ], { duration: 180, easing: 'ease-out' });
-        } else if (!card.classList.contains('is-hidden')) {
-          card.animate([
-            { opacity: 1, transform: 'translateY(0)' },
-            { opacity: 0, transform: 'translateY(-4px)' }
-          ], { duration: 150, easing: 'ease-in' });
-          card._portfolioFilterTimer = window.setTimeout(function () {
-            card.classList.add('is-hidden');
-          }, 150);
-        }
-      });
-    });
-  });
-
   var modalOverlay = document.getElementById('modal-overlay');
   var modalClose = document.getElementById('modal-close');
   var modalImage = document.getElementById('modal-img');
@@ -480,8 +419,8 @@ document.addEventListener('DOMContentLoaded', function () {
     }, isReduced ? 0 : 280);
   }
 
-  document.querySelectorAll('[data-modal-open]').forEach(function (trigger) {
-    trigger.addEventListener('click', function () { openModal(trigger.closest('.portfolio-card')); });
+  document.querySelectorAll('#our-work [data-modal-open], #our-work [data-project-image]').forEach(function (trigger) {
+    trigger.addEventListener('click', function () { openModal(trigger.closest('.work-project')); });
   });
   if (modalClose) modalClose.addEventListener('click', closeModal);
   if (modalOverlay) modalOverlay.addEventListener('click', function (event) { if (event.target === modalOverlay) closeModal(); });
@@ -512,7 +451,7 @@ document.addEventListener('DOMContentLoaded', function () {
     return [
       card.querySelector('[data-offer-discount]').textContent.trim(),
       'Original price: ' + card.querySelector('[data-offer-original-price]').textContent.trim(),
-      'Offer price: ' + card.querySelector('[data-offer-price]').textContent.trim() + ' / Month',
+      'Offer price: ' + card.querySelector('.price').textContent.trim(),
       'Managed platforms: ' + platforms.join(' · '),
       '',
       'Package includes:',
@@ -534,11 +473,13 @@ document.addEventListener('DOMContentLoaded', function () {
         var starterFeatures = starterCard ? Array.prototype.map.call(starterCard.querySelectorAll('li'), function (item) {
           return '- ' + item.textContent.trim();
         }) : [];
-        message = 'Hi Zyntra Studio! I’m interested in the Starter Trial package (Rs. 8,000 / month).\n\nPackage details:\n' + starterFeatures.join('\n') + '\n\nMy business name is ______. Please send me more information.';
+        message = 'Hi Zyntra Studio! I’m interested in the Starter Trial package' + priceLabel + '.\n\nPackage details:\n' + starterFeatures.join('\n') + '\n\nMy business name is ______. Please send me more information.';
       }
       var limitedOffer = button.closest('[data-limited-offer-preview]');
       if (limitedOffer) {
-        message = 'Hi Zyntra Studio! I’m interested in the Starter Limited Offer — Rs.13,000 / Month.\n\n' + getLimitedOfferPreviewSummary(limitedOffer) + '\n\nMy business name is ______. Please send me more information.';
+        var offerAmount = limitedOffer.querySelector('[data-offer-price]').textContent.trim().replace(/^Rs\.\s*/, 'Rs.');
+        var offerPeriod = limitedOffer.querySelector('[data-offer-period]').textContent;
+        message = 'Hi Zyntra Studio! I’m interested in the Starter Limited Offer — ' + offerAmount + offerPeriod + '.\n\n' + getLimitedOfferPreviewSummary(limitedOffer) + '\n\nMy business name is ______. Please send me more information.';
       }
       var preview = button.closest('[data-starter-preview]');
       if (preview) {
@@ -608,6 +549,7 @@ document.addEventListener('DOMContentLoaded', function () {
       button.setAttribute('aria-controls', popover.id);
       button.setAttribute('aria-haspopup', 'dialog');
       button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"></path></svg>';
+      if (card.closest('.catalogue-item')) button.appendChild(document.createTextNode('Share Package'));
       return button;
     }
 
@@ -623,7 +565,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         var footer = document.createElement('div');
         footer.className = 'package-card__footer';
-        var primaryAction = card.querySelector('.pkg-whatsapp');
+        var primaryAction = card.querySelector('.pkg-whatsapp, .catalogue-direct-choice');
         if (primaryAction) footer.appendChild(primaryAction);
         footer.appendChild(createShareButton(card));
         card.appendChild(footer);
@@ -643,7 +585,6 @@ document.addEventListener('DOMContentLoaded', function () {
       var packagePrice = priceNode ? priceNode.textContent.trim().replace(/\s+/g, ' ') : '';
       if (card.hasAttribute('data-limited-offer-preview')) {
         packageName = 'Starter Limited Offer';
-        packagePrice = 'Rs. 13,000 / Month';
       }
       return {
         name: packageName,
@@ -738,6 +679,12 @@ document.addEventListener('DOMContentLoaded', function () {
     function highlightSharedPackage(packageId, smooth) {
       var card = findPackageCard(packageId);
       if (!card) return false;
+      var catalogueRow = card.closest('.catalogue-item');
+      if (catalogueRow) {
+        catalogueRow.dispatchEvent(new Event('catalogue-reveal'));
+        catalogueRow.scrollIntoView({ block: 'start', behavior: smooth && !isReduced ? 'smooth' : 'instant' });
+        return true;
+      }
       window.clearTimeout(highlightTimer);
       document.querySelectorAll('.package-card.is-shared-package').forEach(function (highlightedCard) {
         highlightedCard.classList.remove('is-shared-package');

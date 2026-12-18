@@ -1,0 +1,61 @@
+#faq.compact-faq { position:relative; isolation:isolate; background:#04080e; color:#f3f5ff; padding:56px 24px; scroll-margin-top:110px; font-family:"DM Sans",sans-serif; }
+#faq.compact-faq::before,#faq.compact-faq::after { display:none; }
+#faq.compact-faq .faq-layout { max-width:1280px; margin:auto; display:grid; grid-template-columns:minmax(0,3fr) minmax(0,7fr); align-items:start; gap:36px; }
+#faq .faq-label { color:#98adff; margin:0 0 16px; font:700 11px/1.4 "DM Sans",sans-serif; letter-spacing:.14em; }
+html[data-liquid] #faq.compact-faq h2 { font:700 clamp(40px,3.5vw,50px)/1.05 "Zyntra Catalogue Phudu",sans-serif; letter-spacing:-.02em; color:#f4f6ff; margin:0; }
+:is(#faq,#brand-story) .faq-story-mask { display:block; overflow:clip; }
+:is(#faq,#brand-story) .faq-story-mask > span { display:block; }
+#faq .faq-list { display:grid; gap:6px; min-width:0; }
+#faq .faq-item { border:1px solid #8399c32b; border-radius:8px; background:#0c1320; min-width:0; transition:border-color .3s,background-color .3s; }
+#faq .faq-item:has([aria-expanded="true"]) { border-color:#7089ed; background:#101c32; }
+#faq .faq-item h3 { margin:0; }
+#faq .faq-question { display:grid; grid-template-columns:26px minmax(0,1fr) 24px; align-items:center; gap:12px; width:100%; min-height:54px; padding:10px 14px; border:0; background:transparent; color:#e9eefb; text-align:left; font:500 16px/1.4 "DM Sans",sans-serif; cursor:pointer; border-radius:8px; }
+#faq .faq-number { font:700 14px/1 "Zyntra Catalogue Phudu",sans-serif; color:#809acb; transition:color .3s,translate .3s; }
+#faq .faq-question__text { transition:translate .3s; }
+#faq .faq-question:hover .faq-question__text { translate:3px 0; }
+#faq .faq-question:hover .faq-number,#faq .faq-question[aria-expanded="true"] .faq-number { color:#99acff; translate:0 -1px; }
+#faq .faq-question[aria-expanded="true"] { color:#acc1ff; }
+#faq .faq-toggle { width:24px; height:24px; position:relative; border:1px solid #8b9fd547; border-radius:50%; color:#9bb5ff; }
+#faq .faq-toggle::before,#faq .faq-toggle::after { content:""; position:absolute; width:9px; height:1px; background:currentColor; left:6px; top:10px; transition:rotate .3s,opacity .3s; }
+#faq .faq-toggle::after { rotate:90deg; }
+#faq .faq-question[aria-expanded="true"] .faq-toggle::after { rotate:0deg; opacity:0; }
+#faq .faq-answer { overflow:hidden; color:#b2c0d7; }
+#faq .faq-answer[hidden] { display:none; }
+#faq .faq-answer p { margin:0; padding:0 50px 16px 52px; font:400 14px/1.65 "DM Sans",sans-serif; color:#b2c0d7; }
+:is(#faq,#brand-story) :is(button,a):focus-visible { outline:3px solid #6ed1ff; outline-offset:4px; }
+#brand-story.brand-story { position:relative; isolation:isolate; overflow:clip; background:#080f20; color:#f4f6ff; padding:56px 24px; border-top:1px solid #9bafe025; border-bottom:1px solid #9bafe025; }
+#brand-story::before { content:""; position:absolute; z-index:-1; inset:0; background:radial-gradient(ellipse at 75% 65%,#315bff24,transparent 55%),repeating-linear-gradient(120deg,transparent 0 74px,#627bc50a 75px 76px); background-size:150% 150%; animation:faq-story-light 12s ease-in-out infinite alternate; pointer-events:none; }
+#brand-story .brand-story__inner { position:relative; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:30px; max-width:1280px; margin:auto; }
+#brand-story h2 { font:700 clamp(48px,4.4vw,64px)/1.05 "Zyntra Catalogue Phudu",sans-serif; letter-spacing:-.02em; margin:0; color:#f4f6ff; position:relative; z-index:1; }
+#brand-story h2 .faq-story-mask:last-child { color:#aaa1ff; }
+#brand-story .brand-story__actions { display:flex; gap:10px; flex-wrap:wrap; position:relative; z-index:1; }
+#brand-story .brand-story__button { display:inline-flex; justify-content:space-between; align-items:center; gap:20px; min-height:46px; padding:10px 20px; border:1px solid #91a2d03b; border-radius:40px; background:#111c30; color:white; text-decoration:none; font:700 16px/1.1 "Zyntra Catalogue Phudu",sans-serif; transition:border-color .3s,background .3s; }
+#brand-story .brand-story__button--primary { background:linear-gradient(110deg,#2449ed,#6547d8); border-color:#8191ff; }
+#brand-story .brand-story__button:hover { background:#293859; border-color:#94a9ff; }
+#brand-story .brand-story__button span { font-size:20px; transition:translate .3s; }
+#brand-story .brand-story__button:hover span { translate:3px -3px; }
+#brand-story .brand-story__circle { position:absolute; left:57%; top:50%; translate:-50% -50%; width:110px; height:110px; border:1px solid #8d9fd824; border-radius:50%; display:grid; place-items:center; pointer-events:none; animation:faq-story-circle 6s ease-in-out infinite; }
+#brand-story .brand-story__circle span { color:#8ba4d43b; font-size:44px; }
+@keyframes faq-story-light { to { background-position:100% 80%; } }
+@keyframes faq-story-circle { 50% { scale:1.04; rotate:10deg; } }
+#brand-story:not(.faq-story-running)::before,#brand-story:not(.faq-story-running) .brand-story__circle { animation-play-state:paused; }
+@media(max-width:820px) {
+ #faq.compact-faq { padding:24px 20px; }
+ #faq.compact-faq .faq-layout { grid-template-columns:minmax(0,1fr); gap:18px; }
+ html[data-liquid] #faq.compact-faq h2 { font-size:32px; }
+ #faq .faq-label { margin-bottom:8px; font-size:10px; }
+ #faq .faq-question { min-height:48px; padding:8px 11px; font-size:14px; gap:8px; grid-template-columns:20px minmax(0,1fr) 22px; }
+ #faq .faq-number { font-size:12px; }
+ #faq .faq-toggle { width:22px; height:22px; }
+ #faq .faq-toggle::before,#faq .faq-toggle::after { left:5px; top:9px; }
+ #faq .faq-answer p { padding:0 18px 13px 39px; font-size:13px; }
+ #brand-story.brand-story { padding:28px 20px; }
+ #brand-story .brand-story__inner { grid-template-columns:minmax(0,1fr); gap:20px; }
+ #brand-story h2 { font-size:clamp(30px,6vw,38px); }
+ #brand-story .brand-story__actions { gap:8px; }
+ #brand-story .brand-story__button { min-height:44px; padding:10px 15px; font-size:14px; gap:12px; }
+ #brand-story .brand-story__circle { left:auto; right:0; top:0; translate:none; width:75px; height:75px; }
+}
+@media(max-width:350px) { #brand-story .brand-story__button { width:100%; } }
+@media(prefers-reduced-motion:reduce) { :is(#faq.compact-faq,#brand-story.brand-story) *,:is(#faq.compact-faq,#brand-story.brand-story)::before { animation:none!important; transition:none!important; } }
+html[data-still] :is(#faq.compact-faq,#brand-story.brand-story) *,html[data-still] #brand-story::before { animation:none!important; transition:none!important; }

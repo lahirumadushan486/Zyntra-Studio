@@ -121,7 +121,7 @@ async function run() {
   assert.equal(resized.bitmap, resized.heroWidth);
   assert.ok(resized.scrollWidth <= resized.viewport, 'Effect must not create horizontal overflow');
 
-  await desktop.evaluate(`(() => { document.documentElement.style.scrollBehavior = 'auto'; document.querySelector('#custom-package-builder').scrollIntoView({ behavior: 'auto' }); })()`);
+  await desktop.evaluate(`(() => { document.documentElement.style.scrollBehavior = 'auto'; document.querySelector('.custom-builder-promo').scrollIntoView({ behavior: 'auto' }); })()`);
   await new Promise((resolve) => setTimeout(resolve, 300));
   state = await desktop.evaluate(`window.ZyntraCursorEffects.getState()`);
   assert.equal(state.heroVisible, false);

@@ -32,7 +32,7 @@
     if (!animate || paused()) return;
 
     if (element === photo) {
-      const options = {duration: 1350};
+      const options = {duration: 900};
       play(photo, [
         {opacity: 0, clipPath: 'inset(10% 0 13% 0 round 22px)'},
         {opacity: 1, clipPath: 'inset(0 0 0 0 round 22px)'}
@@ -61,7 +61,7 @@
 
   function paintParallax() {
     paintFrame = 0;
-    if (!inView || paused() || !desktop.matches) {
+    if (!inView || paused() || document.hidden || !desktop.matches) {
       image.style.removeProperty('--shoot-image-y');
       return;
     }
@@ -82,9 +82,12 @@
   }).observe(photo);
 
   function syncMotion() {
+    section.classList.toggle('shoot-motion-paused',paused() || document.hidden);
     if (paused()) {
       active.forEach(animation => animation.cancel());
       elements.forEach(element => reveal(element, false));
+    } else {
+      active.forEach(animation => document.hidden ? animation.pause() : animation.play());
     }
     scheduleParallax();
   }
@@ -95,6 +98,7 @@
     target?.getAnimations().forEach(animation => animation.finish());
   });
   motion.addEventListener('change', syncMotion);
+  document.addEventListener('visibilitychange', syncMotion);
   desktop.addEventListener('change', scheduleParallax);
   new MutationObserver(syncMotion).observe(root, {attributes: true, attributeFilter: ['data-still']});
 
@@ -106,5 +110,6 @@
       observer.observe(element);
     }
   });
+  syncMotion();
 })();
 

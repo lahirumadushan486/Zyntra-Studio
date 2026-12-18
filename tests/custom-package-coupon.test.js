@@ -7,7 +7,7 @@ const couponConfig = fs.readFileSync('js/coupon-config.js', 'utf8');
 const quotation = fs.readFileSync('assets/js/zyntra-quotation.js', 'utf8');
 const quotationSchema = fs.readFileSync('js/quotation-schema.js', 'utf8');
 const edge = fs.readFileSync('supabase/functions/share-package-quotation/index.ts', 'utf8');
-const html = fs.readFileSync('index.html', 'utf8');
+const html = fs.readFileSync('build-your-package.html', 'utf8');
 const quotationHtml = fs.readFileSync('quotation.html', 'utf8');
 const styles = fs.readFileSync('css/custom-package-builder.css', 'utf8');
 
@@ -57,7 +57,7 @@ assert.match(builder, /coupon: selection\.coupon/, 'Applied coupon must particip
 
 assert.match(html, /id="custom-coupon-code"[\s\S]*id="custom-coupon-apply"[\s\S]*id="custom-coupon-remove"/);
 assert.ok(html.indexOf('id="custom-coupon-code"') < html.indexOf('id="custom-package-create"'), 'Coupon controls belong before Create My Package');
-assert.doesNotMatch(html.slice(html.indexOf('id="custom-package-builder"'), html.indexOf('<!-- Detailed services -->')), /ZSCNO\d|100\s*(?:to|–|-)\s*30000/i, 'Public builder must not suggest coupon codes or the allowed range');
+assert.doesNotMatch(html.slice(html.indexOf('id="custom-package-builder"'), html.indexOf('</main>')), /ZSCNO\d|100\s*(?:to|–|-)\s*30000/i, 'Public builder must not suggest coupon codes or the allowed range');
 assert.match(styles, /@media\(max-width:520px\)[^{]*\{[^}]*custom-package-builder__coupon-controls/);
 
 const updateCardSource = builder.slice(builder.indexOf('  function updateCard'), builder.indexOf('  function updateDraftState'));

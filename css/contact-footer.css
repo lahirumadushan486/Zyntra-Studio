@@ -1,0 +1,121 @@
+#contact.contact-premium,#studio-footer.cf-footer { --cf-ink:#f3f6ff; --cf-muted:#a7b5cb; --cf-line:#8b9cb525; color:var(--cf-ink); background:#04080e; position:relative; isolation:isolate; font-family:"DM Sans",sans-serif; }
+#contact.contact-premium { padding:70px 0; border-top:1px solid var(--cf-line); scroll-margin-top:105px; }
+#contact.contact-premium::before,#studio-footer.cf-footer::before,#studio-footer.cf-footer::after,#studio-footer .cu-sign { display:none; }
+html[data-liquid] #contact.contact-premium .contact-grid { width:min(1280px,calc(100% - 48px)); grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(28px,5vw,74px); align-items:start; }
+#contact.contact-premium .contact-info { position:relative; top:auto; opacity:1; transform:none; }
+#contact .cf-label { font-size:11px; font-weight:700; letter-spacing:.18em; color:#9aaeff; margin:0 0 18px; }
+#contact.contact-premium h2 { font:700 clamp(40px,4.6vw,68px)/1.05 "Zyntra Catalogue Phudu","Arial Narrow",sans-serif; letter-spacing:-.02em; color:var(--cf-ink); margin:0 0 24px; }
+#contact .cf-mask { display:block; overflow:clip; }
+#contact .cf-mask > span { display:block; }
+#contact .cf-mask:last-child { color:#a49aff; }
+#contact .cf-intro { font-size:14px; line-height:1.75; color:var(--cf-muted); max-width:45ch; margin:0 0 24px; }
+#contact .cf-contact-list { margin:0; display:grid; gap:0; }
+#contact .cf-contact-list > div { display:grid; grid-template-columns:120px minmax(0,1fr); gap:12px; align-items:baseline; padding:10px 0; border-bottom:1px solid var(--cf-line); }
+#contact .cf-contact-list dt { font-size:11px; color:#98abce; display:flex; align-items:center; gap:9px; }
+#contact .cf-contact-list dt svg { width:15px; height:15px; flex-shrink:0; stroke:#7ea7ff; fill:none; stroke-width:1.5; transition:rotate .25s; }
+#contact .cf-contact-list > div:hover svg { rotate:-8deg; }
+#contact .cf-contact-list dd { margin:0; font-size:13px; overflow-wrap:anywhere; color:#e5ecfa; }
+:is(#contact,#studio-footer) a { color:inherit; }
+:is(#contact,#studio-footer) .cf-button { display:inline-flex; align-items:center; justify-content:space-between; gap:14px; min-height:46px; padding:11px 18px; border:1px solid #8292b63b; border-radius:40px; color:#eff4ff; background:#101824; font:700 15px/1.15 "Zyntra Catalogue Phudu",sans-serif; text-decoration:none; transition:background .25s,border-color .25s; }
+:is(#contact,#studio-footer) .cf-button--primary { background:linear-gradient(110deg,#2449ed,#6547d8); border-color:#6878ef; }
+:is(#contact,#studio-footer) .cf-button:hover { background:#24345a; border-color:#7e9df0; }
+:is(#contact,#studio-footer) .cf-button span { font-size:19px; transition:translate .25s; }
+:is(#contact,#studio-footer) .cf-button:hover span { translate:2px -2px; }
+:is(#contact,#studio-footer) :is(a,button,summary):focus-visible { outline:3px solid #75d4ff; outline-offset:4px; }
+html[data-liquid] #contact.contact-premium .contact-btn-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:22px; }
+html[data-liquid] #contact.contact-premium .cu-globe { display:block; width:190px; margin:22px 0 0; color:#619bff; opacity:.8; }
+html[data-liquid] #contact.contact-premium #contact-form { opacity:1; transform:none; padding:26px; gap:13px 16px; border:1px solid #859bcb2e; border-radius:20px; background:#0c121e; box-shadow:0 20px 50px #0002; backdrop-filter:none; }
+html[data-liquid] #contact.contact-premium #contact-form .form-row:nth-child(-n+6) { border-top:0; padding-top:0; }
+#contact.contact-premium #contact-form .form-row { min-width:0; gap:6px; }
+#contact.contact-premium #contact-form label { font-size:11px; color:#c2cee3; }
+#contact.contact-premium #contact-form :is(input,select,textarea) { color:#f1f5ff; background:#060c16; border:1px solid #8e9fbe33; border-radius:8px; font-family:inherit; font-size:13px; color-scheme:dark; }
+#contact.contact-premium #contact-form :is(input:not([type="checkbox"]),select) { min-height:44px; height:44px; padding:0 11px; }
+#contact.contact-premium #contact-form textarea { min-height:104px; padding:11px; }
+#contact.contact-premium #contact-form :is(input,select,textarea):focus { outline:2px solid #758cff; outline-offset:2px; border-color:#758cff; box-shadow:0 0 20px #4563ff1a; }
+#contact.contact-premium #contact-form .is-invalid :is(input,select,textarea) { border-color:#ff8ca3; }
+#contact.contact-premium #contact-form .field-error { color:#ff9cb1; font-size:10px; }
+#contact.contact-premium #contact-form .form-checkbox { grid-template-columns:24px minmax(0,1fr); }
+#contact.contact-premium #contact-form .form-checkbox input { width:20px; height:20px; accent-color:#6e83ff; }
+#contact.contact-premium #contact-form .form-checkbox label { display:flex; align-items:center; min-height:44px; }
+#contact.contact-premium #contact-form .form-submit { min-height:48px; border-radius:40px; background:linear-gradient(110deg,#2449ed,#6547d8); color:white; font:700 17px/1 "Zyntra Catalogue Phudu",sans-serif; box-shadow:none; }
+#contact.contact-premium #contact-form .form-note { color:#94a4be; font-size:10px; line-height:1.6; }
+#contact.contact-premium #contact-form .form-status { color:#8ce6c4; font-size:11px; }
+#studio-footer.cf-footer { padding:0; border-top:1px solid #6d80902b; border-radius:0; overflow:clip; transform:none; background:#060a10; }
+#studio-footer .cf-footer-grid { max-width:1400px; margin:auto; display:grid; grid-template-columns:1.15fr 1.15fr .85fr 1fr; gap:30px; padding:54px 32px 30px; align-items:start; }
+#studio-footer h3 { font:700 24px/1.12 "Zyntra Catalogue Phudu",sans-serif; color:#f2f5ff; margin:0 0 20px; }
+#studio-footer p { color:#a8b4c9; font-size:12px; line-height:1.75; margin:0 0 18px; }
+#studio-footer .cf-profile { position:relative; overflow:hidden; border:1px solid #9da7c219; border-radius:18px; background:#111925; padding:58px 18px 20px; }
+#studio-footer .cf-profile__identity { display:flex; align-items:center; gap:15px; }
+#studio-footer .cf-profile__photo { width:86px; height:122px; flex-shrink:0; overflow:hidden; border-radius:10px; background:linear-gradient(120deg,#213b67,#46336b); }
+#studio-footer .cf-profile__photo img { width:100%; height:100%; object-fit:cover; object-position:50% 10%; transform-origin:50% 30%; transition:scale .5s; }
+#studio-footer .cf-profile:hover img { scale:1.035; }
+#studio-footer .cf-profile h3 { font-size:22px; margin-bottom:8px; }
+#studio-footer .cf-profile p { font-size:11px; line-height:1.5; margin-bottom:8px; }
+#studio-footer .cf-profile__identity > div > span { color:#8fa7ef; font-size:9px; letter-spacing:.12em; font-weight:700; }
+#studio-footer .cf-ribbon { position:absolute; right:-40px; top:22px; width:170px; text-align:center; padding:8px 0; transform:rotate(35deg); background:#2449ed; color:white; font:700 12px/1.1 "Zyntra Catalogue Phudu",sans-serif; text-decoration:none; transition:background .3s; }
+#studio-footer .cf-ribbon:hover { background:#6d4bdf; }
+#studio-footer .cf-socials { display:flex; gap:9px; margin-top:20px; }
+#studio-footer .cf-socials a { display:grid; place-items:center; width:44px; height:44px; border:1px solid #99b0dd27; border-radius:50%; background:#1c273b; transition:translate .25s,background .25s; }
+#studio-footer .cf-socials svg { width:18px; height:18px; fill:currentColor; }
+#studio-footer .cf-socials a:hover { translate:0 -3px; background:#2449ed; }
+#studio-footer .cf-about .brand-lockup { margin:20px 0; font-size:14px; }
+#studio-footer .brand-name__primary { color:#f3f6ff; }
+#studio-footer .brand-name__accent { color:#8ca7ff; }
+#studio-footer .cf-about .brand-logo-box { width:34px; height:34px; }
+#studio-footer ul { list-style:none; padding:0; margin:0; display:grid; gap:5px; }
+#studio-footer .cf-links ul { grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px 10px; }
+#studio-footer li a { display:inline-flex; align-items:center; min-height:32px; font-size:12px; line-height:1.4; color:#b6c2d7; text-decoration:none; text-underline-offset:5px; }
+#studio-footer li a:hover { color:#9eb9ff; text-decoration:underline; }
+#studio-footer .cf-services { margin-top:10px; border-top:1px solid var(--cf-line); }
+#studio-footer .cf-services summary { display:flex; justify-content:space-between; cursor:pointer; min-height:44px; align-items:center; color:#c3d2ef; font:700 16px/1 "Zyntra Catalogue Phudu",sans-serif; list-style:none; }
+#studio-footer .cf-services summary::-webkit-details-marker { display:none; }
+#studio-footer .cf-services[open] summary span { rotate:45deg; }
+#studio-footer .cf-services li a { min-height:36px; font-size:11px; }
+#studio-footer .cf-conversation .cf-button { display:flex; margin:8px 0; font-size:14px; }
+#studio-footer .cf-copyright { width:min(1336px,calc(100% - 64px)); margin:auto; min-height:92px; display:flex; align-items:center; border-top:1px solid var(--cf-line); padding:16px 220px 16px 50px; }
+#studio-footer .cf-copyright p { margin:0; font-size:11px; }
+#studio-footer .cf-marquee { background:#2449ed; color:white; display:grid; grid-template-columns:minmax(0,1fr) 60px; align-items:center; min-height:82px; }
+#studio-footer .cf-marquee__window { overflow:hidden; }
+#studio-footer .cf-marquee__track { display:flex; width:max-content; }
+#studio-footer .cf-marquee__group { display:flex; align-items:center; gap:34px; flex-shrink:0; padding-right:34px; font:700 clamp(25px,2.6vw,40px)/1 "Zyntra Catalogue Phudu",sans-serif; white-space:nowrap; }
+#studio-footer .cf-marquee a { color:white; text-decoration:none; padding-block:21px; }
+#studio-footer .cf-marquee__group i { display:block; width:48px; height:5px; border-radius:10px; background:white; }
+#studio-footer .cf-marquee__pause { width:44px; height:44px; background:#ffffff17; border:1px solid #ffffff80; border-radius:50%; color:white; font-size:20px; cursor:pointer; }
+#studio-footer.cf-marquee-ready .cf-marquee__track { animation:cf-contact-run 30s linear infinite; }
+#studio-footer:not(.cf-running) .cf-marquee__track,#studio-footer .cf-marquee:is(:hover,:focus-within) .cf-marquee__track,#studio-footer.cf-marquee-paused .cf-marquee__track { animation-play-state:paused; }
+@keyframes cf-contact-run { to { transform:translateX(-50%); } }
+body:has(#studio-footer.cf-marquee-view) :is(.package-chat,#back-to-top,.cu-pause) { bottom:100px; }
+@media(max-width:1100px) {
+ #studio-footer .cf-footer-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:30px; }
+ #studio-footer .cf-profile { max-width:420px; }
+}
+@media(max-width:820px) {
+ #contact.contact-premium { padding:42px 0; }
+ html[data-liquid] #contact.contact-premium .contact-grid { width:calc(100% - 36px); grid-template-columns:minmax(0,1fr); gap:30px; }
+ #contact.contact-premium .cu-globe { max-width:155px; }
+ #contact.contact-premium h2 { font-size:clamp(38px,7vw,58px); }
+ #studio-footer .cf-footer-grid { padding:35px 20px 24px; gap:28px 20px; }
+ #studio-footer .cf-marquee { min-height:66px; grid-template-columns:minmax(0,1fr) 54px; }
+ #studio-footer .cf-marquee__group { font-size:26px; gap:24px; padding-right:24px; }
+ #studio-footer .cf-marquee__group i { width:32px; height:4px; }
+ #studio-footer .cf-copyright { width:calc(100% - 40px); padding:16px 130px 16px 40px; min-height:100px; }
+ body:has(#studio-footer.cf-marquee-view) :is(.package-chat,#back-to-top,.cu-pause) { bottom:84px; }
+}
+@media(max-width:520px) {
+ html[data-liquid] #contact.contact-premium #contact-form { padding:18px 14px; grid-template-columns:minmax(0,1fr); gap:10px; }
+ #contact.contact-premium #contact-form :is(input,select,textarea) { font-size:16px; }
+ #contact .cf-contact-list > div { grid-template-columns:105px minmax(0,1fr); gap:8px; }
+ #contact .cf-contact-list dd { font-size:12px; }
+ #contact.contact-premium .contact-btn-row { gap:7px; }
+ #contact .cf-button { padding:10px 13px; font-size:14px; }
+ #studio-footer .cf-footer-grid { grid-template-columns:minmax(0,1fr); }
+ #studio-footer .cf-profile { max-width:none; padding-top:48px; }
+ #studio-footer .cf-profile__photo { width:100px; }
+ #studio-footer .cf-profile__identity { gap:18px; }
+ #studio-footer .cf-links ul { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ #studio-footer li a { min-height:44px; }
+ #studio-footer .cf-services ul { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+ #studio-footer h3 { font-size:23px; }
+}
+@media(prefers-reduced-motion:reduce) { :is(#contact.contact-premium,#studio-footer.cf-footer) * { animation:none!important; transition:none!important; } }
+html[data-still] :is(#contact.contact-premium,#studio-footer.cf-footer) * { animation:none!important; transition:none!important; }

@@ -1,0 +1,70 @@
+html[data-liquid] #about.about-cinematic { position:relative; isolation:isolate; overflow:clip; padding:40px 24px; background:#060b15; color:#f3f6ff; font-family:"DM Sans",sans-serif; scroll-margin-top:105px; }
+html[data-liquid] #about.about-cinematic::before { content:""; position:absolute; z-index:-1; inset:0; background:linear-gradient(#030915df,#030915e8),url("../assets/about/zyntra-about.webp") center/cover; opacity:1; transform:none; animation:none; pointer-events:none; }
+#about.about-cinematic::after { content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse at 20% 20%,#304ddb1c,transparent 55%),radial-gradient(ellipse at 85% 75%,#7d45cf20,transparent 50%); pointer-events:none; }
+#about .about-cinematic__inner { max-width:1100px; margin:auto; text-align:center; }
+#about .about-cinematic__label { color:#a1b6ff; font:700 10px/1.4 "DM Sans",sans-serif; letter-spacing:.17em; margin:0 0 10px; }
+#about .about-composition { width:100%; max-width:800px; margin:0 auto 16px; display:grid; grid-template-columns:120px 320px 150px; gap:64px; align-items:center; justify-content:center; min-height:176px; }
+#about .about-floating-card { margin:0; border-radius:14px; overflow:hidden; border:1px solid #b1bfff30; box-shadow:0 12px 35px #0b0e3c6b,0 0 24px #5468ff12; }
+#about .about-floating-card img { display:block; width:100%; height:100%; object-fit:cover; }
+#about .about-floating-card--centre { width:320px; height:160px; animation:about-centre-float 5s ease-in-out infinite; }
+#about .about-floating-card--centre img { object-position:50% 55%; }
+#about .about-floating-card--left { width:120px; height:140px; transform:rotate(-15deg); animation:about-left-float 5.7s ease-in-out -1.3s infinite; }
+#about .about-floating-card--left img { object-position:50% 46%; }
+#about .about-floating-card--right { width:150px; height:100px; transform:rotate(15deg); animation:about-right-float 6.5s ease-in-out -2.4s infinite; }
+#about .about-floating-card--right img { object-position:50% 47%; }
+html[data-liquid] #about.about-cinematic h2 { margin:0 0 16px; color:#f5f7ff; font:700 clamp(42px,4vw,48px)/1.04 "Zyntra Catalogue Phudu",sans-serif; letter-spacing:-.015em; }
+#about .about-title-mask { display:block; overflow:clip; }
+#about .about-title-mask > span { display:block; }
+#about .about-title-mask:last-child { color:#aaa0ff; }
+#about .about-disclosure { text-align:center; }
+#about .about-discover { position:relative; display:inline-flex; align-items:center; justify-content:space-between; gap:22px; padding:6px 7px 6px 22px; min-height:48px; border:1px solid #8297df6b; border-radius:40px; color:white; background:linear-gradient(110deg,#284fe2,#5941ba); font:700 16px/1 "Zyntra Catalogue Phudu",sans-serif; cursor:pointer; list-style:none; box-shadow:0 0 20px #4771fc18; transition:background .3s,border-color .3s; }
+#about .about-discover::-webkit-details-marker { display:none; }
+#about .about-discover::before { content:""; pointer-events:none; position:absolute; inset:0; border-radius:inherit; background:linear-gradient(110deg,transparent 20%,#ffffff12,transparent 75%); background-size:250% 100%; animation:about-button-light 5s ease-in-out infinite; }
+#about .about-discover:hover { background:#3a4baf; border-color:#a7b4ff; }
+#about .about-discover:focus-visible { outline:3px solid #7dd8ff; outline-offset:5px; }
+#about .about-discover__arrow { width:34px; height:34px; display:grid; place-items:center; border-radius:50%; background:#6c85ff; color:white; font-family:"DM Sans",sans-serif; font-size:24px; transition:rotate .4s; }
+#about .about-discover__arrow > span { animation:about-arrow-bounce 2.4s ease-in-out infinite; }
+#about .about-discover[aria-expanded="true"] .about-discover__arrow { rotate:180deg; }
+#about .about-details { overflow:hidden; overflow-anchor:none; text-align:left; }
+#about .about-details__grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start; gap:22px 42px; margin-top:30px; padding:28px; border:1px solid #8ea5d82b; border-radius:18px; background:#0b1422ed; }
+#about .about-details p { color:#b6c3d9; font-size:14px; line-height:1.8; margin:0 0 14px; }
+#about .about-details .about-name { color:#f0f4ff; font:700 26px/1.1 "Zyntra Catalogue Phudu",sans-serif; margin:0 0 16px; }
+#about .about-values { display:flex; flex-wrap:wrap; justify-content:center; gap:7px; grid-column:1/-1; list-style:none; padding:18px 0 0; margin:0; border-top:1px solid #8ba3cd25; }
+#about .about-values li { border:1px solid #7f99c635; background:#15203a; color:#c2d1ed; padding:8px 12px; border-radius:30px; font-size:12px; line-height:1.4; }
+#about .about-details .btn { grid-column:1/-1; justify-self:center; min-height:44px; padding:12px 20px; margin:0; border:1px solid #8196d666; border-radius:40px; background:#14233f; color:#e9efff; font-size:12px; }
+#about .about-details .btn:focus-visible { outline:3px solid #7dd8ff; outline-offset:4px; }
+#about:not(.about-motion-running) :is(.about-floating-card,.about-discover__arrow > span),#about:not(.about-motion-running) .about-discover::before { animation-play-state:paused; }
+@keyframes about-centre-float { 50% { transform:translateY(-6px); } }
+@keyframes about-left-float { 0%,100% { transform:translateY(0) rotate(-15deg); } 50% { transform:translateY(-7px) rotate(-17deg); } }
+@keyframes about-right-float { 0%,100% { transform:translateY(-4px) rotate(15deg); } 50% { transform:translateY(4px) rotate(13deg); } }
+@keyframes about-arrow-bounce { 50% { transform:translateY(3px); } }
+@keyframes about-button-light { 50% { background-position:100% 0; box-shadow:0 0 25px #7e8bff25; } }
+@media(max-width:900px) {
+ #about .about-composition { grid-template-columns:100px 280px 130px; gap:36px; min-height:160px; }
+ #about .about-floating-card--centre { width:280px; height:150px; }
+ #about .about-floating-card--left { width:100px; height:128px; }
+ #about .about-floating-card--right { width:130px; height:90px; }
+ html[data-liquid] #about.about-cinematic h2 { font-size:40px; }
+}
+@media(max-width:640px) {
+ html[data-liquid] #about.about-cinematic { padding:28px 16px; }
+ #about .about-composition { grid-template-columns:minmax(0,.6fr) minmax(0,1.8fr) minmax(0,.7fr); gap:14px; min-height:130px; margin-bottom:12px; }
+ #about .about-floating-card--centre { width:100%; height:auto; aspect-ratio:1.45; }
+ #about .about-floating-card--left { width:100%; height:auto; aspect-ratio:.72; border-radius:8px; }
+ #about .about-floating-card--right { width:100%; height:auto; aspect-ratio:1.25; border-radius:8px; }
+ #about .about-floating-card--left { animation-name:about-left-mobile; transform:rotate(-8deg); }
+ #about .about-floating-card--right { animation-name:about-right-mobile; transform:rotate(8deg); }
+ #about .about-floating-card--centre { animation-name:about-centre-mobile; }
+ html[data-liquid] #about.about-cinematic h2 { font-size:clamp(26px,6.6vw,34px); margin-bottom:16px; }
+ #about .about-cinematic__label { font-size:9px; }
+ #about .about-discover { font-size:14px; min-height:46px; padding-left:16px; gap:16px; }
+ #about .about-details__grid { grid-template-columns:minmax(0,1fr); gap:8px; margin-top:24px; padding:18px 15px; }
+ #about .about-details p { font-size:13px; line-height:1.75; }
+ #about .about-values { justify-content:flex-start; gap:6px; margin-bottom:16px; }
+ #about .about-values li { font-size:11px; }
+ @keyframes about-centre-mobile { 50% { transform:translateY(-3px); } }
+ @keyframes about-left-mobile { 0%,100% { transform:rotate(-8deg); } 50% { transform:translateY(-3px) rotate(-10deg); } }
+ @keyframes about-right-mobile { 0%,100% { transform:translateY(-2px) rotate(8deg); } 50% { transform:translateY(2px) rotate(10deg); } }
+}
+@media(prefers-reduced-motion:reduce) { #about.about-cinematic *,#about.about-cinematic *::before { animation:none!important; transition:none!important; } }
+html[data-still] #about.about-cinematic *,html[data-still] #about.about-cinematic *::before { animation:none!important; transition:none!important; }

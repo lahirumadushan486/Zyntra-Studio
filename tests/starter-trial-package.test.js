@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 
-const index = fs.readFileSync('index.html', 'utf8');
+const index = fs.readFileSync('packages.html', 'utf8');
 const offers = fs.readFileSync('offers.html', 'utf8');
 const script = fs.readFileSync('script.js', 'utf8');
 const assistant = fs.readFileSync('js/package-chat.js', 'utf8');

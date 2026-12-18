@@ -188,7 +188,7 @@ const PACKAGE_CHAT_SERVICE_POLICY = {
   const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
   const activePackages = PACKAGE_CHAT_DATA.filter(function (item) { return item.active === true; });
   const duoPackage = activePackages.find(function (item) { return item.id === 'business-duo'; });
-  const duoPath = '?package=business-duo#packages';
+  const duoPath = 'packages.html?package=business-duo#packages';
   const duoShareUrl = 'https://www.zyntrastudio.lk/' + duoPath;
   let duoEntry = null;
   let typingTimer = 0;
@@ -264,6 +264,9 @@ const PACKAGE_CHAT_SERVICE_POLICY = {
   trigger.setAttribute('aria-label', 'Open Zyntra Package Assistant');
   trigger.appendChild(createSvgIcon('packages'));
   trigger.appendChild(createElement('span', '', 'View Packages'));
+  const launcherArrow = createElement('span', 'package-chat__launch-arrow', '↗');
+  launcherArrow.setAttribute('aria-hidden', 'true');
+  trigger.appendChild(launcherArrow);
 
   const panel = createElement('section', 'package-chat__panel');
   panel.id = 'package-chat-panel';
@@ -309,6 +312,9 @@ const PACKAGE_CHAT_SERVICE_POLICY = {
   panel.append(header, messages, footer);
   root.append(panel, trigger);
   document.body.appendChild(root);
+  const syncAssistantVisibility = () => root.classList.toggle('assistant-tab-hidden', document.hidden);
+  document.addEventListener('visibilitychange', syncAssistantVisibility);
+  syncAssistantVisibility();
 
   function scrollMessagesToEnd() {
     window.requestAnimationFrame(function () { messages.scrollTop = messages.scrollHeight; });
@@ -372,6 +378,7 @@ const PACKAGE_CHAT_SERVICE_POLICY = {
       const option = createElement('button', 'package-chat__package-option');
       option.type = 'button';
       option.dataset.packageId = packageItem.id;
+      option.style.setProperty('--assistant-row-delay', options.children.length * 65 + 'ms');
       option.style.setProperty('--package-chat-accent', packageItem.accent);
       const platformLabel = packageItem.platforms ? ', managed platforms: ' + packageItem.platforms.join(' and ') : '';
       const selectionName = packageItem.selectionName || packageItem.displayName;
@@ -397,6 +404,12 @@ const PACKAGE_CHAT_SERVICE_POLICY = {
       options.appendChild(option);
     });
     messages.appendChild(options);
+
+    const catalogueLink = createElement('a', 'package-chat__action package-chat__action--secondary', 'Browse All Packages');
+    catalogueLink.href = 'packages.html';
+    const builderLink = createElement('a', 'package-chat__action package-chat__action--secondary', 'Build Your Own Package');
+    builderLink.href = 'build-your-package.html';
+    messages.append(catalogueLink, builderLink);
 
     const policyButton = createTextButton('View Service Policy', 'package-chat__policy-link');
     policyButton.dataset.packageChatPolicy = 'true';
@@ -716,11 +729,16 @@ const PACKAGE_CHAT_SERVICE_POLICY = {
   renderStarterPreview();
   renderStarterLimitedOfferPreview();
   renderGrowthOffer();
+  if (document.body.dataset.page === 'packages') {
+    window.ZyntraPackageCatalogue = { createPlatformRow, buildWhatsappUrl };
+  }
 
   function openChat() {
     window.clearTimeout(closeTimer);
     if (!hasStarted) renderPackageList();
     panel.hidden = false;
+    panel.inert = false;
+    trigger.tabIndex = -1;
     trigger.setAttribute('aria-expanded', 'true');
     trigger.setAttribute('aria-label', 'Zyntra Package Assistant is open');
     panel.getBoundingClientRect();
@@ -732,6 +750,8 @@ const PACKAGE_CHAT_SERVICE_POLICY = {
 
   function hideChat(resetConversation) {
     root.classList.remove('is-open');
+    panel.inert = true;
+    trigger.tabIndex = 0;
     trigger.setAttribute('aria-expanded', 'false');
     trigger.setAttribute('aria-label', 'Open Zyntra Package Assistant');
     if (resetConversation) {
@@ -742,7 +762,7 @@ const PACKAGE_CHAT_SERVICE_POLICY = {
       panel.hidden = true;
       (duoEntry || trigger).focus({ preventScroll: true });
       duoEntry = null;
-    }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 240);
+    }, window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.hasAttribute('data-still') ? 0 : 320);
   }
 
   trigger.addEventListener('click', openChat);
@@ -789,6 +809,7 @@ const PACKAGE_CHAT_SERVICE_POLICY = {
   }
 
   function revealLinkedDuo() {
+    if (['home', 'packages'].includes(document.body.dataset.page)) return;
     const params = new URLSearchParams(window.location.search);
     const hash = new URLSearchParams('ref=' + window.location.hash.slice(1)).get('ref');
     if ([params.get('package'), params.get('offer'), hash].some(isDuoReference)) revealDuo(null);

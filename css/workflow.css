@@ -1,0 +1,72 @@
+#process.workflow { --wf-ink:#f3f6ff; --wf-muted:#a8bbce; --wf-surface:rgba(12,25,44,.94); position:relative; isolation:isolate; padding:20px; color:var(--wf-ink); background:radial-gradient(ellipse at 24% 30%,#13254588,transparent 55%),radial-gradient(ellipse at 84% 80%,#37225a55,transparent 50%),repeating-linear-gradient(125deg,transparent 0 70px,#8ca6c507 71px 72px),#02090f; }
+#process.workflow { overflow:clip; }
+#process .workflow-stage { position:relative; max-width:1180px; min-height:610px; margin:auto; }
+#process .workflow-center { position:absolute; top:120px; left:50%; transform:translateX(-50%); width:min(640px,100%); text-align:center; }
+#process .workflow-kicker { font-size:11px; font-weight:700; letter-spacing:.2em; color:#8faaff; margin:0 0 18px; }
+#process #process-title { font:700 clamp(64px,7.5vw,100px)/.94 "Zyntra Catalogue Phudu","Arial Narrow",sans-serif; letter-spacing:-.025em; color:var(--wf-ink); margin:0; }
+#process #process-title span { display:block; }
+#process #process-title span:last-child { color:#9d9aff; }
+#process .workflow-support { color:var(--wf-muted); font-size:14px; margin:19px 0; }
+#process .workflow-cta { display:inline-flex; align-items:center; gap:28px; min-height:48px; padding:0 24px; border-radius:50px; background:linear-gradient(110deg,#235ef5,#6b45df); color:white; font-size:12px; font-weight:750; text-decoration:none; box-shadow:0 6px 30px #375de52b; }
+#process .workflow-cta span { font-size:20px; transition:translate .25s; }
+#process .workflow-cta:hover span { translate:2px -2px; }
+#process .workflow-orbit { position:absolute; width:560px; height:560px; top:0; left:50%; margin-left:-280px; border:1px dashed #7992c34d; border-radius:50%; pointer-events:none; animation:workflow-spin 24s linear infinite; }
+#process .workflow-orbit::before { content:""; position:absolute; inset:17px; border:1px solid #7992c315; border-radius:50%; }
+#process .workflow-orbit::after { content:""; position:absolute; inset:-1px; border:2px solid transparent; border-top-color:#7581ff; border-radius:50%; mask:conic-gradient(#000,transparent 18%); }
+#process .workflow-orbit :is(i,b,span) { position:absolute; width:8px; height:8px; border-radius:50%; background:#6c9eff; box-shadow:0 0 20px #609bff; left:50%; top:-4px; }
+#process .workflow-orbit b { left:5%; top:72%; background:#ac7bff; }
+#process .workflow-orbit span { left:94%; top:72%; background:#63d6ef; }
+#process .workflow-steps { list-style:none; padding:0; margin:0; }
+#process .workflow-step { position:absolute; width:285px; z-index:2; animation:workflow-float 2.4s ease-in-out infinite; }
+#process .workflow-step--1 { top:30px; left:4%; }
+#process .workflow-step--2 { top:30px; right:4%; animation-delay:-.6s; }
+#process .workflow-step--3 { top:460px; right:4%; animation-delay:-1.2s; }
+#process .workflow-step--4 { top:460px; left:4%; animation-delay:-1.8s; }
+#process .workflow-step summary { display:flex; align-items:center; gap:12px; padding:17px 18px; min-height:64px; border:1px solid #7b95c644; border-radius:50px; background:var(--wf-surface); box-shadow:0 8px 24px #0002; cursor:pointer; list-style:none; font:700 23px/1.1 "Zyntra Catalogue Phudu",sans-serif; text-transform:uppercase; transition:border-color .3s,background .3s,box-shadow .3s; }
+#process .workflow-step summary::-webkit-details-marker { display:none; }
+#process .workflow-number { font:600 11px/1 sans-serif; color:#8faaff; }
+#process .workflow-step summary > span:last-child { margin-left:auto; color:#8faaff; font-size:18px; }
+#process .workflow-step svg { width:23px; height:23px; fill:none; stroke:#98baff; stroke-width:2; flex-shrink:0; animation:workflow-zoom 2s ease-in-out infinite; }
+#process .workflow-step:is(:hover,:focus-within,:has([open])) { animation-play-state:paused; }
+#process .workflow-step:is(.is-highlight,:has([open])) summary { background:linear-gradient(110deg,#23396c,#392858); border-color:#9c95ff; box-shadow:0 0 25px #7463ff22; }
+#process :is(summary,a):focus-visible { outline:3px solid #73d6ff; outline-offset:5px; }
+#process .workflow-step details > p { margin:12px 0 0; padding:14px; background:var(--wf-surface); border-radius:12px; font-size:13px; }
+#process.workflow-ready .workflow-step details > p { display:none; }
+#process .workflow-info { position:absolute; bottom:0; left:50%; transform:translateX(-50%); width:min(540px,100%); min-height:76px; padding:10px 14px; text-align:center; color:var(--wf-muted); font-size:13px; line-height:1.55; }
+#process .workflow-info strong { color:var(--wf-ink); }
+#process .workflow-info p { margin:4px 0 0; }
+#process.workflow-running :is(.workflow-orbit,.workflow-step,.workflow-step svg) { animation-play-state:running; }
+#process:not(.workflow-running) :is(.workflow-orbit,.workflow-step,.workflow-step svg),#process .workflow-step:is(:hover,:focus-within,:has([open])) { animation-play-state:paused; }
+@keyframes workflow-spin { to { transform:rotate(360deg); } }
+@keyframes workflow-float { 50% { transform:translateY(-8px); } }
+@keyframes workflow-zoom { 50% { transform:scale(1.07); } }
+@keyframes workflow-reveal { from { opacity:0; transform:translateY(16px); clip-path:inset(100% 0 0); } to { opacity:1; transform:none; clip-path:inset(0); } }
+#process.workflow-entered .workflow-center > *,#process.workflow-entered #process-title span { animation:workflow-reveal .75s both; }
+#process.workflow-entered #process-title span:last-child { animation-delay:.15s; }
+#process.workflow-entered .workflow-cta { animation-delay:.35s; }
+#process.workflow-entered .workflow-step details { animation:workflow-reveal .7s both; }
+#process.workflow-entered .workflow-step--2 details { animation-delay:.12s; }
+#process.workflow-entered .workflow-step--3 details { animation-delay:.24s; }
+#process.workflow-entered .workflow-step--4 details { animation-delay:.36s; }
+html[data-theme="light"] #process.workflow { --wf-ink:#101f3b; --wf-muted:#52617c; --wf-surface:rgba(255,255,255,.94); background:radial-gradient(ellipse at 20% 20%,#e1eaff,transparent 60%),#f3f6fc; }
+html[data-theme="light"] #process .workflow-step:is(.is-highlight,:has([open])) summary { background:linear-gradient(110deg,#dfebff,#ede5ff); }
+@media(max-width:1000px) {
+ #process.workflow { padding:28px 14px; }
+ #process .workflow-stage { min-height:610px; }
+ #process .workflow-center { inset:60px 0 auto; transform:none; width:auto; }
+ #process #process-title { font-size:clamp(36px,8vw,56px); }
+ #process .workflow-orbit { width:300px; height:300px; margin-left:-150px; top:0; }
+ #process .workflow-kicker { font-size:9px; letter-spacing:.12em; }
+ #process .workflow-support { font-size:12px; }
+ #process .workflow-steps { position:absolute; top:330px; width:100%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 8px; }
+ #process .workflow-step { position:static; width:auto; }
+ #process .workflow-step--3 { grid-column:2; grid-row:2; }
+ #process .workflow-step--4 { grid-column:1; grid-row:2; }
+ #process .workflow-step summary { gap:5px; padding:12px 9px; min-height:60px; font-size:clamp(15px,3.7vw,21px); }
+ #process .workflow-step svg { width:17px; height:17px; }
+ #process .workflow-number { font-size:9px; }
+ #process .workflow-info { min-height:102px; }
+ @keyframes workflow-float { 50% { transform:translateY(-4px); } }
+}
+@media(prefers-reduced-motion:reduce) { #process.workflow *,#process.workflow *::after { animation:none!important; transition:none!important; } }
+html[data-still] #process.workflow *,html[data-still] #process.workflow *::after { animation:none!important; transition:none!important; }

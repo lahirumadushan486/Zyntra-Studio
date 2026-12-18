@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 
-const html = fs.readFileSync('index.html', 'utf8');
+const html = fs.readFileSync('build-your-package.html', 'utf8');
 const script = fs.readFileSync('js/custom-package-builder.js', 'utf8');
 const helper = fs.readFileSync('js/company-whatsapp.js', 'utf8');
 const styles = fs.readFileSync('css/custom-package-builder.css', 'utf8');

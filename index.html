@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Zyntra Studio Offers | Creative &amp; Digital Solutions</title>
+<script src="js/builder-route.js"></script>
 <script src="js/theme.js"></script>
 <script>
   (() => {
@@ -30,7 +31,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="css/package-chat.css">
-<link rel="stylesheet" href="css/custom-package-builder.css">
 <link rel="stylesheet" href="css/mobile-shoot.css">
 <link rel="stylesheet" href="css/cursor-effects.css">
 <link rel="stylesheet" href="css/snowfall.css">
@@ -48,6 +48,8 @@
 <script defer src="js/service-stack.js"></script>
 <link rel="stylesheet" href="css/mobile-shoot-editorial.css" media="screen">
 <script defer src="js/mobile-shoot-editorial.js"></script>
+<link rel="stylesheet" href="css/selected-work.css" media="screen">
+<script defer src="js/selected-work.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -65,6 +67,9 @@
   "description": "Creative agency in Kaduwela, Sri Lanka specialising in graphic design, on-location mobile shooting, creative production, video editing, AI-assisted content, social media management and website development."
 }
 </script>
+<link rel="stylesheet" href="css/packages-catalog.css" media="screen">
+<link rel="stylesheet" href="css/builder-editorial.css" media="screen">
+<script defer src="js/builder-editorial.js"></script>
 </head>
 <body data-page="home">
 <div id="zyntra-page-loader" role="status" aria-live="polite" aria-label="Loading Zyntra Studio">
@@ -105,7 +110,7 @@
         <li><a href="index.html#services" class="nav-link" data-nav>Services</a></li>
         <li><a href="index.html#personal-portfolio" class="nav-link" data-nav>Portfolio</a></li>
         <li><a href="index.html#our-work" class="nav-link" data-nav>Our Work</a></li>
-        <li><a href="index.html#packages" class="nav-link" data-nav>Packages</a></li>
+        <li><a href="packages.html" class="nav-link" data-nav>Packages</a></li>
         <li><a href="offers.html" class="nav-link nav-link--offers" data-nav>Offers <span class="nav-special" aria-hidden="true">Special</span></a></li>
         <li><a href="index.html#about" class="nav-link" data-nav>About</a></li>
         <li><a href="index.html#contact" class="nav-link" data-nav>Contact</a></li>
@@ -318,7 +323,8 @@
         <symbol id="shoot-editorial-location" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
       </svg>
       <div class="shoot-editorial__layout">
-        <div class="shoot-editorial__intro">
+        <div class="shoot-editorial__copy">
+<div class="shoot-editorial__intro">
           <p class="shoot-editorial__label" data-shoot-reveal>On-location shooting</p>
           <h2 id="mobile-shoot-title">
             <span class="shoot-editorial__mask"><span data-shoot-reveal>Your Location.</span></span>
@@ -326,7 +332,26 @@
           </h2>
           <p class="shoot-editorial__description" data-shoot-reveal>We visit your business location to capture the photos, video footage, or both that your business needs.</p>
         </div>
-        <figure class="shoot-editorial__visual">
+<div class="shoot-editorial__offer" data-shoot-reveal>
+          <h3>5-Hour Mobile Shoot Package</h3>
+          <div class="shoot-editorial__offer-meta">
+            <p class="shoot-editorial__price">Rs. 13,000</p>
+            <span class="shoot-editorial__badge">Colombo Area</span>
+          </div>
+        </div>
+<div class="shoot-editorial__actions" data-shoot-reveal>
+          <div class="shoot-editorial__buttons">
+            <a href="plan-mobile-shoot.html" class="shoot-editorial__button shoot-editorial__button--primary">
+              Plan My Shoot
+              <span class="shoot-editorial__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+            </a>
+            <button class="shoot-editorial__button" type="button" data-share-page>Share This Page</button>
+            <button class="shoot-editorial__button" type="button" data-copy-page>Copy Link</button>
+          </div>
+          <p class="shoot-editorial__status" data-page-share-status role="status" aria-live="polite"></p>
+        </div>
+        </div>
+<figure class="shoot-editorial__visual">
           <div class="shoot-editorial__frame" data-shoot-reveal>
             <img src="https://res.cloudinary.com/tqdnopaj/image/upload/v1788956617/Iphone_Filmmaking.jpg" alt="Smartphone mounted on a mobile gimbal filming a business product on location" loading="lazy">
           </div>
@@ -337,14 +362,7 @@
             <li data-shoot-reveal><div><svg><use href="#shoot-editorial-camera"/></svg><span>Photography &amp; Video Capture</span></div></li>
           </ul>
         </figure>
-        <div class="shoot-editorial__offer" data-shoot-reveal>
-          <h3>5-Hour Mobile Shoot Package</h3>
-          <div class="shoot-editorial__offer-meta">
-            <p class="shoot-editorial__price">Rs. 13,000</p>
-            <span class="shoot-editorial__badge">Colombo Area</span>
-          </div>
-        </div>
-        <div class="shoot-editorial__features">
+<div class="shoot-editorial__features">
           <h3>Package Inclusions</h3>
           <ul>
             <li data-shoot-reveal><svg aria-hidden="true"><use href="#shoot-editorial-phone"/></svg><span>iPhone 17 Pro Max</span></li>
@@ -356,220 +374,187 @@
             <li data-shoot-reveal><svg aria-hidden="true"><use href="#shoot-editorial-location"/></svg><span>Travel within the agreed Colombo service area</span></li>
           </ul>
         </div>
-        <div class="shoot-editorial__terms">
+<div class="shoot-editorial__terms">
           <p>The Rs. 13,000 package covers the agreed Colombo service area. For locations outside Colombo, contact Zyntra Studio to confirm additional travel charges.</p>
           <p>Final video editing and photo retouching are not included in the shoot package and are quoted separately.</p>
           <p>Additional shooting time or locations require a separate agreement.</p>
-        </div>
-        <div class="shoot-editorial__actions" data-shoot-reveal>
-          <div class="shoot-editorial__buttons">
-            <a href="plan-mobile-shoot.html" class="shoot-editorial__button shoot-editorial__button--primary">
-              Plan My Shoot
-              <span class="shoot-editorial__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
-            </a>
-            <button class="shoot-editorial__button" type="button" data-share-page>Share This Page</button>
-            <button class="shoot-editorial__button" type="button" data-copy-page>Copy Link</button>
-          </div>
-          <p class="shoot-editorial__status" data-page-share-status role="status" aria-live="polite"></p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- 4. Creative process -->
-  <section class="section process-journey-section" id="process" data-process-journey aria-labelledby="process-title">
-    <div class="process-journey__backdrop" aria-hidden="true"></div>
-    <div class="section-inner process-journey__inner">
-      <header class="process-journey__header">
-        <div class="process-journey__heading">
-          <p class="eyebrow">How we work</p>
-          <h2 id="process-title">A clear process from idea to delivery.</h2>
-        </div>
-        <div class="process-journey__intro">
-          <span class="process-journey__status"><i aria-hidden="true"></i>04 step creative workflow</span>
-          <p>A focused creative workflow built to turn your ideas into content that connects, performs and grows your brand.</p>
-        </div>
-      </header>
-      <div class="process-journey__track" aria-hidden="true">
-        <span class="process-journey__track-stage"><i></i><b></b></span>
-        <span class="process-journey__track-stage"><i></i><b></b></span>
-        <span class="process-journey__track-stage"><i></i><b></b></span>
-        <span class="process-journey__track-stage"><i></i></span>
+  <section class="section workflow" id="process" aria-labelledby="process-title">
+    <link rel="stylesheet" href="css/workflow.css">
+    <div class="workflow-stage">
+      <div class="workflow-orbit" aria-hidden="true"><i></i><b></b><span></span></div>
+      <div class="workflow-center">
+        <p class="workflow-kicker">04 STEP CREATIVE WORKFLOW</p>
+        <h2 id="process-title"><span>OUR CREATIVE</span><span>PROCESS.</span></h2>
+        <p class="workflow-support">A clear process from idea to delivery.</p>
+        <a class="workflow-cta" href="index.html#contact">START YOUR PROJECT <span aria-hidden="true">↗</span></a>
       </div>
-      <ol class="process-journey__cards">
-        <li class="process-journey__card" data-process-step="1" tabindex="0">
-          <span class="process-journey__number" aria-hidden="true">01</span>
-          <div class="process-journey__icon" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><circle cx="21" cy="21" r="11"></circle><path d="m29 29 10 10M21 15v12M15 21h12"></path><circle cx="21" cy="21" r="3"></circle></svg></div>
-          <p class="process-journey__step-label">Step 01</p>
-          <h3>Discover</h3>
-          <p class="process-journey__description">Understand the business, target audience, goals, budget and timeline.</p>
-        </li>
-        <li class="process-journey__card" data-process-step="2" tabindex="0">
-          <span class="process-journey__number" aria-hidden="true">02</span>
-          <div class="process-journey__icon" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M13 7h17l7 7v27H13z"></path><path d="M30 7v8h7M19 23h12M19 29h12M19 35h8"></path><circle cx="17" cy="12" r="1.5"></circle></svg></div>
-          <p class="process-journey__step-label">Step 02</p>
-          <h3>Plan</h3>
-          <p class="process-journey__description">Develop the concept, content direction, shot list or design plan.</p>
-        </li>
-        <li class="process-journey__card" data-process-step="3" tabindex="0">
-          <span class="process-journey__number" aria-hidden="true">03</span>
-          <div class="process-journey__icon" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M8 17h7l3-5h12l3 5h7v23H8z"></path><circle cx="24" cy="28" r="7"></circle><path d="M36 22h.01M13 10l4-4"></path></svg></div>
-          <p class="process-journey__step-label">Step 03</p>
-          <h3>Create</h3>
-          <p class="process-journey__description">Design, shoot, edit and produce the content with professional attention to every detail.</p>
-        </li>
-        <li class="process-journey__card process-journey__card--final" data-process-step="4" tabindex="0">
-          <span class="process-journey__number" aria-hidden="true">04</span>
-          <div class="process-journey__icon" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M10 38 23 25l7 7 9-13"></path><path d="M31 19h8v8M12 25V10h15"></path><path d="M17 16h5M17 21h8"></path></svg></div>
-          <p class="process-journey__step-label">Step 04</p>
-          <h3>Deliver &amp; Grow</h3>
-          <p class="process-journey__description">Provide final content, schedule posts when included, support promotions and review results.</p>
-          <span class="process-journey__ready"><i aria-hidden="true"></i>Ready to grow</span>
-        </li>
-      </ol>
+      <ol class="workflow-steps"><li class="workflow-step workflow-step--1"><details><summary><span class="workflow-number">01</span><svg viewBox="0 0 48 48" focusable="false"><circle cx="21" cy="21" r="11"></circle><path d="m29 29 10 10M21 15v12M15 21h12"></path><circle cx="21" cy="21" r="3"></circle></svg><span>Discover</span><span aria-hidden="true">↗</span></summary><p>Understand the business, target audience, goals, budget and timeline.</p></details></li><li class="workflow-step workflow-step--2"><details><summary><span class="workflow-number">02</span><svg viewBox="0 0 48 48" focusable="false"><path d="M13 7h17l7 7v27H13z"></path><path d="M30 7v8h7M19 23h12M19 29h12M19 35h8"></path><circle cx="17" cy="12" r="1.5"></circle></svg><span>Plan</span><span aria-hidden="true">↗</span></summary><p>Develop the concept, content direction, shot list or design plan.</p></details></li><li class="workflow-step workflow-step--3"><details><summary><span class="workflow-number">03</span><svg viewBox="0 0 48 48" focusable="false"><path d="M8 17h7l3-5h12l3 5h7v23H8z"></path><circle cx="24" cy="28" r="7"></circle><path d="M36 22h.01M13 10l4-4"></path></svg><span>Create</span><span aria-hidden="true">↗</span></summary><p>Design, shoot, edit and produce the content with professional attention to every detail.</p></details></li><li class="workflow-step workflow-step--4"><details><summary><span class="workflow-number">04</span><svg viewBox="0 0 48 48" focusable="false"><path d="M10 38 23 25l7 7 9-13"></path><path d="M31 19h8v8M12 25V10h15"></path><path d="M17 16h5M17 21h8"></path></svg><span>Deliver &amp; Grow</span><span aria-hidden="true">↗</span></summary><p>Provide final content, schedule posts when included, support promotions and review results.</p></details></li></ol>
+      <div class="workflow-info" aria-live="polite" aria-atomic="true"></div>
     </div>
+    <script defer src="js/workflow.js"></script>
   </section>
 
   <!-- Personal portfolio card -->
-  <section class="section personal-portfolio-card-section" id="personal-portfolio">
-    <div class="personal-portfolio-card-section__inner">
-      <article class="personal-portfolio-card reveal" id="personal-portfolio-card" tabindex="0" aria-labelledby="personal-portfolio-card-name">
-        <div class="personal-portfolio-card__content">
-          <div class="personal-portfolio-card__meta">
-            <p class="personal-portfolio-card__eyebrow">Creative Professional</p>
-            <span class="personal-portfolio-card__brand brand-lockup brand-lockup--compact" data-brand-logo>
-              <span class="brand-logo-box">
-                <img class="brand-logo-image" alt="Zyntra Studio logo" width="20" height="20" loading="lazy" hidden>
-                <span class="brand-logo-fallback" aria-hidden="true">ZS</span>
-              </span>
-              <span class="brand-name"><span class="brand-name__primary">Zyntra</span><span class="brand-name__accent">Studio</span></span>
-            </span>
+  <section class="studio-portfolio" id="personal-portfolio" aria-labelledby="studio-portfolio-title">
+    <link rel="stylesheet" href="css/studio-portfolio.css">
+    <div class="studio-portfolio__inner">
+      <div class="studio-experience" aria-label="4 plus years of creative experience">
+        <div class="studio-circles" aria-hidden="true"><i></i><i></i><i></i></div>
+        <span class="studio-badge">GRAPHIC DESIGN</span>
+        <span class="studio-badge">VIDEO EDITING</span>
+        <div class="studio-experience__number" aria-hidden="true"><span data-studio-count>4</span><span class="studio-plus">+</span></div>
+        <p class="studio-experience__label">YEARS OF<br>CREATIVE EXPERIENCE</p>
+        <span class="studio-badge">DIGITAL MARKETING</span>
+        <span class="studio-badge">WEB DESIGN &amp; DEVELOPMENT</span>
+      </div>
+      <div class="studio-portfolio__content">
+        <p class="studio-label" data-studio-reveal>ZYNTRA STUDIO — PORTFOLIO</p>
+        <h2 id="studio-portfolio-title"><span class="studio-mask"><span data-studio-reveal>WE TURN CREATIVE IDEAS</span></span> <span class="studio-mask"><span data-studio-reveal>INTO POWERFUL</span></span> <span class="studio-mask"><span data-studio-reveal>DIGITAL EXPERIENCES.</span></span></h2>
+        <div class="studio-story">
+          <figure class="studio-work-image studio-work-image--small" data-studio-reveal><img src="assets/studio-portfolio/zyntra-packages.webp" alt="Zyntra Studio website package design" width="1000" height="833" loading="lazy" decoding="async"></figure>
+          <div class="studio-story__copy" data-studio-reveal>
+            <p>Zyntra Studio is an independent creative studio specialising in graphic design, video editing, creative production, social media marketing, AI content creation and website development.</p>
+            <p>We combine creativity, strategic thinking and modern technology to create professional digital experiences that help businesses communicate, connect and grow.</p>
+            <a class="studio-cta" href="#our-work">EXPLORE OUR WORK <span aria-hidden="true">↗</span></a>
           </div>
-
-          <h2 class="personal-portfolio-card__name" id="personal-portfolio-card-name">Lahiru Madushan</h2>
-          <p class="personal-portfolio-card__role">Graphic Designer &amp; Video Editor</p>
-          <p class="personal-portfolio-card__description">Creating powerful visual content, professional designs and engaging video experiences for modern brands.</p>
-
-          <div class="personal-portfolio-card__software">
-            <h3>Software I Use</h3>
-            <ul class="personal-portfolio-card__badges" aria-label="Design and video software">
-              <li class="personal-portfolio-card__badge personal-portfolio-card__badge--premiere">
-                <img src="assets/personal-portfolio/adobe-premiere-pro.svg" alt="Adobe Premiere Pro logo" width="28" height="28">
-                <span>Premiere Pro</span>
-              </li>
-              <li class="personal-portfolio-card__badge personal-portfolio-card__badge--after-effects">
-                <img src="assets/personal-portfolio/adobe-after-effects.svg" alt="Adobe After Effects logo" width="28" height="28">
-                <span>After Effects</span>
-              </li>
-              <li class="personal-portfolio-card__badge personal-portfolio-card__badge--illustrator">
-                <img src="assets/personal-portfolio/adobe-illustrator.svg" alt="Adobe Illustrator logo" width="28" height="28">
-                <span>Illustrator</span>
-              </li>
-              <li class="personal-portfolio-card__badge personal-portfolio-card__badge--photoshop">
-                <img src="assets/personal-portfolio/adobe-photoshop.svg" alt="Adobe Photoshop logo" width="28" height="28">
-                <span>Photoshop</span>
-              </li>
-              <li class="personal-portfolio-card__badge personal-portfolio-card__badge--indesign">
-                <img src="assets/personal-portfolio/adobe-indesign.svg" alt="Adobe InDesign logo" width="28" height="28">
-                <span>InDesign</span>
-              </li>
-            </ul>
-          </div>
+          <figure class="studio-work-image studio-work-image--large" data-studio-reveal><img src="assets/studio-portfolio/zyntra-home.webp" alt="Zyntra Studio homepage design and creative service presentation" width="1000" height="833" loading="lazy" decoding="async"></figure>
         </div>
-
-        <div class="personal-portfolio-card__portrait" aria-label="Portrait area">
-          <div class="personal-portfolio-card__portrait-shape" aria-hidden="true"></div>
-          <!-- Replace only this src value when your final portrait is ready. -->
-          <img src="assets/personal-portfolio/lahiru-portrait-placeholder.png" alt="Temporary professional portrait for Lahiru Madushan" width="1024" height="1280">
+      </div>
+    </div>
+    <script defer src="js/studio-portfolio.js"></script>
+  </section>
+  <section class="studio-team" id="creative-team" aria-labelledby="studio-team-title">
+    <div class="studio-team__inner">
+      <article class="studio-person" id="personal-portfolio-card" aria-labelledby="personal-portfolio-card-name">
+        <div class="studio-person__image" data-studio-reveal>
+          <div class="studio-person__halo" aria-hidden="true"></div>
+          <img src="assets/personal-portfolio/lahiru-portrait-placeholder.png" alt="Lahiru Madushan, Graphic Designer and Video Editor" width="1126" height="1402" loading="lazy" decoding="async">
+        </div>
+        <div class="studio-person__identity">
+          <h3 id="personal-portfolio-card-name" data-studio-reveal>LAHIRU MADUSHAN</h3>
+          <p data-studio-reveal>Graphic Designer &amp; Video Editor</p>
         </div>
       </article>
+      <div class="studio-team__copy">
+        <p class="studio-label" data-studio-reveal>CREATIVE TEAM</p>
+        <h2 id="studio-team-title"><span class="studio-mask"><span data-studio-reveal>THE CREATIVE MIND</span></span> <span class="studio-mask"><span data-studio-reveal>BEHIND ZYNTRA.</span></span></h2>
+        <p data-studio-reveal>Creating powerful visual content, professional designs and engaging video experiences for modern brands.</p>
+        <p data-studio-reveal>Combining creative design, visual storytelling and modern editing techniques to transform ideas into professional digital content.</p>
+        <div class="studio-tools">
+          <h3 data-studio-reveal>Software I Use</h3>
+          <ul aria-label="Design and video software"><li data-studio-reveal><img src="assets/personal-portfolio/adobe-premiere-pro.svg" alt="Adobe Premiere Pro logo" width="28" height="28" loading="lazy"><span>Premiere Pro</span></li><li data-studio-reveal><img src="assets/personal-portfolio/adobe-after-effects.svg" alt="Adobe After Effects logo" width="28" height="28" loading="lazy"><span>After Effects</span></li><li data-studio-reveal><img src="assets/personal-portfolio/adobe-illustrator.svg" alt="Adobe Illustrator logo" width="28" height="28" loading="lazy"><span>Illustrator</span></li><li data-studio-reveal><img src="assets/personal-portfolio/adobe-photoshop.svg" alt="Adobe Photoshop logo" width="28" height="28" loading="lazy"><span>Photoshop</span></li><li data-studio-reveal><img src="assets/personal-portfolio/adobe-indesign.svg" alt="Adobe InDesign logo" width="28" height="28" loading="lazy"><span>InDesign</span></li></ul>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- 5. Featured portfolio -->
-  <section class="section" id="our-work">
+  <section class="section" id="our-work" aria-labelledby="selected-work-title">
     <div class="section-inner portfolio-container">
-      <div class="section-head reveal">
-        <p class="eyebrow">Selected work</p>
-        <h2>A look at the kind of work we produce.</h2>
-      </div>
+      <header class="work-header">
+        <div class="work-header__index"><span aria-hidden="true">05</span><span aria-hidden="true"></span><span>Selected Work</span></div>
+        <h2 id="selected-work-title"><span class="work-mask"><span>A look at the kind of</span></span> <span class="work-mask"><span>work we produce.</span></span></h2>
+      </header>
 
       <!-- Portfolio filters -->
-      <div class="filter-bar reveal" role="tablist" aria-label="Filter portfolio by category">
-        <button class="filter-btn is-active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="graphic">Graphic Design</button>
-        <button class="filter-btn" data-filter="video">Video</button>
-        <button class="filter-btn" data-filter="mobile">Mobile Shooting</button>
-        <button class="filter-btn" data-filter="ai">AI Content</button>
-        <button class="filter-btn" data-filter="social">Social Media</button>
-        <button class="filter-btn" data-filter="web">Websites</button>
+      <div class="work-filters" role="group" aria-label="Filter portfolio by category">
+        <button type="button" aria-pressed="true" aria-controls="portfolio-grid" data-filter="all">All</button>
+        <button type="button" aria-pressed="false" aria-controls="portfolio-grid" data-filter="graphic">Graphic Design</button>
+        <button type="button" aria-pressed="false" aria-controls="portfolio-grid" data-filter="video">Video</button>
+        <button type="button" aria-pressed="false" aria-controls="portfolio-grid" data-filter="mobile">Mobile Shooting</button>
+        <button type="button" aria-pressed="false" aria-controls="portfolio-grid" data-filter="ai">AI Content</button>
+        <button type="button" aria-pressed="false" aria-controls="portfolio-grid" data-filter="social">Social Media</button>
+        <button type="button" aria-pressed="false" aria-controls="portfolio-grid" data-filter="web">Websites</button>
       </div>
 
-      <div class="portfolio-grid" id="portfolio-grid">
-        <!-- Replace each image below with a file inside images/portfolio/ -->
-        <article class="portfolio-card reveal" data-category="social">
-          <img class="portfolio-card__image" src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?q=80&w=800&auto=format&fit=crop" alt="Placeholder image for a social media campaign project" loading="lazy">
-          <div class="portfolio-body portfolio-card__content">
-            <p class="portfolio-cat">Social Media</p>
+      <div class="work-projects" id="portfolio-grid">
+        <article class="work-project" data-category="social">
+          <p class="work-project__category"><span class="work-mask"><span>Social Media</span></span></p>
+          <button type="button" class="work-project__media" data-project-image aria-haspopup="dialog" aria-label="View project: Social Media Campaign">
+            <img class="work-project__image" src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?q=80&w=800&auto=format&fit=crop" alt="Placeholder image for a social media campaign project" loading="lazy">
+          </button>
+          <div class="work-project__details">
+            <p class="sr-only">Social Media</p>
             <h3>Social Media Campaign</h3>
-            <p class="portfolio-desc">A month of coordinated posts and captions built around one campaign idea.</p>
-            <div class="tag-row"><span class="tag">Content Strategy</span><span class="tag">Design</span></div>
-            <button class="text-link portfolio-card__link" data-modal-open data-title="Social Media Campaign" data-type="Social Media" data-service="Content strategy, graphic design, captions" data-direction="A cohesive visual system carried across a month of posts to build recognition." data-deliverables="Content calendar, static posts, captions and hashtags">View project</button>
+            <p class="work-project__description">A month of coordinated posts and captions built around one campaign idea.</p>
+            <div class="work-project__tags"><span class="work-project__tag">Content Strategy</span><span class="work-project__tag">Design</span></div>
+            <button type="button" class="work-project__link" aria-haspopup="dialog" data-modal-open data-title="Social Media Campaign" data-type="Social Media" data-service="Content strategy, graphic design, captions" data-direction="A cohesive visual system carried across a month of posts to build recognition." data-deliverables="Content calendar, static posts, captions and hashtags">View project <span aria-hidden="true">↗</span></button>
           </div>
         </article>
 
-        <article class="portfolio-card reveal" data-category="graphic">
-          <img class="portfolio-card__image" src="https://images.unsplash.com/photo-1620121692029-d088224ddc74?q=80&w=800&auto=format&fit=crop" alt="Placeholder image for a product promotion design project" loading="lazy">
-          <div class="portfolio-body portfolio-card__content">
-            <p class="portfolio-cat">Graphic Design</p>
+        <article class="work-project" data-category="graphic">
+          <p class="work-project__category"><span class="work-mask"><span>Graphic Design</span></span></p>
+          <button type="button" class="work-project__media" data-project-image aria-haspopup="dialog" aria-label="View project: Product Promotion">
+            <img class="work-project__image" src="https://images.unsplash.com/photo-1620121692029-d088224ddc74?q=80&w=800&auto=format&fit=crop" alt="Placeholder image for a product promotion design project" loading="lazy">
+          </button>
+          <div class="work-project__details">
+            <p class="sr-only">Graphic Design</p>
             <h3>Product Promotion</h3>
-            <p class="portfolio-desc">A promotional design set built to highlight a product's key features.</p>
-            <div class="tag-row"><span class="tag">Poster</span><span class="tag">Ad Creative</span></div>
-            <button class="text-link portfolio-card__link" data-modal-open data-title="Product Promotion" data-type="Graphic Design" data-service="Promotional poster and ad creative design" data-direction="Bold, product-first layouts designed for quick understanding on a feed." data-deliverables="Feed post, story version, print-ready poster">View project</button>
+            <p class="work-project__description">A promotional design set built to highlight a product's key features.</p>
+            <div class="work-project__tags"><span class="work-project__tag">Poster</span><span class="work-project__tag">Ad Creative</span></div>
+            <button type="button" class="work-project__link" aria-haspopup="dialog" data-modal-open data-title="Product Promotion" data-type="Graphic Design" data-service="Promotional poster and ad creative design" data-direction="Bold, product-first layouts designed for quick understanding on a feed." data-deliverables="Feed post, story version, print-ready poster">View project <span aria-hidden="true">↗</span></button>
           </div>
         </article>
 
-        <article class="portfolio-card reveal" data-category="video">
-          <img class="portfolio-card__image" src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?q=80&w=800&auto=format&fit=crop" alt="Placeholder image for a corporate video project" loading="lazy">
-          <div class="portfolio-body portfolio-card__content">
-            <p class="portfolio-cat">Video</p>
+        <article class="work-project" data-category="video">
+          <p class="work-project__category"><span class="work-mask"><span>Video Editing</span></span></p>
+          <button type="button" class="work-project__media" data-project-image aria-haspopup="dialog" aria-label="View project: Corporate Video">
+            <img class="work-project__image" src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?q=80&w=800&auto=format&fit=crop" alt="Placeholder image for a corporate video project" loading="lazy">
+          </button>
+          <div class="work-project__details">
+            <p class="sr-only">Video</p>
             <h3>Corporate Video</h3>
-            <p class="portfolio-desc">A business introduction video edited from client-provided footage.</p>
-            <div class="tag-row"><span class="tag">Video Editing</span><span class="tag">Captions</span></div>
-            <button class="text-link portfolio-card__link" data-modal-open data-title="Corporate Video" data-type="Video" data-service="Video editing, colour correction, captions" data-direction="A clear narrative structure introducing the business and its offering." data-deliverables="Full HD video, captioned version, vertical cut">View project</button>
+            <p class="work-project__description">A business introduction video edited from client-provided footage.</p>
+            <div class="work-project__tags"><span class="work-project__tag">Video Editing</span><span class="work-project__tag">Captions</span></div>
+            <button type="button" class="work-project__link" aria-haspopup="dialog" data-modal-open data-title="Corporate Video" data-type="Video" data-service="Video editing, colour correction, captions" data-direction="A clear narrative structure introducing the business and its offering." data-deliverables="Full HD video, captioned version, vertical cut">View project <span aria-hidden="true">↗</span></button>
           </div>
         </article>
 
-        <article class="portfolio-card reveal" data-category="ai">
-          <img class="portfolio-card__image" src="https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=800&auto=format&fit=crop" alt="Placeholder image for an AI promotional video project" loading="lazy">
-          <div class="portfolio-body portfolio-card__content">
-            <p class="portfolio-cat">AI Content</p>
+        <article class="work-project" data-category="ai">
+          <p class="work-project__category"><span class="work-mask"><span>AI Content</span></span></p>
+          <button type="button" class="work-project__media" data-project-image aria-haspopup="dialog" aria-label="View project: AI Promotional Video">
+            <img class="work-project__image" src="https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=800&auto=format&fit=crop" alt="Placeholder image for an AI promotional video project" loading="lazy">
+          </button>
+          <div class="work-project__details">
+            <p class="sr-only">AI Content</p>
             <h3>AI Promotional Video</h3>
-            <p class="portfolio-desc">An AI-assisted concept video combining generated scenes with voice-over.</p>
-            <div class="tag-row"><span class="tag">AI Video</span><span class="tag">Script</span></div>
-            <button class="text-link portfolio-card__link" data-modal-open data-title="AI Promotional Video" data-type="AI Content" data-service="AI scene generation, script, voice-over, editing" data-direction="A scene-by-scene concept built to be difficult to shoot traditionally." data-deliverables="Vertical AI video, script, voice-over track">View project</button>
+            <p class="work-project__description">An AI-assisted concept video combining generated scenes with voice-over.</p>
+            <div class="work-project__tags"><span class="work-project__tag">AI Video</span><span class="work-project__tag">Script</span></div>
+            <button type="button" class="work-project__link" aria-haspopup="dialog" data-modal-open data-title="AI Promotional Video" data-type="AI Content" data-service="AI scene generation, script, voice-over, editing" data-direction="A scene-by-scene concept built to be difficult to shoot traditionally." data-deliverables="Vertical AI video, script, voice-over track">View project <span aria-hidden="true">↗</span></button>
           </div>
         </article>
 
-        <article class="portfolio-card reveal" data-category="mobile">
-          <img class="portfolio-card__image" src="https://images.unsplash.com/photo-1533228876829-65c94e7b5025?q=80&w=800&auto=format&fit=crop" alt="Placeholder image for an on-location business reel project" loading="lazy">
-          <div class="portfolio-body portfolio-card__content">
-            <p class="portfolio-cat">On-Location Mobile Shooting</p>
+        <article class="work-project" data-category="mobile">
+          <p class="work-project__category"><span class="work-mask"><span>Mobile Shooting</span></span></p>
+          <button type="button" class="work-project__media" data-project-image aria-haspopup="dialog" aria-label="View project: On-Location Business Reel">
+            <img class="work-project__image" src="https://images.unsplash.com/photo-1533228876829-65c94e7b5025?q=80&w=800&auto=format&fit=crop" alt="Placeholder image for an on-location business reel project" loading="lazy">
+          </button>
+          <div class="work-project__details">
+            <p class="sr-only">On-Location Mobile Shooting</p>
             <h3>On-Location Business Reel</h3>
-            <p class="portfolio-desc">A short reel filmed on-site with a mobile gimbal setup.</p>
-            <div class="tag-row"><span class="tag">On-Location Mobile Shooting</span><span class="tag">Reel</span></div>
-            <button class="text-link portfolio-card__link" data-modal-open data-title="On-Location Business Reel" data-type="On-Location Mobile Shooting" data-service="On-location filming, gimbal footage, editing" data-direction="Fast-paced vertical coverage of the business space, team and products." data-deliverables="Vertical reel, raw highlight clips">View project</button>
+            <p class="work-project__description">A short reel filmed on-site with a mobile gimbal setup.</p>
+            <div class="work-project__tags"><span class="work-project__tag">On-Location Mobile Shooting</span><span class="work-project__tag">Reel</span></div>
+            <button type="button" class="work-project__link" aria-haspopup="dialog" data-modal-open data-title="On-Location Business Reel" data-type="On-Location Mobile Shooting" data-service="On-location filming, gimbal footage, editing" data-direction="Fast-paced vertical coverage of the business space, team and products." data-deliverables="Vertical reel, raw highlight clips">View project <span aria-hidden="true">↗</span></button>
           </div>
         </article>
 
-        <article class="portfolio-card reveal" data-category="web">
-          <img class="portfolio-card__image" src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?q=80&w=800&auto=format&fit=crop" alt="Placeholder image for a website design project" loading="lazy">
-          <div class="portfolio-body portfolio-card__content">
-            <p class="portfolio-cat">Websites</p>
+        <article class="work-project" data-category="web">
+          <p class="work-project__category"><span class="work-mask"><span>Web Design</span></span></p>
+          <button type="button" class="work-project__media" data-project-image aria-haspopup="dialog" aria-label="View project: Website Design">
+            <img class="work-project__image" src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?q=80&w=800&auto=format&fit=crop" alt="Placeholder image for a website design project" loading="lazy">
+          </button>
+          <div class="work-project__details">
+            <p class="sr-only">Websites</p>
             <h3>Website Design</h3>
-            <p class="portfolio-desc">A responsive business website with WhatsApp integration.</p>
-            <div class="tag-row"><span class="tag">Web Design</span><span class="tag">Responsive</span></div>
-            <button class="text-link portfolio-card__link" data-modal-open data-title="Website Design" data-type="Websites" data-service="Website design and front-end development" data-direction="A clean, mobile-first layout focused on clear navigation and contact." data-deliverables="Responsive website, contact form, WhatsApp integration">View project</button>
+            <p class="work-project__description">A responsive business website with WhatsApp integration.</p>
+            <div class="work-project__tags"><span class="work-project__tag">Web Design</span><span class="work-project__tag">Responsive</span></div>
+            <button type="button" class="work-project__link" aria-haspopup="dialog" data-modal-open data-title="Website Design" data-type="Websites" data-service="Website design and front-end development" data-direction="A clean, mobile-first layout focused on clear navigation and contact." data-deliverables="Responsive website, contact form, WhatsApp integration">View project <span aria-hidden="true">↗</span></button>
           </div>
         </article>
       </div>
@@ -593,513 +578,158 @@
     </div>
   </div>
 
-  <!-- 6. Packages preview -->
-  <section class="section alt-bg" id="packages">
+  <!-- Custom package preview -->
+  <section class="section catalogue-preview custom-builder-promo" id="build-your-package" aria-labelledby="custom-preview-title">
     <div class="section-inner">
-      <div class="section-head reveal">
-        <p class="eyebrow">Investment</p>
-        <h2>Clear packages. Creative work that fits your business.</h2>
-      </div>
-
-      <div class="package-grid">
-        <article class="package-card reveal" data-package-id="starter-trial">
-          <h3>Starter Trial</h3>
-          <p class="price">Rs. 8,000<span>/month</span></p>
-          <ul>
-            <li>05 Creative Social Media Posts</li>
-            <li>02 Basic Edited Videos &mdash; Up to 30 Seconds Each</li>
-            <li>Monthly Performance Report</li>
-            <li>Available exclusively to new clients</li>
-            <li>Maximum trial period of 1 month</li>
-          </ul>
-          <button class="btn btn-outline pkg-whatsapp" data-package="Starter Trial">Choose Starter Trial</button>
-        </article>
-
-        <article class="package-card starter-limited-offer-card reveal" data-package-id="starter-limited-offer" data-limited-offer-preview>
-          <span class="starter-limited-offer__new" data-offer-badge></span>
-          <span class="starter-limited-offer__label" data-offer-label></span>
-          <h3></h3>
-          <p class="starter-limited-offer__discount" data-offer-discount></p>
-          <div class="starter-limited-offer__pricing">
-            <p class="starter-limited-offer__original"><span class="sr-only">Original price: </span><del data-offer-original-price></del></p>
-            <p class="price"><strong data-offer-price></strong><span data-offer-period></span></p>
-          </div>
-          <p class="starter-limited-offer__description" data-offer-description></p>
-          <h4 class="starter-limited-offer__included">What’s Included</h4>
-          <ul></ul>
-          <p class="starter-limited-offer__advertising-note" data-offer-advertising-note></p>
-          <div class="starter-limited-offer__customisation">
-            <strong data-offer-note-label></strong>
-            <p data-offer-note></p>
-          </div>
-          <button class="btn starter-limited-offer__cta pkg-whatsapp" type="button" data-package="Starter Limited Offer">Choose Starter Limited Offer</button>
-        </article>
-
-        <article class="package-card is-popular reveal" data-package-id="starter" data-starter-preview>
-          <span class="popular-badge">Popular</span>
-          <h3 class="package-chat__starter-heading"></h3>
-          <p class="price"></p>
-          <ul></ul>
-          <p class="package-note"></p>
-          <button class="btn btn-primary pkg-whatsapp" type="button">Choose Starter Package</button>
-        </article>
-
-        <article class="package-card reveal" data-package-id="custom-creative-project">
-          <h3>Custom Creative Project</h3>
-          <p class="price">Request a Quote</p>
-          <ul>
-            <li>On-Location Mobile Shooting</li>
-            <li>Creative Production and event coverage</li>
-            <li>Graphic design and AI content</li>
-            <li>Social Media Management</li>
-            <li>Website Design &amp; Development</li>
-          </ul>
-          <button class="btn btn-outline pkg-whatsapp" data-package="Custom Creative Project">Build My Package</button>
-        </article>
-      </div>
-
-      <aside class="duo-promo" data-duo-promo hidden>
-        <div>
-          <h3 class="package-chat__business-duo-heading"></h3>
-          <p data-duo-subtitle></p>
-          <p class="duo-promo__price" data-duo-price></p>
-        </div>
-        <a class="btn btn-outline">View Duo Package</a>
-      </aside>
-
-      <p class="section-note reveal">Full package details, exclusions and two more monthly and AI video plans are listed below in the Packages section.</p>
-    </div>
-  </section>
-
-  <!-- Full packages detail (all 6 packages, since single page) -->
-  <section class="section" id="packages-full">
-    <div class="section-inner">
-      <div class="package-grid package-grid-full">
-        <article class="package-card reveal" data-package-id="monthly-video-editing">
-          <h3>Monthly Video Editing</h3>
-          <p class="price">Rs. 15,000<span>/month</span></p>
-          <ul>
-            <li>5 edited videos</li>
-            <li>Duration approx. 1-1.50 minutes</li>
-            <li>Client-provided footage</li>
-            <li>Music and sound effects</li>
-            <li>Basic captions</li>
-            <li>Logo and contact placement</li>
-            <li>Full HD delivery</li>
-          </ul>
-          <p class="package-note">Motion graphics, advertising, boosting, shooting and urgent edits may be charged separately. Clear editing deadlines must be provided.</p>
-          <button class="btn btn-outline pkg-whatsapp" data-package="Monthly Video Editing">Choose Monthly Video Editing</button>
-        </article>
-
-        <article class="package-card reveal" data-package-id="ai-video-plan-a">
-          <h3>AI Video Plan A</h3>
-          <p class="price">Rs. 3,500<span>/video</span></p>
-          <ul>
-            <li>Video up to 45 seconds</li>
-            <li>AI and stock footage combination</li>
-            <li>Script and voice over</li>
-            <li>Music and sound effects</li>
-            <li>Captions, logo and contact details</li>
-            <li>Full HD vertical format</li>
-            <li>Up to 2 reasonable revisions</li>
-          </ul>
-          <button class="btn btn-outline pkg-whatsapp" data-package="AI Video Plan A">Choose AI Video Plan A</button>
-        </article>
-
-        <article class="package-card reveal" data-package-id="ai-video-plan-b">
-          <h3>AI Video Plan B</h3>
-          <p class="price">Rs. 5,500<span>/video</span></p>
-          <ul>
-            <li>Video up to approx. 1.5 minute</li>
-            <li>More detailed AI production</li>
-            <li>Script and voice-over</li>
-            <li>Music and sound effects</li>
-            <li>Captions, logo and contact details</li>
-            <li>Full HD vertical format</li>
-            <li>Up to 2 reasonable revisions</li>
-          </ul>
-          <button class="btn btn-outline pkg-whatsapp" data-package="AI Video Plan B">Choose AI Video Plan B</button>
-        </article>
-      </div>
-
-      <p class="disclaimer reveal">Package prices cover only the deliverables specifically listed. Full Facebook or Instagram page management, paid advertising, Meta ad spend, on-location shooting, travel, advanced motion graphics, urgent delivery, domain, hosting and additional revisions are charged separately unless stated in the quotation. Final deliverables, deadlines and payment terms will be confirmed before the project begins.</p>
-    </div>
-  </section>
-
-  <!-- Build Your Own Package calculator -->
-  <section id="build-your-package" aria-labelledby="custom-package-title">
-    <div class="section" id="custom-package-builder">
-    <div class="section-inner custom-package-builder__inner">
-      <header class="custom-package-builder__header reveal">
-        <p class="eyebrow">Flexible content planning</p>
-        <h2 id="custom-package-title">Build Your Own Package</h2>
-        <p class="custom-package-builder__sinhala" lang="si">ඔබේ Business එකට ගැලපෙන Package එක ඔබම හදාගන්න</p>
-        <p>Posts, videos සහ අවශ්‍ය නම් social media management තෝරන්න. ඔබේ package එකේ මුළු මිල පහතින් බලන්න.</p>
-        <div class="custom-package-builder__share-actions" aria-label="Share the package builder">
-          <button class="btn custom-package-builder__share-button" id="custom-package-share" type="button" aria-label="Share a direct link to the Build Your Own Package section">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"></path></svg>
-            <span>Share Link</span>
-          </button>
-          <button class="btn custom-package-builder__share-button" id="custom-package-copy-link" type="button" aria-label="Copy a direct link to the Build Your Own Package section">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>
-            <span>Copy Link</span>
-          </button>
-        </div>
-        <p class="custom-package-builder__share-status" id="custom-package-share-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      <header class="custom-builder-promo__copy">
+        <p class="catalogue-kicker" data-builder-enter>Custom Packages</p>
+        <h2 id="custom-preview-title"><span class="catalogue-mask"><span data-builder-line>Your Business.</span></span> <span class="catalogue-mask"><span data-builder-line>Your Package.</span></span></h2>
+        <p class="catalogue-description" data-builder-enter>Create your own creative package based on your business needs and budget.</p>
+        <a class="catalogue-primary" href="build-your-package.html" data-builder-enter>Build Your Own Package <span aria-hidden="true">↗</span></a>
       </header>
-
-      <div class="custom-package-builder__panel reveal">
-        <form class="custom-package-builder__form" id="custom-package-form" novalidate>
-          <fieldset class="custom-package-builder__group custom-package-builder__management">
-            <legend>Optional Social Media Management</legend>
-            <label class="custom-package-builder__toggle" for="custom-management-enabled">
-              <input type="checkbox" id="custom-management-enabled" aria-controls="custom-platforms" aria-describedby="custom-page-management-description">
-              <span class="custom-package-builder__toggle-track" aria-hidden="true"><span></span></span>
-              <span>Add Page Management</span>
-            </label>
-            <p class="custom-package-builder__management-description" id="custom-page-management-description">Content scheduling, uploading and page maintenance.</p>
-
-            <div class="custom-package-builder__platforms" id="custom-platforms" hidden>
-              <p>Select at least one platform</p>
-              <div class="custom-package-builder__platform-grid">
-                <label class="custom-package-builder__platform">
-                  <input type="checkbox" name="custom-platform" value="Facebook">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.4 8.4V6.9c0-.7.5-.9 1-.9H18V2.2l-3.5-.2c-3.5 0-5.7 2.1-5.7 6v2.5H6v4.2h2.8V22h4.4v-7.3h3.6l.6-4.2h-4.2V8.8c0-.3.3-.4 1.2-.4Z"></path></svg>
-                  <span>Facebook</span>
-                </label>
-                <label class="custom-package-builder__platform">
-                  <input type="checkbox" name="custom-platform" value="Instagram">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1"></circle></svg>
-                  <span>Instagram</span>
-                </label>
-                <label class="custom-package-builder__platform">
-                  <input type="checkbox" name="custom-platform" value="TikTok">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.2 3v11.2a4.7 4.7 0 1 1-4-4.6v3.5a1.7 1.7 0 1 0 1 1.5V3h3Zm0 0c.5 2.9 2.1 4.4 4.8 4.7v3.4c-2-.1-3.6-.8-4.8-1.8"></path></svg>
-                  <span>TikTok</span>
-                </label>
-                <label class="custom-package-builder__platform">
-                  <input type="checkbox" name="custom-platform" value="YouTube">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8.1a3 3 0 0 0-2.1-2.2C17 5.4 12 5.4 12 5.4s-5 0-6.9.5A3 3 0 0 0 3 8.1a31.5 31.5 0 0 0 0 7.8 3 3 0 0 0 2.1 2.2c1.9.5 6.9.5 6.9.5s5 0 6.9-.5a3 3 0 0 0 2.1-2.2 31.5 31.5 0 0 0 0-7.8Z"></path><path d="m10 9 5 3-5 3Z"></path></svg>
-                  <span>YouTube</span>
-                </label>
-              </div>
-            </div>
-            <label class="custom-package-builder__toggle" for="custom-ad-management-enabled">
-              <input type="checkbox" id="custom-ad-management-enabled" aria-describedby="custom-ad-management-description">
-              <span class="custom-package-builder__toggle-track" aria-hidden="true"><span></span></span>
-              <span>Add Ad Campaign Management</span>
-            </label>
-            <p class="custom-package-builder__management-description" id="custom-ad-management-description">Monthly ad campaign setup, monitoring and audience targeting.</p>
-            <p class="custom-package-builder__management-description" id="custom-ad-management-note" hidden></p>
-          </fieldset>
-
-          <fieldset class="custom-package-builder__group">
-            <legend>Choose your content</legend>
-            <div class="custom-package-builder__service-list">
-              <div class="custom-package-builder__service">
-                <div><h3>Static Posts</h3><p>Posts 1–10 are Rs. 1,000 each. Posts 11–19 add Rs. 900 each; at 20 or more, every post is Rs. 900.</p></div>
-                <div class="custom-package-builder__quantity" data-quantity-control>
-                  <button type="button" data-quantity-action="decrease" aria-label="Decrease static posts">−</button>
-                  <label><span class="sr-only">Static post quantity</span><input id="custom-post-count" inputmode="numeric" type="number" min="0" max="999" step="1" value="0"></label>
-                  <button type="button" data-quantity-action="increase" aria-label="Increase static posts">+</button>
-                </div>
-              </div>
-              <div class="custom-package-builder__service">
-                <div><h3>Professional Videos <span>up to 25 seconds</span></h3><p>Text animation, colour grading, professional editing and a social-media-ready final video.</p></div>
-                <div class="custom-package-builder__quantity" data-quantity-control>
-                  <button type="button" data-quantity-action="decrease" aria-label="Decrease 25-second videos">−</button>
-                  <label><span class="sr-only">25-second professional video quantity</span><input id="custom-video-25-count" inputmode="numeric" type="number" min="0" max="999" step="1" value="0"></label>
-                  <button type="button" data-quantity-action="increase" aria-label="Increase 25-second videos">+</button>
-                </div>
-              </div>
-              <div class="custom-package-builder__service">
-                <div><h3>Professional Videos <span>up to 50 seconds</span></h3><p>Longer-form professional editing, colour grading and social-media-ready delivery.</p></div>
-                <div class="custom-package-builder__quantity" data-quantity-control>
-                  <button type="button" data-quantity-action="decrease" aria-label="Decrease 50-second videos">−</button>
-                  <label><span class="sr-only">50-second professional video quantity</span><input id="custom-video-50-count" inputmode="numeric" type="number" min="0" max="999" step="1" value="0"></label>
-                  <button type="button" data-quantity-action="increase" aria-label="Increase 50-second videos">+</button>
-                </div>
-              </div>
-              <div class="custom-package-builder__service custom-package-builder__service--addon">
-                <div><h3>Simple Story Videos <span>up to 20 seconds</span></h3><p>Simple editing suited to story-style content. Add this to a posts or professional-video order.</p></div>
-                <div class="custom-package-builder__quantity" data-quantity-control>
-                  <button type="button" data-quantity-action="decrease" aria-label="Decrease story videos">−</button>
-                  <label><span class="sr-only">Story video quantity</span><input id="custom-story-count" inputmode="numeric" type="number" min="0" max="999" step="1" value="0"></label>
-                  <button type="button" data-quantity-action="increase" aria-label="Increase story videos">+</button>
-                </div>
-              </div>
-              <section class="custom-package-builder__ai-videos" aria-labelledby="custom-ai-videos-title">
-                <div class="custom-package-builder__ai-videos-header">
-                  <h3 id="custom-ai-videos-title">AI Videos</h3>
-                  <p>Select the AI video formats required for your package.</p>
-                </div>
-                <div class="custom-package-builder__ai-video-option">
-                  <div><h4>AI Video <span>up to 45 seconds</span></h4><p>AI-generated video with a maximum duration of 45 seconds.</p></div>
-                  <div class="custom-package-builder__quantity" data-quantity-control>
-                    <button type="button" data-quantity-action="decrease" aria-label="Decrease AI videos up to 45 seconds">&minus;</button>
-                    <label><span class="sr-only">AI video up to 45 seconds quantity</span><input id="custom-ai-video-45-count" inputmode="numeric" type="number" min="0" max="999" step="1" value="0"></label>
-                    <button type="button" data-quantity-action="increase" aria-label="Increase AI videos up to 45 seconds">+</button>
-                  </div>
-                </div>
-                <div class="custom-package-builder__ai-video-option">
-                  <div><h4>AI Video <span>up to 1.5 minutes</span></h4><p>AI-generated video with a maximum duration of 1.5 minutes.</p></div>
-                  <div class="custom-package-builder__quantity" data-quantity-control>
-                    <button type="button" data-quantity-action="decrease" aria-label="Decrease AI videos up to 1.5 minutes">&minus;</button>
-                    <label><span class="sr-only">AI video up to 1.5 minutes quantity</span><input id="custom-ai-video-90-count" inputmode="numeric" type="number" min="0" max="999" step="1" value="0"></label>
-                    <button type="button" data-quantity-action="increase" aria-label="Increase AI videos up to 1.5 minutes">+</button>
-                  </div>
-                </div>
-              </section>
-            </div>
-          </fieldset>
-
-          <fieldset class="custom-package-builder__group custom-package-builder__youtube">
-            <legend>YouTube Long-Form Video Editing</legend>
-            <p class="custom-package-builder__youtube-intro">Charged according to the duration and editing requirements of each video.</p>
-            <label class="custom-package-builder__toggle" for="custom-youtube-enabled">
-              <input type="checkbox" id="custom-youtube-enabled">
-              <span class="custom-package-builder__toggle-track" aria-hidden="true"><span></span></span>
-              <span>Add YouTube Long-Form Video Editing</span>
-            </label>
-
-            <div class="custom-package-builder__youtube-details" id="custom-youtube-details" hidden>
-              <div class="custom-package-builder__youtube-count-row">
-                <div><strong>Number of Videos</strong><span>Choose between 1 and 20 videos.</span></div>
-                <div class="custom-package-builder__quantity" aria-label="Number of YouTube long-form videos">
-                  <button id="custom-youtube-decrease" type="button" aria-label="Decrease YouTube video count">−</button>
-                  <output id="custom-youtube-count" aria-live="polite">1</output>
-                  <button id="custom-youtube-increase" type="button" aria-label="Increase YouTube video count">+</button>
-                </div>
-              </div>
-
-              <div class="custom-package-builder__durations" id="custom-youtube-durations"></div>
-              <p class="custom-package-builder__duration-total">Total Duration: <strong id="custom-youtube-total-duration">1 Minute</strong></p>
-
-              <fieldset class="custom-package-builder__youtube-options">
-                <legend>Editing Type</legend>
-                <div class="custom-package-builder__choice-grid">
-                  <label><input type="radio" name="custom-youtube-editing-type" value="basic"><span>Basic Editing</span></label>
-                  <label><input type="radio" name="custom-youtube-editing-type" value="professional"><span>Professional Editing</span></label>
-                  <label><input type="radio" name="custom-youtube-editing-type" value="advanced"><span>Advanced Editing</span></label>
-                </div>
-              </fieldset>
-
-              <fieldset class="custom-package-builder__youtube-options">
-                <legend>Optional Requirements</legend>
-                <div class="custom-package-builder__choice-grid custom-package-builder__choice-grid--addons">
-                  <label><input type="checkbox" name="custom-youtube-addon" value="thumbnail"><span>Thumbnail Design</span></label>
-                  <label><input type="checkbox" name="custom-youtube-addon" value="subtitles"><span>Subtitles</span></label>
-                  <label><input type="checkbox" name="custom-youtube-addon" value="introOutro"><span>Intro / Outro</span></label>
-                  <label><input type="checkbox" name="custom-youtube-addon" value="motionGraphics"><span>Motion Graphics</span></label>
-                </div>
-              </fieldset>
-
-              <div class="custom-package-builder__youtube-notice">
-                <p>YouTube long-form video editing charges depend on the duration and editing requirements. The final price will be discussed and confirmed separately. Contact Zyntra Studio for more details.</p>
-                <p lang="si">YouTube Long-Form Video Editing price එක video duration සහ editing requirements අනුව වෙනස් වේ. වැඩි විස්තර සහ final quotation එක සඳහා අපිත් එක්ක කතා කරන්න.</p>
-              </div>
-            </div>
-          </fieldset>
-
-          <fieldset class="custom-package-builder__group custom-package-builder__coupon">
-            <legend>Coupon <span>(Optional)</span></legend>
-            <div class="custom-package-builder__coupon-controls">
-              <label class="sr-only" for="custom-coupon-code">Coupon code</label>
-              <input id="custom-coupon-code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Enter coupon code" aria-describedby="custom-coupon-status">
-              <button class="btn btn-outline" id="custom-coupon-apply" type="button">Apply</button>
-              <button class="btn btn-outline" id="custom-coupon-remove" type="button" hidden>Remove</button>
-            </div>
-            <p class="custom-package-builder__coupon-status" id="custom-coupon-status" role="status" aria-live="polite" aria-atomic="true"></p>
-          </fieldset>
-
-          <div class="custom-package-builder__summary">
-            <div><p class="custom-package-builder__total-label" id="custom-package-total-label">PACKAGE PRICING</p><output class="custom-package-builder__total" id="custom-package-total" aria-live="polite">Your final package total will be shown after you create the package.</output></div>
-            <p class="custom-package-builder__notice" id="custom-package-notice">Advertising spend is not included in this content package.</p>
-          </div>
-          <p class="custom-package-builder__validation" id="custom-package-validation" role="status" aria-live="polite">Choose at least one static post, professional video or AI video to create a package.</p>
-          <button class="btn btn-primary custom-package-builder__create" id="custom-package-create" type="submit" disabled>Create My Package</button>
-        </form>
-      </div>
-
-      <div class="custom-package-builder__result" id="custom-package-result" hidden>
-        <article class="custom-package-card" id="custom-package-card" aria-labelledby="custom-package-card-title">
-          <div class="custom-package-card__glow" aria-hidden="true"></div>
-          <header class="custom-package-card__header">
-            <span class="custom-package-card__brand" data-brand-logo><span class="brand-logo-box"><img class="brand-logo-image" alt="Zyntra Studio logo" width="42" height="42" loading="lazy" crossorigin="anonymous" hidden><span class="brand-logo-fallback" aria-hidden="true">ZS</span></span><span>ZYNTRA STUDIO</span></span>
-            <span class="custom-package-card__tag">CUSTOM QUOTATION</span>
-          </header>
-          <div class="custom-package-card__body">
-            <p class="custom-package-card__eyebrow">Built for your brand</p>
-            <h3 id="custom-package-card-title">Your Custom Package</h3>
-            <div class="custom-package-card__platforms" id="custom-card-platforms" hidden></div>
-            <ul class="custom-package-card__items" id="custom-card-items"></ul>
-            <div id="custom-card-management" hidden></div>
-          </div>
-          <footer class="custom-package-card__footer">
-            <div class="custom-package-card__price-breakdown" id="custom-card-price-breakdown" hidden>
-              <div><span>PACKAGE TOTAL</span><strong id="custom-card-original-total"></strong></div>
-              <div><span id="custom-card-coupon-label">COUPON DISCOUNT</span><strong id="custom-card-coupon-discount"></strong></div>
-            </div>
-            <div class="custom-package-card__price"><span id="custom-card-total-label">PACKAGE TOTAL</span><strong id="custom-card-total">Final total</strong></div>
-            <p id="custom-card-notice">Advertising spend is not included in this content package.</p>
-            <div class="custom-package-card__contact"><span id="custom-card-whatsapp-contact"></span><span>www.zyntrastudio.lk</span></div>
-          </footer>
-        </article>
-      </div>
-      <div class="custom-package-builder__quotation-actions" aria-label="Quotation actions">
-        <button class="btn btn-outline custom-package-builder__download" id="custom-package-download" type="button" aria-label="View or print the generated quotation" hidden disabled>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l3 3v5"></path><path d="M14 3v4h4"></path><path d="M7 14V3h7"></path><rect x="4" y="11" width="16" height="8" rx="2"></rect><path d="M8 17h8v4H8zM16.5 14h.01"></path></svg>
-          <span>View / Print Quotation</span>
-        </button>
-        <button class="btn btn-primary custom-package-builder__whatsapp" id="custom-package-whatsapp" type="button" aria-label="Send quotation to Zyntra Studio on WhatsApp" disabled>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 15L2 22l5.1-1.3A10 10 0 1 0 12 2Z"></path><path d="M8.1 7.6c.3-.7.6-.7.9-.7h.7c.2 0 .4.1.5.4l.9 2.1c.1.3.1.5-.1.7l-.7.8c-.2.2-.1.4 0 .6.8 1.4 1.9 2.5 3.4 3.2.3.1.5.1.7-.1l.9-1.1c.2-.2.4-.3.7-.2l2.1 1c.3.1.4.3.4.5 0 .3-.2 1.6-1.1 2.3-.8.7-1.9 1-3.1.7-1.1-.3-2.5-.8-4.3-2.4-2-1.8-3.3-4-3.7-5.1-.4-1.1 0-2.1.4-2.7.4-.5.9-.8 1.4-1Z"></path></svg>
-          <span>Send to WhatsApp</span>
-        </button>
-      </div>
-      <p class="custom-package-builder__download-status" id="custom-package-download-status" role="status" aria-live="polite"></p>
-      <p class="custom-package-builder__whatsapp-status" id="custom-package-whatsapp-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      <ul class="custom-builder-promo__grid" aria-label="Custom package services">
+        <li data-builder-enter><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 18 17 4l3 3L6 21H3Zm12-12 3 3M4 13V5h8"/></svg><span>Graphic Design</span></li>
+        <li data-builder-enter><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h13v12H3Zm13 4 5-3v10l-5-3M3 10h13M7 7l2 3m3-3 2 3"/></svg><span>Video Editing</span></li>
+        <li data-builder-enter><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2v5m0 10v5M2 12h5m10 0h5M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3m-7-4 1.5 6.5L20 12l-6.5 1.5L12 20l-1.5-6.5L4 12l6.5-1.5Z"/></svg><span>AI Content</span></li>
+        <li data-builder-enter><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v12H9l-5 4Zm4 4h8m-8 4h5"/></svg><span>Social Media Management</span></li>
+      </ul>
     </div>
+  </section>
+
+  <!-- 6. Packages preview -->
+  <section class="section catalogue-preview" id="packages" aria-labelledby="package-preview-title">
+    <div class="section-inner">
+      <header class="catalogue-copy">
+        <p class="catalogue-kicker" data-catalogue-enter>Packages</p>
+        <h2 id="package-preview-title"><span class="catalogue-mask"><span data-catalogue-line>Big Ideas.</span></span> <span class="catalogue-mask"><span data-catalogue-line>Smart Packages.</span></span></h2>
+        <p class="catalogue-description" data-catalogue-enter>Flexible creative solutions designed around your business and budget.</p>
+        <div class="catalogue-links" data-catalogue-enter>
+          <a class="catalogue-primary" href="packages.html">Explore All Packages <span aria-hidden="true">↗</span></a>
+          <a class="catalogue-secondary" href="build-your-package.html">Build Your Own Package</a>
+        </div>
+      </header>
+      <div class="catalogue-previews" aria-label="Featured packages">
+        <a href="packages.html?package=starter-trial#packages" data-preview-package="starter-trial" data-catalogue-enter><span class="catalogue-preview-name">Starter Trial</span><span class="catalogue-preview-price"></span><span class="catalogue-badge" hidden></span><span class="catalogue-chevron" aria-hidden="true">↘</span></a>
+        <a href="packages.html?package=starter-limited-offer#packages" data-preview-package="starter-limited-offer" data-catalogue-enter><span class="catalogue-preview-name">Starter Limited Offer</span><span class="catalogue-preview-price"></span><span class="catalogue-badge" hidden></span><span class="catalogue-chevron" aria-hidden="true">↘</span></a>
+        <a href="packages.html?package=starter#packages" data-preview-package="starter" data-catalogue-enter><span class="catalogue-preview-name">Starter Package</span><span class="catalogue-preview-price"></span><span class="catalogue-badge" hidden></span><span class="catalogue-chevron" aria-hidden="true">↘</span></a>
+        <a href="packages.html?package=business-duo#packages" data-preview-package="business-duo" data-catalogue-enter><span class="catalogue-preview-name">Business Duo</span><span class="catalogue-preview-price"></span><span class="catalogue-badge" hidden></span><span class="catalogue-chevron" aria-hidden="true">↘</span></a>
+      </div>
     </div>
   </section>
 
   <!-- Detailed services -->
-  <section class="section alt-bg" id="services-full">
-    <div class="section-inner">
-      <div class="section-head reveal">
-        <p class="eyebrow">In detail</p>
-        <h2>Every service, explained.</h2>
-      </div>
-
-      <div class="detail-list">
-        <article class="detail-item reveal">
-          <span class="detail-num">01</span>
-          <div>
-            <h3>Graphic Design</h3>
-            <p>Creative visual communication designed to make your business look professional, consistent and easy to understand.</p>
-            <p class="detail-includes">Includes: social posts, Facebook &amp; Instagram ads, posters, flyers, banners, cover photos, carousels, story designs, YouTube thumbnails, business cards, letterheads, quotations &amp; invoices, company profiles, brochures, menus, packaging concepts, print-ready artwork, basic logo &amp; identity support, AI-assisted visuals and background-only versions.</p>
-          </div>
-        </article>
-
-        <article class="detail-item reveal">
-          <span class="detail-num">02</span>
-          <div>
-            <h3>On-Location Mobile Shooting</h3>
-            <p>On-location photography, video capture or both at your shop, office or business location using the mobile production package described above.</p>
-            <p class="detail-includes">The five-hour package uses an iPhone 17 Pro Max, DJI Osmo Mobile 7 Gimbal and LED Light Stick × 01. Final editing, retouching, additional shooting time, extra locations and outside-Colombo travel are quoted separately.</p>
-          </div>
-        </article>
-
-        <article class="detail-item reveal" id="creative-production">
-          <span class="detail-num">03</span>
-          <div>
-            <h3>Creative Production</h3>
-            <p>Complete on-location creative production for video advertisements, corporate events, product shoots and professional photoshoots.</p>
+  <section class="services-showcase" id="services-full" aria-labelledby="expertise-title">
+    <link rel="stylesheet" href="css/services-showcase.css">
+    <div class="expertise-inner">
+      <header class="expertise-header">
+        <div><p class="expertise-label" data-expertise-entrance>OUR EXPERTISE — 11 SERVICES</p><h2 id="expertise-title"><span class="expertise-mask"><span data-expertise-entrance>EVERY SERVICE.</span></span><span class="expertise-mask"><span data-expertise-entrance>EVERY POSSIBILITY.</span></span></h2></div>
+        <p class="expertise-intro" data-expertise-entrance>Discover the creative solutions that bring your brand to life.</p>
+      </header>
+      <div class="expertise-layout">
+        <div class="expertise-tabs" role="tablist" aria-label="Creative services" aria-orientation="vertical">
+          <button type="button" role="tab" class="expertise-tab" id="expertise-tab-1" aria-controls="service-graphic-design" aria-selected="true" tabindex="0"><span class="expertise-tab__number" aria-hidden="true">01</span><span class="expertise-tab__name">Graphic Design</span><span class="expertise-tab__arrow" aria-hidden="true">↗</span></button>
+          <button type="button" role="tab" class="expertise-tab" id="expertise-tab-2" aria-controls="service-mobile-shooting" aria-selected="false" tabindex="-1"><span class="expertise-tab__number" aria-hidden="true">02</span><span class="expertise-tab__name">On-Location Mobile Shooting</span><span class="expertise-tab__arrow" aria-hidden="true">↗</span></button>
+          <button type="button" role="tab" class="expertise-tab" id="expertise-tab-3" aria-controls="creative-production" aria-selected="false" tabindex="-1"><span class="expertise-tab__number" aria-hidden="true">03</span><span class="expertise-tab__name">Creative Production</span><span class="expertise-tab__arrow" aria-hidden="true">↗</span></button>
+          <button type="button" role="tab" class="expertise-tab" id="expertise-tab-4" aria-controls="service-video-editing" aria-selected="false" tabindex="-1"><span class="expertise-tab__number" aria-hidden="true">04</span><span class="expertise-tab__name">Video Editing</span><span class="expertise-tab__arrow" aria-hidden="true">↗</span></button>
+          <button type="button" role="tab" class="expertise-tab" id="expertise-tab-5" aria-controls="service-ai-content" aria-selected="false" tabindex="-1"><span class="expertise-tab__number" aria-hidden="true">05</span><span class="expertise-tab__name">AI Content Creation</span><span class="expertise-tab__arrow" aria-hidden="true">↗</span></button>
+          <button type="button" role="tab" class="expertise-tab" id="expertise-tab-6" aria-controls="service-social-management" aria-selected="false" tabindex="-1"><span class="expertise-tab__number" aria-hidden="true">06</span><span class="expertise-tab__name">Social Media Management</span><span class="expertise-tab__arrow" aria-hidden="true">↗</span></button>
+          <button type="button" role="tab" class="expertise-tab" id="expertise-tab-7" aria-controls="service-website-development" aria-selected="false" tabindex="-1"><span class="expertise-tab__number" aria-hidden="true">07</span><span class="expertise-tab__name">Website Design &amp; Development</span><span class="expertise-tab__arrow" aria-hidden="true">↗</span></button>
+          <button type="button" role="tab" class="expertise-tab" id="expertise-tab-8" aria-controls="service-social-content" aria-selected="false" tabindex="-1"><span class="expertise-tab__number" aria-hidden="true">08</span><span class="expertise-tab__name">Social Media Content Creation</span><span class="expertise-tab__arrow" aria-hidden="true">↗</span></button>
+          <button type="button" role="tab" class="expertise-tab" id="expertise-tab-9" aria-controls="service-advertising" aria-selected="false" tabindex="-1"><span class="expertise-tab__number" aria-hidden="true">09</span><span class="expertise-tab__name">Facebook &amp; Instagram Advertising Support</span><span class="expertise-tab__arrow" aria-hidden="true">↗</span></button>
+          <button type="button" role="tab" class="expertise-tab" id="expertise-tab-10" aria-controls="service-content-strategy" aria-selected="false" tabindex="-1"><span class="expertise-tab__number" aria-hidden="true">10</span><span class="expertise-tab__name">Content Strategy &amp; Copywriting</span><span class="expertise-tab__arrow" aria-hidden="true">↗</span></button>
+          <button type="button" role="tab" class="expertise-tab" id="expertise-tab-11" aria-controls="service-print-design" aria-selected="false" tabindex="-1"><span class="expertise-tab__number" aria-hidden="true">11</span><span class="expertise-tab__name">Print &amp; Business Materials</span><span class="expertise-tab__arrow" aria-hidden="true">↗</span></button>
+        </div>
+        <div class="expertise-display">
+          <article class="expertise-panel" id="service-graphic-design" role="tabpanel" aria-labelledby="expertise-tab-1" tabindex="0" >
+            <div class="expertise-media"><div class="expertise-visual"><img src="assets/studio-portfolio/zyntra-packages.webp" alt="Graphic design workspace" width="960" height="1280" loading="eager" decoding="async"></div></div>
+            <div class="expertise-content"><div class="expertise-service-heading"><span class="expertise-number" aria-hidden="true">01</span><h3>Graphic Design</h3></div><p>Creative visual communication designed to make your business look professional, consistent and easy to understand.</p>
+            <p class="detail-includes">Includes: social posts, Facebook &amp; Instagram ads, posters, flyers, banners, cover photos, carousels, story designs, YouTube thumbnails, business cards, letterheads, quotations &amp; invoices, company profiles, brochures, menus, packaging concepts, print-ready artwork, basic logo &amp; identity support, AI-assisted visuals and background-only versions.</p></div>
+          </article>
+          <article class="expertise-panel" id="service-mobile-shooting" role="tabpanel" aria-labelledby="expertise-tab-2" tabindex="0" hidden>
+            <div class="expertise-media"><div class="expertise-visual"><img src="assets/service-showcase/mobile-shoot.webp" alt="On-location mobile filming setup" width="735" height="1103" loading="lazy" decoding="async"></div></div>
+            <div class="expertise-content"><div class="expertise-service-heading"><span class="expertise-number" aria-hidden="true">02</span><h3>On-Location Mobile Shooting</h3></div><p>On-location photography, video capture or both at your shop, office or business location using the mobile production package described above.</p>
+            <p class="detail-includes">The five-hour package uses an iPhone 17 Pro Max, DJI Osmo Mobile 7 Gimbal and LED Light Stick × 01. Final editing, retouching, additional shooting time, extra locations and outside-Colombo travel are quoted separately.</p></div>
+          </article>
+          <article class="expertise-panel" id="creative-production" role="tabpanel" aria-labelledby="expertise-tab-3" tabindex="0" hidden>
+            <div class="expertise-media"><div class="expertise-visual"><img src="assets/studio-portfolio/zyntra-home.webp" alt="Creative production workspace" width="853" height="1280" loading="lazy" decoding="async"></div></div>
+            <div class="expertise-content"><div class="expertise-service-heading"><span class="expertise-number" aria-hidden="true">03</span><h3>Creative Production</h3></div><p>Complete on-location creative production for video advertisements, corporate events, product shoots and professional photoshoots.</p>
             <ul class="detail-services" aria-label="Creative Production services">
               <li>On-Location Video Ads</li>
               <li>Corporate Event Coverage</li>
               <li>Product Shoots</li>
               <li>Professional Photoshoots</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="detail-item reveal">
-          <span class="detail-num">04</span>
-          <div>
-            <h3>Video Editing</h3>
-            <p>We transform raw footage and business ideas into polished videos that are clear, engaging and ready for social media.</p>
-            <p class="detail-includes">Includes: Reels, TikTok videos, promotional and product videos, business intros, educational and presenter videos, testimonials, short and long-form editing, colour correction, music, voice-over, captions, logo placement, basic motion graphics and multi-platform resizing.</p>
-          </div>
-        </article>
-
-        <article class="detail-item reveal">
-          <span class="detail-num">05</span>
-          <div>
-            <h3>AI Content Creation</h3>
-            <p>AI-assisted production helps brands create imaginative visuals and video concepts that may be difficult or expensive to shoot traditionally.</p>
-            <p class="detail-includes">Includes: AI promotional videos, presenter concepts, cinematic scenes, lifestyle visuals, product concepts, character-consistent scene planning, Sinhala &amp; English voice-over scripts, AI image generation and hybrid editing. Final AI results may vary depending on the source images, generation system and project complexity.</p>
-          </div>
-        </article>
-
-        <article class="detail-item reveal">
-          <span class="detail-num">06</span>
-          <div>
-            <h3>Social Media Management</h3>
-            <p>Full page management is charged separately unless specifically included in the selected package.</p>
-            <p class="detail-includes">Includes: Facebook &amp; Instagram management, scheduling, caption publishing, hashtag placement, basic comment/inbox monitoring, inquiry forwarding, monthly reports and content calendar prep.</p>
-          </div>
-        </article>
-
-        <article class="detail-item reveal">
-          <span class="detail-num">07</span>
-          <div>
-            <h3>Website Design &amp; Development</h3>
-            <p>Domain, hosting, backend systems and advanced functionality are quoted separately unless specifically included in the selected website package.</p>
-            <p class="detail-includes">Includes: business, landing and portfolio websites, responsive layouts, contact forms, WhatsApp &amp; social integration, basic SEO structure and maintenance packages.</p>
-          </div>
-        </article>
-
-        <article class="detail-item reveal">
-          <span class="detail-num">08</span>
-          <div>
-            <h3>Social Media Content Creation</h3>
-            <p>Consistent content designed around your business goals, customers and brand identity.</p>
-            <p class="detail-includes">Includes: monthly planning, content calendars, static &amp; carousel posts, short videos, Reels, Stories, Sinhala/English captions, hashtag research, CTAs, seasonal content and brand-consistent creative.</p>
-          </div>
-        </article>
-
-        <article class="detail-item reveal">
-          <span class="detail-num">09</span>
-          <div>
-            <h3>Facebook &amp; Instagram Advertising Support</h3>
-            <p>Advertising service fee is separate. Meta advertising budget is paid separately by the client. Results cannot be guaranteed — final performance depends on the offer, audience, budget, competition and creative quality.</p>
-            <p class="detail-includes">Includes: Meta Ads Manager setup, WhatsApp/engagement/lead campaigns, audience &amp; location targeting, creative recommendations, ad copy and basic monitoring.</p>
-          </div>
-        </article>
-
-        <article class="detail-item reveal">
-          <span class="detail-num">10</span>
-          <div>
-            <h3>Content Strategy &amp; Copywriting</h3>
-            <p>Monthly strategy and campaign planning that gives every post a clear purpose.</p>
-            <p class="detail-includes">Includes: Sinhala, English and mixed captions, advertising hooks, video &amp; voice-over scripts, CTAs, brand messaging, content series and hashtag sets.</p>
-          </div>
-        </article>
-
-        <article class="detail-item reveal">
-          <span class="detail-num">11</span>
-          <div>
-            <h3>Print &amp; Business Materials</h3>
-            <p>Everyday materials that keep your business looking consistent on paper and in person.</p>
-            <p class="detail-includes">Includes: business cards, letterheads, invoices, quotations, brochures, flyers, posters, banners, signboard concepts and company profiles.</p>
-          </div>
-        </article>
+            </ul></div>
+          </article>
+          <article class="expertise-panel" id="service-video-editing" role="tabpanel" aria-labelledby="expertise-tab-4" tabindex="0" hidden>
+            <div class="expertise-media"><div class="expertise-visual"><img src="assets/studio-portfolio/zyntra-home.webp" alt="Video editing workspace" width="853" height="1280" loading="lazy" decoding="async"></div></div>
+            <div class="expertise-content"><div class="expertise-service-heading"><span class="expertise-number" aria-hidden="true">04</span><h3>Video Editing</h3></div><p>We transform raw footage and business ideas into polished videos that are clear, engaging and ready for social media.</p>
+            <p class="detail-includes">Includes: Reels, TikTok videos, promotional and product videos, business intros, educational and presenter videos, testimonials, short and long-form editing, colour correction, music, voice-over, captions, logo placement, basic motion graphics and multi-platform resizing.</p></div>
+          </article>
+          <article class="expertise-panel" id="service-ai-content" role="tabpanel" aria-labelledby="expertise-tab-5" tabindex="0" hidden>
+            <div class="expertise-media"><div class="expertise-visual"><div class="expertise-illustration" role="img" aria-label="AI Content Creation illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3Q12 11 20 12Q12 13 11 21Q10 13 2 12Q10 11 11 3ZM18 3v5m-2.5-2.5h5"/></svg><span aria-hidden="true">05</span></div></div></div>
+            <div class="expertise-content"><div class="expertise-service-heading"><span class="expertise-number" aria-hidden="true">05</span><h3>AI Content Creation</h3></div><p>AI-assisted production helps brands create imaginative visuals and video concepts that may be difficult or expensive to shoot traditionally.</p>
+            <p class="detail-includes">Includes: AI promotional videos, presenter concepts, cinematic scenes, lifestyle visuals, product concepts, character-consistent scene planning, Sinhala &amp; English voice-over scripts, AI image generation and hybrid editing. Final AI results may vary depending on the source images, generation system and project complexity.</p></div>
+          </article>
+          <article class="expertise-panel" id="service-social-management" role="tabpanel" aria-labelledby="expertise-tab-6" tabindex="0" hidden>
+            <div class="expertise-media"><div class="expertise-visual"><div class="expertise-illustration" role="img" aria-label="Social Media Management illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m8 10V6m8 14v-6M3 6l9-4 8 7"/></svg><span aria-hidden="true">06</span></div></div></div>
+            <div class="expertise-content"><div class="expertise-service-heading"><span class="expertise-number" aria-hidden="true">06</span><h3>Social Media Management</h3></div><p>Full page management is charged separately unless specifically included in the selected package.</p>
+            <p class="detail-includes">Includes: Facebook &amp; Instagram management, scheduling, caption publishing, hashtag placement, basic comment/inbox monitoring, inquiry forwarding, monthly reports and content calendar prep.</p></div>
+          </article>
+          <article class="expertise-panel" id="service-website-development" role="tabpanel" aria-labelledby="expertise-tab-7" tabindex="0" hidden>
+            <div class="expertise-media"><div class="expertise-visual"><div class="expertise-illustration" role="img" aria-label="Website Design &amp; Development illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 8h18m-12 3-3 3 3 3m6-6 3 3-3 3"/></svg><span aria-hidden="true">07</span></div></div></div>
+            <div class="expertise-content"><div class="expertise-service-heading"><span class="expertise-number" aria-hidden="true">07</span><h3>Website Design &amp; Development</h3></div><p>Domain, hosting, backend systems and advanced functionality are quoted separately unless specifically included in the selected website package.</p>
+            <p class="detail-includes">Includes: business, landing and portfolio websites, responsive layouts, contact forms, WhatsApp &amp; social integration, basic SEO structure and maintenance packages.</p></div>
+          </article>
+          <article class="expertise-panel" id="service-social-content" role="tabpanel" aria-labelledby="expertise-tab-8" tabindex="0" hidden>
+            <div class="expertise-media"><div class="expertise-visual"><div class="expertise-illustration" role="img" aria-label="Social Media Content Creation illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h15v15H3zM7 21h14V7M3 14l5-5 5 5 2-2 3 3"/></svg><span aria-hidden="true">08</span></div></div></div>
+            <div class="expertise-content"><div class="expertise-service-heading"><span class="expertise-number" aria-hidden="true">08</span><h3>Social Media Content Creation</h3></div><p>Consistent content designed around your business goals, customers and brand identity.</p>
+            <p class="detail-includes">Includes: monthly planning, content calendars, static &amp; carousel posts, short videos, Reels, Stories, Sinhala/English captions, hashtag research, CTAs, seasonal content and brand-consistent creative.</p></div>
+          </article>
+          <article class="expertise-panel" id="service-advertising" role="tabpanel" aria-labelledby="expertise-tab-9" tabindex="0" hidden>
+            <div class="expertise-media"><div class="expertise-visual"><div class="expertise-illustration" role="img" aria-label="Facebook &amp; Instagram Advertising Support illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h5l12-6v16L8 14H3zM8 14l2 7H6l-2-7"/></svg><span aria-hidden="true">09</span></div></div></div>
+            <div class="expertise-content"><div class="expertise-service-heading"><span class="expertise-number" aria-hidden="true">09</span><h3>Facebook &amp; Instagram Advertising Support</h3></div><p>Advertising service fee is separate. Meta advertising budget is paid separately by the client. Results cannot be guaranteed — final performance depends on the offer, audience, budget, competition and creative quality.</p>
+            <p class="detail-includes">Includes: Meta Ads Manager setup, WhatsApp/engagement/lead campaigns, audience &amp; location targeting, creative recommendations, ad copy and basic monitoring.</p></div>
+          </article>
+          <article class="expertise-panel" id="service-content-strategy" role="tabpanel" aria-labelledby="expertise-tab-10" tabindex="0" hidden>
+            <div class="expertise-media"><div class="expertise-visual"><div class="expertise-illustration" role="img" aria-label="Content Strategy &amp; Copywriting illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v16H3zM3 10h18M8 3v4m8-4v4M8 15l3 3 5-5"/></svg><span aria-hidden="true">10</span></div></div></div>
+            <div class="expertise-content"><div class="expertise-service-heading"><span class="expertise-number" aria-hidden="true">10</span><h3>Content Strategy &amp; Copywriting</h3></div><p>Monthly strategy and campaign planning that gives every post a clear purpose.</p>
+            <p class="detail-includes">Includes: Sinhala, English and mixed captions, advertising hooks, video &amp; voice-over scripts, CTAs, brand messaging, content series and hashtag sets.</p></div>
+          </article>
+          <article class="expertise-panel" id="service-print-design" role="tabpanel" aria-labelledby="expertise-tab-11" tabindex="0" hidden>
+            <div class="expertise-media"><div class="expertise-visual"><div class="expertise-illustration" role="img" aria-label="Print &amp; Business Materials illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6z"/></svg><span aria-hidden="true">11</span></div></div></div>
+            <div class="expertise-content"><div class="expertise-service-heading"><span class="expertise-number" aria-hidden="true">11</span><h3>Print &amp; Business Materials</h3></div><p>Everyday materials that keep your business looking consistent on paper and in person.</p>
+            <p class="detail-includes">Includes: business cards, letterheads, invoices, quotations, brochures, flyers, posters, banners, signboard concepts and company profiles.</p></div>
+          </article>
+          <div class="expertise-controls" aria-label="Service navigation"><button type="button" data-expertise-previous aria-label="Previous Service"><span aria-hidden="true">←</span></button><output class="expertise-position" aria-live="polite" aria-atomic="true">01 / 11</output><button type="button" data-expertise-next aria-label="Next Service"><span aria-hidden="true">→</span></button></div>
+        </div>
       </div>
-
-      <div class="cta-box reveal">
+      <div class="expertise-help">
         <h3>Not Sure What You Need?</h3>
         <p>Send us your business details, goal and available budget. We will recommend the most suitable creative solution.</p>
         <a href="https://wa.me/94706004033?text=Hi%20Zyntra%20Studio!%20I%27m%20not%20sure%20what%20service%20I%20need.%20My%20business%20is%20______%20and%20my%20goal%20is%20______." class="btn btn-primary" target="_blank" rel="noopener">Ask Zyntra Studio</a>
       </div>
     </div>
+    <script defer src="js/services-showcase.js"></script>
   </section>
 
   <!-- 7. About preview / full -->
-  <section class="section" id="about">
-    <div class="section-inner about-grid">
-      <div class="about-media reveal">
-        <!-- Replace with images/about-image.jpg -->
-        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=900&auto=format&fit=crop" alt="Creative professional working at a design and video editing desk" loading="lazy">
+  <section class="about-cinematic" id="about" aria-labelledby="about-cinematic-title">
+    <link rel="stylesheet" href="css/about-cinematic.css">
+    <div class="about-cinematic__inner">
+      <p class="about-cinematic__label" data-about-entrance>ABOUT ZYNTRA STUDIO</p>
+      <div class="about-composition" aria-label="Zyntra Studio creative workspaces">
+        <div class="about-image-reveal about-image-reveal--left" data-about-entrance><figure class="about-floating-card about-floating-card--left"><img src="assets/studio-portfolio/zyntra-packages.webp" alt="Graphic design workspace with colour palettes and creative designs" width="960" height="1280" loading="lazy" decoding="async"></figure></div>
+        <div class="about-image-reveal about-image-reveal--centre" data-about-entrance><figure class="about-floating-card about-floating-card--centre"><img src="assets/about/zyntra-about.webp" alt="Creative professional working at a design and video editing desk" width="900" height="600" loading="lazy" decoding="async"></figure></div>
+        <div class="about-image-reveal about-image-reveal--right" data-about-entrance><figure class="about-floating-card about-floating-card--right"><img src="assets/studio-portfolio/zyntra-home.webp" alt="Video editing and creative production studio" width="853" height="1280" loading="lazy" decoding="async"></figure></div>
       </div>
-      <div class="about-copy reveal">
-        <p class="eyebrow">About Zyntra Studio</p>
-        <h2>Independent Ideas.<br>Thoughtful Execution.</h2>
-        <p>Zyntra Studio is an independent creative studio based in Kaduwela, Sri Lanka. We work with businesses that want to communicate more clearly, look more professional and build a consistent digital presence.</p>
-        <h3 class="about-name">Hi, I'm Lahiru.</h3>
-        <p>Lahiru Madushan is the graphic designer, video editor and creative professional behind Zyntra Studio. He helps Sri Lankan businesses turn everyday ideas into clear, professional and engaging digital content.</p>
-        <p>Behind the studio is Lahiru Madushan, a graphic designer and video editor who combines design, video, AI-assisted production and social media thinking to create practical content for real businesses.</p>
-
-        <ul class="values-list">
+      <h2 id="about-cinematic-title"><span class="about-title-mask"><span data-about-entrance>INDEPENDENT IDEAS.</span></span><span class="about-title-mask"><span data-about-entrance>THOUGHTFUL EXECUTION.</span></span></h2>
+      <details class="about-disclosure">
+        <summary class="about-discover" aria-expanded="false" aria-controls="about-details" data-about-entrance><span class="about-discover__label">DISCOVER ZYNTRA STUDIO</span><span class="about-discover__arrow" aria-hidden="true"><span>↓</span></span></summary>
+        <div class="about-details" id="about-details">
+          <div class="about-details__grid">
+            <div class="about-details__intro"><p>Zyntra Studio is an independent creative studio based in Kaduwela, Sri Lanka. We work with businesses that want to communicate more clearly, look more professional and build a consistent digital presence.</p></div>
+            <div class="about-details__biography"><h3 class="about-name">Hi, I'm Lahiru.</h3><p>Lahiru Madushan is the graphic designer, video editor and creative professional behind Zyntra Studio. He helps Sri Lankan businesses turn everyday ideas into clear, professional and engaging digital content.</p><p>Behind the studio is Lahiru Madushan, a graphic designer and video editor who combines design, video, AI-assisted production and social media thinking to create practical content for real businesses.</p></div>
+            <ul class="about-values">
           <li>Creativity with purpose</li>
           <li>Clear communication</li>
           <li>Reliable delivery</li>
@@ -1107,94 +737,47 @@
           <li>Practical solutions for real budgets</li>
           <li>Long-term creative partnerships</li>
         </ul>
-
-        <a href="#contact" class="btn btn-outline" data-nav>Meet Your Creative Partner</a>
-      </div>
+            <a href="#contact" class="btn btn-outline" data-nav>Meet Your Creative Partner</a>
+          </div>
+        </div>
+      </details>
     </div>
+    <script defer src="js/about-cinematic.js"></script>
   </section>
 
   <!-- 8. FAQ -->
-  <section class="section alt-bg" id="faq">
-    <div class="section-inner">
-      <div class="section-head reveal">
-        <p class="eyebrow">Questions</p>
-        <h2>Frequently asked questions.</h2>
-      </div>
-
-      <div class="accordion" id="accordion">
-        <div class="accordion-item reveal">
-          <h3>
-            <button class="accordion-trigger" aria-expanded="false">
-              Can you visit our business location for a shoot?
-              <span class="accordion-icon" aria-hidden="true"></span>
-            </button>
-          </h3>
-          <div class="accordion-panel" hidden>
-            <p>Yes. On-location mobile shooting is one of our core services — we bring a professional mobile gimbal setup to your shop, office or site.</p>
-          </div>
+  <section class="compact-faq" id="faq" aria-labelledby="compact-faq-title">
+    <link rel="stylesheet" href="css/faq-story.css">
+    <div class="faq-layout">
+      <header class="faq-heading"><p class="faq-label" data-faq-story-reveal>QUESTIONS &amp; ANSWERS</p><h2 id="compact-faq-title"><span class="faq-story-mask"><span data-faq-story-reveal>FREQUENTLY ASKED</span></span><span class="faq-story-mask"><span data-faq-story-reveal>QUESTIONS.</span></span></h2></header>
+      <div class="faq-list" id="accordion">
+        <div class="faq-item" data-faq-story-reveal>
+          <h3><button class="faq-question" type="button" id="faq-question-1" aria-expanded="false" aria-controls="faq-answer-1"><span class="faq-number" aria-hidden="true">01</span><span class="faq-question__text">Can you visit our business location for a shoot?</span><span class="faq-toggle" aria-hidden="true"></span></button></h3>
+          <div class="faq-answer" id="faq-answer-1" role="region" aria-labelledby="faq-question-1" hidden><p>Yes. On-location mobile shooting is one of our core services — we bring a professional mobile gimbal setup to your shop, office or site.</p></div>
         </div>
-
-        <div class="accordion-item reveal">
-          <h3>
-            <button class="accordion-trigger" aria-expanded="false">
-              Do you create Sinhala and English content?
-              <span class="accordion-icon" aria-hidden="true"></span>
-            </button>
-          </h3>
-          <div class="accordion-panel" hidden>
-            <p>Yes. We write captions, scripts and voice-overs in Sinhala, English, or a mix of both depending on your audience.</p>
-          </div>
+        <div class="faq-item" data-faq-story-reveal>
+          <h3><button class="faq-question" type="button" id="faq-question-2" aria-expanded="false" aria-controls="faq-answer-2"><span class="faq-number" aria-hidden="true">02</span><span class="faq-question__text">Do you create Sinhala and English content?</span><span class="faq-toggle" aria-hidden="true"></span></button></h3>
+          <div class="faq-answer" id="faq-answer-2" role="region" aria-labelledby="faq-question-2" hidden><p>Yes. We write captions, scripts and voice-overs in Sinhala, English, or a mix of both depending on your audience.</p></div>
         </div>
-
-        <div class="accordion-item reveal">
-          <h3>
-            <button class="accordion-trigger" aria-expanded="false">
-              Is Facebook boosting included in the content packages?
-              <span class="accordion-icon" aria-hidden="true"></span>
-            </button>
-          </h3>
-          <div class="accordion-panel" hidden>
-            <p>No. Boosting and Meta ad spend are charged and paid separately unless specifically stated in your quotation.</p>
-          </div>
+        <div class="faq-item" data-faq-story-reveal>
+          <h3><button class="faq-question" type="button" id="faq-question-3" aria-expanded="false" aria-controls="faq-answer-3"><span class="faq-number" aria-hidden="true">03</span><span class="faq-question__text">Is Facebook boosting included in the content packages?</span><span class="faq-toggle" aria-hidden="true"></span></button></h3>
+          <div class="faq-answer" id="faq-answer-3" role="region" aria-labelledby="faq-question-3" hidden><p>No. Boosting and Meta ad spend are charged and paid separately unless specifically stated in your quotation.</p></div>
         </div>
-
-        <div class="accordion-item reveal">
-          <h3>
-            <button class="accordion-trigger" aria-expanded="false">
-              Can you create both posts and videos?
-              <span class="accordion-icon" aria-hidden="true"></span>
-            </button>
-          </h3>
-          <div class="accordion-panel" hidden>
-            <p>Yes. Most of our monthly packages combine static posts with short videos so your page has a mix of content.</p>
-          </div>
+        <div class="faq-item" data-faq-story-reveal>
+          <h3><button class="faq-question" type="button" id="faq-question-4" aria-expanded="false" aria-controls="faq-answer-4"><span class="faq-number" aria-hidden="true">04</span><span class="faq-question__text">Can you create both posts and videos?</span><span class="faq-toggle" aria-hidden="true"></span></button></h3>
+          <div class="faq-answer" id="faq-answer-4" role="region" aria-labelledby="faq-question-4" hidden><p>Yes. Most of our monthly packages combine static posts with short videos so your page has a mix of content.</p></div>
         </div>
-
-        <div class="accordion-item reveal">
-          <h3>
-            <button class="accordion-trigger" aria-expanded="false">
-              Do you offer full social media page management?
-              <span class="accordion-icon" aria-hidden="true"></span>
-            </button>
-          </h3>
-          <div class="accordion-panel" hidden>
-            <p>Yes, as a separate service. It covers scheduling, publishing, basic inbox monitoring and monthly reporting.</p>
-          </div>
+        <div class="faq-item" data-faq-story-reveal>
+          <h3><button class="faq-question" type="button" id="faq-question-5" aria-expanded="false" aria-controls="faq-answer-5"><span class="faq-number" aria-hidden="true">05</span><span class="faq-question__text">Do you offer full social media page management?</span><span class="faq-toggle" aria-hidden="true"></span></button></h3>
+          <div class="faq-answer" id="faq-answer-5" role="region" aria-labelledby="faq-question-5" hidden><p>Yes, as a separate service. It covers scheduling, publishing, basic inbox monitoring and monthly reporting.</p></div>
         </div>
-
-        <div class="accordion-item reveal">
-          <h3>
-            <button class="accordion-trigger" aria-expanded="false">
-              How do we start a project?
-              <span class="accordion-icon" aria-hidden="true"></span>
-            </button>
-          </h3>
-          <div class="accordion-panel" hidden>
-            <p>Message us on WhatsApp or fill in the contact form below with your business details, goal and budget, and we'll recommend the right package.</p>
-          </div>
+        <div class="faq-item" data-faq-story-reveal>
+          <h3><button class="faq-question" type="button" id="faq-question-6" aria-expanded="false" aria-controls="faq-answer-6"><span class="faq-number" aria-hidden="true">06</span><span class="faq-question__text">How do we start a project?</span><span class="faq-toggle" aria-hidden="true"></span></button></h3>
+          <div class="faq-answer" id="faq-answer-6" role="region" aria-labelledby="faq-question-6" hidden><p>Message us on WhatsApp or fill in the contact form below with your business details, goal and budget, and we'll recommend the right package.</p></div>
         </div>
       </div>
     </div>
+    <script defer src="js/faq-story.js"></script>
   </section>
 
   <!-- 9. Client reviews -->
@@ -1320,34 +903,39 @@
   <div class="review-toast" id="review-toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <!-- 10. Final CTA -->
-  <section class="final-cta">
-    <div class="section-inner">
-      <h2 class="reveal">Your Next Brand Story Starts Here.</h2>
-      <div class="hero-actions reveal">
-        <a href="https://wa.me/94706004033" class="btn btn-primary" target="_blank" rel="noopener">Chat on WhatsApp</a>
-        <a href="mailto:zyntrastudio97@gmail.com" class="btn btn-outline-light">Send an Email</a>
+  <section class="brand-story" id="brand-story" aria-labelledby="brand-story-title">
+    <div class="brand-story__inner">
+      <h2 id="brand-story-title"><span class="faq-story-mask"><span data-faq-story-reveal>YOUR NEXT BRAND</span></span><span class="faq-story-mask"><span data-faq-story-reveal>STORY STARTS HERE.</span></span></h2>
+      <div class="brand-story__actions">
+        <a href="https://wa.me/94706004033" class="brand-story__button brand-story__button--primary" target="_blank" rel="noopener" data-faq-story-reveal>Chat on WhatsApp <span aria-hidden="true">↗</span></a>
+        <a href="mailto:zyntrastudio97@gmail.com" class="brand-story__button" data-faq-story-reveal>Send an Email <span aria-hidden="true">↗</span></a>
       </div>
+      <div class="brand-story__circle" aria-hidden="true"><span>↗</span></div>
     </div>
   </section>
 
   <!-- 11. Contact -->
-  <section class="section" id="contact">
+  <section class="section contact-premium" id="contact" aria-labelledby="contact-premium-title">
+    <link rel="stylesheet" href="css/contact-footer.css">
     <div class="section-inner contact-grid">
-      <div class="contact-info reveal">
-        <p class="eyebrow">Get in touch</p>
-        <h2>Contact Zyntra Studio</h2>
-        <p class="contact-line"><strong>Zyntra Studio</strong></p>
-        <p class="contact-line">Kaduwela, Sri Lanka</p>
-        <p class="contact-line"><a href="tel:+94706004033">070 600 4033</a></p>
-        <p class="contact-line"><a href="mailto:zyntrastudio97@gmail.com">zyntrastudio97@gmail.com</a></p>
-
-        <div class="contact-btn-row">
-          <a href="tel:+94706004033" class="btn btn-outline">Call Now</a>
-          <a href="https://wa.me/94706004033" class="btn btn-primary" target="_blank" rel="noopener">Chat on WhatsApp</a>
-          <a href="mailto:zyntrastudio97@gmail.com" class="btn btn-outline">Send an Email</a>
+      <div class="contact-info">
+        <p class="cf-label" data-cf-reveal>GET IN TOUCH</p>
+        <h2 id="contact-premium-title"><span class="cf-mask"><span data-cf-reveal>LET'S CREATE</span></span><span class="cf-mask"><span data-cf-reveal>SOMETHING GREAT.</span></span></h2>
+        <p class="cf-intro" data-cf-reveal>Have a project in mind? Let's transform your ideas into powerful creative experiences.</p>
+        <dl class="cf-contact-list" data-cf-reveal>
+          <div><dt>Studio</dt><dd>Zyntra Studio</dd></div>
+          <div><dt>Location</dt><dd>Kaduwela, Sri Lanka</dd></div>
+          <div><dt>Phone</dt><dd><a href="tel:+94706004033">070 600 4033</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:zyntrastudio97@gmail.com">zyntrastudio97@gmail.com</a></dd></div>
+          <div><dt>Business hours</dt><dd>9:30 AM – 5:30 PM</dd></div>
+          <div><dt>Website</dt><dd><a href="https://www.zyntrastudio.lk/">www.zyntrastudio.lk</a></dd></div>
+        </dl>
+        <div class="contact-btn-row" data-cf-reveal>
+          <a href="https://wa.me/94706004033" class="cf-button cf-button--primary" target="_blank" rel="noopener">Chat on WhatsApp <span aria-hidden="true">↗</span></a>
+          <a href="tel:+94706004033" class="cf-button">Call Now <span aria-hidden="true">↗</span></a>
+          <a href="mailto:zyntrastudio97@gmail.com" class="cf-button">Send an Email <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-
       <form class="contact-form reveal" id="contact-form" novalidate>
         <div class="form-row">
           <label for="fullName">Full name</label>
@@ -1428,14 +1016,25 @@
         <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
       </form>
     </div>
+    <script defer src="js/contact-footer.js"></script>
   </section>
 
 </main>
 
 <!-- Footer -->
-<footer class="site-footer">
-  <div class="section-inner footer-grid">
-    <div class="footer-brand">
+<footer class="site-footer cf-footer" id="studio-footer" aria-label="Zyntra Studio footer">
+  <div class="cf-footer-grid">
+    <div class="cf-profile" data-cf-reveal>
+      <a class="cf-ribbon" href="#contact">CONTACT ME <span aria-hidden="true">↗</span></a>
+      <div class="cf-profile__identity"><div class="cf-profile__photo"><img src="assets/personal-portfolio/lahiru-portrait-placeholder.png" alt="Lahiru Madushan" width="1126" height="1402" loading="lazy" decoding="async"></div><div><h3>LAHIRU MADUSHAN</h3><p>Graphic Designer &amp; Video Editor</p><span>ZYNTRA STUDIO</span></div></div>
+      <div class="cf-socials">
+        <a href="https://www.facebook.com/zyntrastudio97" data-social-link="facebook" aria-label="Follow Zyntra Studio on Facebook" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-9h3l.5-3.5h-3.5V7.2c0-1 .3-1.7 1.8-1.7H17V2.4c-.8-.1-1.8-.2-3-.2-3 0-5.1 1.8-5.1 5.2v2.1H6V13h2.9v9h4.6Z"/></svg></a>
+        <a href="https://wa.me/94706004033" aria-label="Chat with Zyntra Studio on WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-12 7L3 20l1.5-5a8 8 0 1 1 15.5-3.5Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 7c-2 3 2 7 5 8l2-2-3-1-1 1-2-2 1-1Z"/></svg></a>
+      </div>
+    </div>
+    <div class="cf-about" data-cf-reveal>
+      <h3>ABOUT ZYNTRA</h3>
+      <p>Zyntra Studio is an independent creative studio specialising in graphic design, video editing, creative production and digital marketing. We help businesses communicate, connect and grow through modern creative solutions.</p>
       <a href="#home" class="brand-lockup brand-lockup--footer" data-brand-logo data-nav aria-label="Zyntra Studio — Home">
         <span class="brand-logo-box">
           <img class="brand-logo-image" alt="Zyntra Studio logo" width="30" height="30" loading="lazy" hidden>
@@ -1443,33 +1042,7 @@
         </span>
         <span class="brand-name"><span class="brand-name__primary">Zyntra</span><span class="brand-name__accent">Studio</span></span>
       </a>
-      <p>Your Partner in Digital Success.</p>
-      <p>Kaduwela, Sri Lanka</p>
-      <p><a href="tel:+94706004033">070 600 4033</a></p>
-      <p><a href="mailto:zyntrastudio97@gmail.com">zyntrastudio97@gmail.com</a></p>
-      <a href="#" class="facebook-link facebook-link--footer" data-social-link="facebook" target="_blank" rel="noopener noreferrer" aria-label="Follow Zyntra Studio on Facebook" title="Follow Zyntra Studio on Facebook">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-9h3l.5-3.5h-3.5V7.2c0-1 .3-1.7 1.8-1.7H17V2.4c-.8-.1-1.8-.2-3-.2-3 0-5.1 1.8-5.1 5.2v2.1H6V13h2.9v9h4.6Z"></path></svg>
-        <span><strong>Follow Zyntra Studio</strong><small>@zyntrastudio97</small></span>
-      </a>
-    </div>
-
-    <div class="footer-col">
-      <h4>Quick Links</h4>
-      <ul>
-        <li><a href="index.html#home" data-nav>Home</a></li>
-        <li><a href="index.html#services" data-nav>Services</a></li>
-        <li><a href="index.html#personal-portfolio" data-nav>Portfolio</a></li>
-        <li><a href="index.html#our-work" data-nav>Our Work</a></li>
-        <li><a href="index.html#packages" data-nav>Packages</a></li>
-        <li><a href="offers.html">Offers</a></li>
-        <li><a href="index.html#about" data-nav>About</a></li>
-        <li><a href="index.html#contact" data-nav>Contact</a></li>
-      </ul>
-    </div>
-
-    <div class="footer-col">
-      <h4>Services</h4>
-      <ul>
+      <details class="cf-services"><summary>Services <span aria-hidden="true">+</span></summary><ul>
         <li><a href="#services-full" data-nav>Graphic Design</a></li>
         <li><a href="#mobile-shooting" data-nav>On-Location Mobile Shooting</a></li>
         <li><a href="#creative-production" data-nav>Creative Production</a></li>
@@ -1477,17 +1050,28 @@
         <li><a href="#services-full" data-nav>AI Content Creation</a></li>
         <li><a href="#services-full" data-nav>Social Media Management</a></li>
         <li><a href="#services-full" data-nav>Website Design &amp; Development</a></li>
-      </ul>
+      </ul></details>
     </div>
-
-    <div class="footer-col">
-      <h4>Start a Conversation</h4>
-      <a href="https://wa.me/94706004033" class="btn btn-primary" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    <nav class="cf-links" aria-label="Footer navigation" data-cf-reveal><h3>QUICK LINKS</h3><ul>
+        <li><a href="index.html#home" data-nav>Home</a></li>
+        <li><a href="index.html#services" data-nav>Services</a></li>
+        <li><a href="index.html#personal-portfolio" data-nav>Portfolio</a></li>
+        <li><a href="index.html#our-work" data-nav>Our Work</a></li>
+        <li><a href="packages.html" data-nav>Packages</a></li>
+        <li><a href="offers.html">Offers</a></li>
+        <li><a href="index.html#about" data-nav>About</a></li>
+        <li><a href="index.html#contact" data-nav>Contact</a></li>
+      <li><a href="index.html#reviews">Client Reviews</a></li></ul></nav>
+    <div class="cf-conversation" data-cf-reveal><h3>LET'S WORK<br>TOGETHER.</h3><p>Your Partner in Digital Success.</p>
+      <a class="cf-button cf-button--primary" href="https://wa.me/94706004033" target="_blank" rel="noopener">Chat on WhatsApp <span aria-hidden="true">↗</span></a>
+      <a class="cf-button" href="#contact">Start a Project <span aria-hidden="true">↗</span></a>
+      <a class="cf-button" href="mailto:zyntrastudio97@gmail.com">Email Us <span aria-hidden="true">↗</span></a>
     </div>
   </div>
-
-  <div class="footer-bottom">
-    <p>&copy; <span id="year"></span> Zyntra Studio. All rights reserved.</p>
+  <div class="cf-copyright"><p>&copy; <span id="year">2026</span> Zyntra Studio. All rights reserved.</p></div>
+  <div class="cf-marquee" aria-label="Contact Zyntra Studio">
+    <div class="cf-marquee__window"><div class="cf-marquee__track" id="cf-contact-marquee"><div class="cf-marquee__group"><a href="tel:+94706004033">070 600 4033</a><i aria-hidden="true"></i><a href="mailto:zyntrastudio97@gmail.com">ZYNTRASTUDIO97@GMAIL.COM</a><i aria-hidden="true"></i><a href="https://www.zyntrastudio.lk/">WWW.ZYNTRASTUDIO.LK</a><i aria-hidden="true"></i><span>KADUWELA, SRI LANKA</span><i aria-hidden="true"></i><span>LET'S BUILD YOUR BRAND</span><i aria-hidden="true"></i><span>YOUR PARTNER IN DIGITAL SUCCESS</span><i aria-hidden="true"></i></div></div></div>
+    <button class="cf-marquee__pause" type="button" aria-label="Pause contact marquee" aria-pressed="false" aria-controls="cf-contact-marquee"><span aria-hidden="true">Ⅱ</span></button>
   </div>
 </footer>
 
@@ -1498,7 +1082,7 @@
 <script src="js/snowfall.js"></script>
 <script src="js/cursor-effects.js"></script>
 <script src="js/package-chat.js"></script>
-<script type="module" src="js/custom-package-builder.js"></script>
+<script src="js/packages-catalog.js"></script>
 <script type="module" src="js/mobile-shoot.js"></script>
 </body>
 </html>

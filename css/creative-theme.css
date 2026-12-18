@@ -1,4 +1,4 @@
-﻿/* Creative Universe 2.0 — loaded on screen only, outside both document routes. */
+/* Creative Universe 2.0 — loaded on screen only, outside both document routes. */
 :root {
   --theme-page:#050509; --theme-page-soft:#080c16; --theme-surface-strong:#101327;
   --theme-text:#fff; --theme-text-secondary:#aab6cf; --theme-border:rgba(255,255,255,.1);
@@ -52,11 +52,11 @@ html[data-theme=light] #home h1 .accent { background-image:linear-gradient(105de
 #home .hero-media img { width:100%; height:100%; min-height:0; object-position:52% 52%; filter:brightness(.86) saturate(1.08); transform:none }
 .hero-media::after { content:""; position:absolute; inset:0; background:linear-gradient(var(--theme-page),transparent 20%,transparent 74%,var(--theme-page) 96%),linear-gradient(115deg,#315bff80,transparent 54%,#663cf54d),linear-gradient(0deg,#02051aa8,transparent 38%); pointer-events:none }
 .cu-wave { position:absolute; width:109%; height:44%; bottom:-4%; left:-4%; pointer-events:none; overflow:visible }
-.cu-pause,.cu-arrows button { width:44px; height:44px; border-radius:50%; border:1px solid var(--glass-border); color:var(--theme-text); background:var(--theme-surface); display:grid; place-items:center; cursor:pointer }
+.cu-pause { width:44px; height:44px; border-radius:50%; border:1px solid var(--glass-border); color:var(--theme-text); background:var(--theme-surface); display:grid; place-items:center; cursor:pointer }
 .cu-pause { position:fixed; bottom:20px; left:18px; z-index:75; opacity:.78 }
 .cu-pause::before { content:""; width:10px; height:13px; border-inline:3px solid currentColor }
 [data-still] .cu-pause::before { border:7px solid transparent; border-left:11px solid currentColor; width:0; height:0; transform:translateX(5px) }
-.cu-pause:hover,.cu-arrows button:hover { opacity:1; border-color:var(--cu-cyan) }
+.cu-pause:hover:hover { opacity:1; border-color:var(--cu-cyan) }
 html .ticker { padding-block:20px; mask-image:linear-gradient(90deg,transparent,#000 8% 92%,transparent) }
 html .ticker-track { font-size:clamp(.85rem,1.5vw,1.45rem); color:var(--text-secondary); letter-spacing:.055em }
 .section { padding-block:clamp(65px,8vw,145px) }
@@ -78,14 +78,7 @@ html #services .service-card { height:auto; border:0; border-top:1px solid var(-
   #services .service-card.cu-current { border-color:var(--cu-cyan) }
   #services .cu-current h3 { color:var(--cu-lilac) }
 }
-.cu-arrows { display:flex; gap:10px; justify-content:flex-end; margin:0 0 8px }
-.cu-arrows button { font-size:1.35rem }
-.cu-arrows button:disabled { opacity:.4; cursor:default }
-#our-work .cu-rail { display:flex; gap:20px; overflow-x:auto; scroll-snap-type:x mandatory; padding:15px 6px 30px; scrollbar-width:thin; scrollbar-color:var(--primary-blue) var(--theme-border); perspective:1400px }
-.cu-rail .portfolio-card { flex:0 0 clamp(330px,37%,490px); height:auto; scroll-snap-align:start; border-radius:24px }
-.cu-rail .portfolio-card__image,.modal .modal-img { filter:none }
-.cu-rail .portfolio-card__content { padding:24px }
-.cu-rail h3 { font-size:1.6rem; min-height:auto; letter-spacing:-.035em }
+.modal .modal-img { filter:none }
 .modal-overlay .modal { width:min(1100px,100%) }
 html .package-card,html .offer-card {
   --tint:var(--cu-cyan); border-radius:24px;
@@ -133,8 +126,6 @@ html .custom-package-builder__panel,.contact-form,.mobile-shoot__form { border-r
   #home .hero-actions { flex-direction:row; gap:8px }
   #home .btn { padding:10px 5px; flex:1; min-height:48px; font-size:clamp(.72rem,3.3vw,.9rem); gap:6px }
   #home .btn::before { width:12px; height:12px }
-  .cu-rail .portfolio-card { flex-basis:93% }
-  .cu-rail .portfolio-card__content { padding:18px }
   #home .hero-kicker { font-size:clamp(.52rem,2.45vw,.68rem) }
   #home { margin-top:-36px; padding-top:82px }
   .cu-sign { padding-bottom:92px }
@@ -145,7 +136,6 @@ html .custom-package-builder__panel,.contact-form,.mobile-shoot__form { border-r
   .reveal,.process-journey__card { opacity:1!important; transform:none!important }
 }
 
-html[data-theme=light] .cu-rail :is(.portfolio-cat,.tag),
 html[data-theme=light] .service-link { color:#075e78 }
 html[data-theme=light] #home .hero-sub { color:var(--theme-text-secondary) }
 #custom-package-builder .custom-package-builder__summary { transition:border-color .4s,box-shadow .4s }

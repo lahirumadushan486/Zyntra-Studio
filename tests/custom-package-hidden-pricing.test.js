@@ -3,11 +3,11 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 
-const html = fs.readFileSync('index.html', 'utf8');
+const html = fs.readFileSync('build-your-package.html', 'utf8');
 const script = fs.readFileSync('js/custom-package-builder.js', 'utf8');
 const styles = fs.readFileSync('css/custom-package-builder.css', 'utf8');
 
-const builderHtml = html.slice(html.indexOf('id="custom-package-builder"'), html.indexOf('<!-- Detailed services -->'));
+const builderHtml = html.slice(html.indexOf('id="custom-package-builder"'), html.indexOf('</main>'));
 const draftUpdate = script.slice(script.indexOf('  function updateDraftState'), script.indexOf('  function refreshYoutubeDurationTotal'));
 const submitHandler = script.slice(script.indexOf("  form.addEventListener('submit'"), script.indexOf('  function buildPackageBuilderUrl'));
 const downloadHandler = script.slice(script.indexOf("  downloadButton.addEventListener('click'"), script.indexOf("  whatsappButton.addEventListener('click'"));

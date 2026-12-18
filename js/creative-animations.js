@@ -49,45 +49,6 @@
     decor(hero,'cu-wave','<svg width="100%" height="100%" viewBox="0 0 1440 340" preserveAspectRatio="none"><defs><linearGradient id="cu-ribbon"><stop stop-color="#405eff"/><stop offset=".38" stop-color="#36ceff"/><stop offset=".67" stop-color="#315bff"/><stop offset="1" stop-color="#ba6cff"/></linearGradient></defs><g fill="none" stroke="url(#cu-ribbon)">'+lines+'</g></svg>');
   }
 
-  const rail = one('.portfolio-grid');
-  if (rail) {
-    rail.classList.add('cu-rail');
-    const arrows = document.createElement('div');
-    arrows.className = 'cu-arrows';
-    rail.before(arrows);
-    const prev = control(arrows,'Previous project','←');
-    const next = control(arrows,'Next project','→');
-    function update() {
-      prev.disabled = rail.scrollLeft <= 1;
-      next.disabled = rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 2;
-      arrows.hidden = rail.scrollWidth <= rail.clientWidth + 1;
-    }
-    function move(direction) {
-      const cards = Array.from(rail.children).filter(el=>el.offsetWidth);
-      if (!cards.length) return;
-      const start = cards[0].offsetLeft;
-      const end = rail.scrollWidth - rail.clientWidth;
-      const target = direction > 0 ? cards.find(c=>c.offsetLeft-start>rail.scrollLeft+2)
-        : cards.slice().reverse().find(c=>c.offsetLeft-start<rail.scrollLeft-2);
-      rail.scrollTo({left:target ? target.offsetLeft-start : direction>0 ? end : 0,behavior:still()?'instant':'smooth'});
-    }
-    prev.onclick = () => move(-1);
-    next.onclick = () => move(1);
-    rail.addEventListener('scroll',update,{passive:true});
-    rail.addEventListener('keydown',event=>{
-      if (['ArrowLeft','ArrowRight'].includes(event.key)) {
-        event.preventDefault();
-        move(event.key==='ArrowLeft'?-1:1);
-      }
-    });
-    if ('ResizeObserver' in window) {
-      const resize = new ResizeObserver(update);
-      [rail,...rail.children].forEach(el=>resize.observe(el));
-    }
-    all('.filter-btn').forEach(btn=>btn.addEventListener('click',()=>{rail.scrollLeft=0; setTimeout(update,300)}));
-    update();
-  }
-
   const info = one('.contact-info');
   if (info) {
     // Orthographic graticule centred on 81° E. Sri Lanka is about 8° north.
@@ -161,7 +122,7 @@
     ring.style.translate = event.clientX+'px '+event.clientY+'px';
     ring.classList.toggle('cu-hover',!!target.closest('button,a,label'));
     ring.hidden = !!target.closest('input,textarea,select,.hero,.custom-package-builder__result,[data-shoot-quotation]');
-    const card = target.closest('.package-card,.offer-card,.portfolio-card,.site-footer');
+    const card = target.closest('.package-card,.offer-card,.site-footer');
     if (!card) return;
     const r = card.getBoundingClientRect();
     card.style.setProperty('--sx',100*(event.clientX-r.left)/r.width+'%');

@@ -35,6 +35,7 @@
   // Keep the original submit element and live output inside their own form.
   const form = one('#custom-package-form');
   if (form) {
+    const dedicatedBuilder = Boolean(form.closest('.builder-page'));
     const dock = make('nova-dock');
     const summary = one('.custom-package-builder__summary');
     const selected = make('nova-selected');
@@ -50,7 +51,7 @@
     dock.prepend(expand);
     const narrow = matchMedia('(max-width:900px)');
     function setMode() {
-      expand.open = !narrow.matches;
+      expand.open = dedicatedBuilder || !narrow.matches;
     }
     narrow.addEventListener('change',setMode);
     setMode();
@@ -80,7 +81,8 @@
         if (chosen && title) items.push(input.value+' × '+title.textContent.trim());
       }
       for (const label of form.querySelectorAll('.custom-package-builder__toggle:has(input:checked),.custom-package-builder__platform:has(input:checked)')) {
-        if (label.getClientRects().length) items.push(label.textContent.trim() || label.querySelector('input').value);
+        const shown = dedicatedBuilder ? !label.closest('[hidden]') : label.getClientRects().length;
+        if (shown) items.push(label.textContent.trim() || label.querySelector('input').value);
       }
       selected.replaceChildren(...items.map(text=>Object.assign(document.createElement('span'),{textContent:text})));
     }
@@ -93,7 +95,7 @@
     schedule();
 
     // Retire the compact dock to its in-flow slot whenever it would cover an input.
-    if ('IntersectionObserver' in window) {
+    if (!dedicatedBuilder && 'IntersectionObserver' in window) {
       const controls = new Set();
       let pending = 0;
       function place() {

@@ -3,7 +3,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 
-const index = fs.readFileSync('index.html', 'utf8');
+const index = fs.readFileSync('packages.html', 'utf8');
 const script = fs.readFileSync('script.js', 'utf8');
 const assistant = fs.readFileSync('js/package-chat.js', 'utf8');
 const styles = fs.readFileSync('style.css', 'utf8');
@@ -42,7 +42,7 @@ const offerRecord = assistant.slice(
 
 assert.match(offerRecord, /An affordable monthly package combining creative content, Facebook and Instagram management, and two ad campaigns\./);
 assert.doesNotMatch(offerRecord, /unlimited campaigns|unlimited videos|unlimited revisions|expiry|countdown|new clients?/i);
-assert.match(script, /Starter Limited Offer — Rs\.13,000 \/ Month/);
+assert.match(script, /Starter Limited Offer — ' \+ offerAmount \+ offerPeriod/);
 assert.match(script, /getLimitedOfferPreviewSummary/);
 assert.match(styles, /starterLimitedOfferGlow/);
 assert.match(assistantStyles, /packageChatOfferGlow/);

@@ -34,29 +34,6 @@ html[data-liquid] #services-full {
     .detail-includes { grid-column:2; border-left:2px solid var(--lm-blue); padding-left:20px; color:var(--theme-text-secondary) }
   }
 }
-html[data-liquid] #our-work {
-  .portfolio-container { position:relative }
-  .filter-bar { justify-content:start; gap:8px; margin:0 120px 26px 0 }
-  .cu-arrows { margin:-74px 0 20px auto; width:max-content; gap:8px }
-  .cu-arrows[hidden] { display:flex; visibility:hidden }
-  .cu-arrows button { width:48px; height:48px }
-  #portfolio-grid { gap:clamp(16px,2vw,32px); align-items:start; padding:0 0 30px; perspective:none }
-  .cu-rail .portfolio-card {
-    flex:0 0 37%; position:relative; display:flex; flex-direction:column; min-width:0;
-    height:auto; padding:0; overflow:hidden; background:transparent; border:0; box-shadow:none;
-    border-radius:0; transform:none;
-    &:nth-child(3n+1) { flex-basis:58% }
-    &:nth-child(3n+2) { margin-top:52px }
-    .portfolio-card__image { width:100%; height:auto; min-height:0; aspect-ratio:1.03; object-fit:cover; border-radius:var(--nv-curve); background:var(--nv-tile) }
-    &:nth-child(3n+1) .portfolio-card__image { aspect-ratio:1.54 }
-    &:nth-child(3n) .portfolio-card__image { aspect-ratio:4/5 }
-    .portfolio-card__content { width:94%; position:relative; margin:-54px auto 0; padding:24px; background:var(--lm-panel); border:var(--nv-rule); border-radius:20px; box-shadow:var(--lm-shadow); text-align:left }
-    h3 { font-size:clamp(1.5rem,2.3vw,2.65rem); margin:10px 0; line-height:1.08 }
-    .portfolio-desc { min-height:0; margin-bottom:14px }
-    .tag-row { min-height:0; flex-wrap:wrap }
-    .portfolio-card__link { min-height:44px; margin-top:14px }
-  }
-}
 html[data-liquid] #process {
   .process-journey__header { align-items:end; margin-bottom:clamp(30px,5vw,70px) }
   .process-journey__heading h2 { font-size:var(--nv-display); line-height:1.03; letter-spacing:-.063em }
@@ -79,7 +56,6 @@ html[data-liquid] #process {
   }
 }
 
-html[data-liquid] #our-work .cu-rail .portfolio-card.is-hidden { display:none }
 html[data-liquid] :is(#packages,#packages-full,#offers) {
   .package-grid,.offers-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(18px,2vw,32px); align-items:stretch; max-width:none; width:100% }
   :is(.package-card,.offer-card) {
@@ -336,8 +312,6 @@ html[data-liquid] .site-footer {
     #services .service-link::after,.final-cta .btn::after { transition:translate .22s }
     #services .service-link:hover::after { translate:4px -3px }
     #services-full .detail-item.is-visible .detail-includes { animation:nova-slide .65s var(--lm-ease) }
-    #our-work .portfolio-card.is-visible .portfolio-card__content { animation:nova-unfold .68s var(--lm-ease) }
-    #our-work .portfolio-card:hover img { object-position:var(--sx,50%) var(--sy,50%); transition:object-position .65s,transform .45s }
     .package-chat__message .package-chat__options { animation:nova-return .34s var(--lm-ease) }
     .package-chat .package-chat__details { animation:nova-slide .38s var(--lm-ease) }
     .nova-live:is(.duo-promo,.offers-preview)::before { animation:nova-drift 14s ease-in-out infinite alternate }
@@ -413,13 +387,6 @@ html[data-liquid] .site-footer {
     .personal-portfolio-card__name { font-size:clamp(2.8rem,12vw,5.4rem); margin:18px 0 }
     .personal-portfolio-card__software { margin:22px 0 0; padding:16px }
     .personal-portfolio-card__badge { min-width:44%; font-size:.72rem }
-  }
-  html[data-liquid] #our-work {
-    .filter-bar { margin:0; flex-wrap:wrap }
-    .cu-arrows { margin:14px 0 14px auto }
-    .cu-rail .portfolio-card:nth-child(n) { flex-basis:91%; margin:0 }
-    .cu-rail .portfolio-card:nth-child(n) .portfolio-card__image { aspect-ratio:1.18 }
-    .cu-rail .portfolio-card .portfolio-card__content { padding:16px; margin-top:-26px; width:96% }
   }
   html[data-liquid] .package-chat {
     .package-chat__panel:not([hidden]) { position:fixed; inset:auto 0 0; width:100%; max-width:none; height:min(92dvh,820px); max-height:100dvh; border-radius:24px 24px 0 0; padding-bottom:env(safe-area-inset-bottom); z-index:2 }

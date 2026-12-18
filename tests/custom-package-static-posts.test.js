@@ -4,7 +4,7 @@ const vm = require('node:vm');
 
 const script = fs.readFileSync('js/custom-package-builder.js', 'utf8');
 const schema = fs.readFileSync('js/quotation-schema.js', 'utf8');
-const html = fs.readFileSync('index.html', 'utf8');
+const html = fs.readFileSync('build-your-package.html', 'utf8');
 const quotationScript = fs.readFileSync('assets/js/zyntra-quotation.js', 'utf8');
 const shareFunction = fs.readFileSync('supabase/functions/share-package-quotation/index.ts', 'utf8');
 

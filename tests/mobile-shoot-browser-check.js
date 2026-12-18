@@ -176,7 +176,7 @@ async function run() {
     await navigate(baseUrl + '/index.html#mobile-shooting');
     await waitFor(`document.querySelector('[data-theme-toggle]') && document.querySelector('#mobile-shooting')`);
     assert.equal(await evaluate(`document.querySelectorAll('[data-shoot-form],[data-shoot-quotation]').length`), 0);
-    assert.equal(await evaluate(`!!document.querySelector('#custom-package-builder')`), true);
+    assert.equal(await evaluate(`!!document.querySelector('.custom-builder-promo a[href="build-your-package.html"]') && !document.querySelector('#custom-package-form')`), true);
     assert.match(await evaluate(`document.querySelector('#mobile-shooting').textContent`), /Rs\. 13,000/);
     assert.equal(await evaluate(`(async () => {
       let copied;

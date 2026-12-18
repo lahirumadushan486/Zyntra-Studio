@@ -3,7 +3,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 
-const indexHtml = fs.readFileSync('index.html', 'utf8');
+const indexHtml = fs.readFileSync('build-your-package.html', 'utf8');
 const builderScript = fs.readFileSync('js/custom-package-builder.js', 'utf8');
 const quotationHtml = fs.readFileSync('quotation.html', 'utf8');
 const quotationScript = fs.readFileSync('assets/js/zyntra-quotation.js', 'utf8');
