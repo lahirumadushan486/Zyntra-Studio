@@ -211,7 +211,7 @@ html[data-liquid] #mobile-shoot-planner {
   .mobile-shoot__planner-nav { width:100%; max-width:none; margin-bottom:30px }
   #mobile-shoot-form { display:grid; grid-template-columns:minmax(0,34fr) minmax(0,66fr); gap:var(--nv-space); align-items:start; background:none; box-shadow:none; border:0; padding:0; width:100%; max-width:none; overflow:visible }
   .mobile-shoot__form-header { position:sticky; top:120px; padding:0; margin:0; text-align:left }
-  .mobile-shoot__form-header h1 { font-size:var(--nv-display); letter-spacing:-.06em; line-height:1; margin:12px 0 24px }
+  .mobile-shoot__form-header h1 { font-size:var(--nv-display); line-height:1; margin:12px 0 24px }
   .mobile-shoot__form-header::after { content:""; display:block; aspect-ratio:1.7; max-height:32vh; background:linear-gradient(0deg,#103d9455,transparent),url("https://res.cloudinary.com/tqdnopaj/image/upload/v1788956617/Iphone_Filmmaking.jpg") center/cover; margin-top:28px; border-radius:24px }
   .mobile-shoot__form { padding:var(--nv-space); background:var(--nv-surface); border:var(--nv-rule); display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; min-width:0; margin:0 }
   .mobile-shoot__form > * { min-width:0; margin:0 }

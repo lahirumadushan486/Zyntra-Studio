@@ -1,0 +1,90 @@
+/* Photographs stay at viewport coordinates while each section reveals its area. */
+:is(#mobile-shooting.shoot-editorial, #personal-portfolio.studio-portfolio).cinematic-section {
+  position: relative;
+  isolation: isolate;
+  background: #040a16;
+  --cinematic-position: center;
+}
+
+#mobile-shooting.cinematic-section {
+  --cinematic-photo: url("../assets/service-showcase/mobile-shoot.webp");
+}
+#personal-portfolio.cinematic-section {
+  --cinematic-photo: url("../assets/studio-portfolio/zyntra-packages.webp");
+  --cinematic-photo-secondary: url("../assets/studio-portfolio/zyntra-home.webp");
+}
+
+:is(#mobile-shooting, #personal-portfolio).cinematic-section .cinematic-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: clip;
+  pointer-events: none;
+}
+
+:is(#mobile-shooting, #personal-portfolio) .cinematic-backdrop__photo {
+  position: absolute;
+  inset: 0;
+  background-image: var(--cinematic-photo);
+  background-size: cover;
+  background-position: var(--cinematic-position);
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+  transform: none;
+  animation: none;
+  transition: none;
+}
+
+#personal-portfolio .cinematic-backdrop__photo--secondary {
+  background-image: var(--cinematic-photo-secondary);
+  -webkit-mask-image: linear-gradient(90deg, transparent 20%, #000 82%);
+  mask-image: linear-gradient(90deg, transparent 20%, #000 82%);
+}
+
+:is(#mobile-shooting, #personal-portfolio) .cinematic-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, #020817e8, #07132ac4 50%, #100a2cd1),
+    linear-gradient(180deg, #030915d9, transparent 28%, transparent 72%, #030915ed);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  @supports (background-attachment: fixed) {
+    :is(#mobile-shooting, #personal-portfolio) .cinematic-backdrop__photo {
+      background-attachment: fixed;
+    }
+  }
+}
+
+/* Touch browsers use a stationary viewport layer and a section-shaped clip. */
+:is(#mobile-shooting, #personal-portfolio).cinematic-section .cinematic-backdrop.is-viewport-fixed {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100vh;
+  height: 100lvh;
+  -webkit-clip-path: inset(var(--cinematic-clip-top, 100%) 0 var(--cinematic-clip-bottom, 0px) 0);
+  clip-path: inset(var(--cinematic-clip-top, 100%) 0 var(--cinematic-clip-bottom, 0px) 0);
+  visibility: hidden;
+}
+:is(#mobile-shooting, #personal-portfolio) .cinematic-backdrop.is-viewport-fixed.is-visible {
+  visibility: visible;
+}
+:is(#mobile-shooting, #personal-portfolio) .is-viewport-fixed .cinematic-backdrop__photo {
+  background-attachment: scroll;
+}
+
+@media (max-width: 760px) {
+  #mobile-shooting.cinematic-section { --cinematic-position: 55% center; }
+  #personal-portfolio.cinematic-section { --cinematic-position: 40% center; }
+  #personal-portfolio .cinematic-backdrop__photo--secondary { background-position: 62% center; }
+}
+
+html[data-still] :is(#mobile-shooting, #personal-portfolio) .cinematic-backdrop__photo {
+  background-attachment: scroll;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(#mobile-shooting, #personal-portfolio) .cinematic-backdrop__photo {
+    background-attachment: scroll;
+  }
+}

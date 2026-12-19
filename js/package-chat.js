@@ -666,6 +666,7 @@ const PACKAGE_CHAT_SERVICE_POLICY = {
     card.querySelector('h2').prepend(createHighlightDot(growth.id));
 
     const features = card.querySelector('.offer-features');
+    features.replaceChildren();
     growth.features.forEach(function (feature) { features.appendChild(createElement('li', '', feature)); });
     card.querySelector('[data-growth-advertising-note]').textContent = growth.advertisingNote;
 
@@ -729,7 +730,7 @@ const PACKAGE_CHAT_SERVICE_POLICY = {
   renderStarterPreview();
   renderStarterLimitedOfferPreview();
   renderGrowthOffer();
-  if (document.body.dataset.page === 'packages') {
+  if (document.body.dataset.page === 'packages' || document.body.dataset.page === 'offers') {
     window.ZyntraPackageCatalogue = { createPlatformRow, buildWhatsappUrl };
   }
 

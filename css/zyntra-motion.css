@@ -55,7 +55,6 @@ html[data-liquid] {
   }
   #home .hero-kicker { color:var(--cu-ice); letter-spacing:.15em }
   #home .hero-kicker::before { border-radius:3px; box-shadow:0 0 12px var(--lm-bloom) }
-  #home h1 { letter-spacing:-.068em }
   #home h1 .accent { background-size:185% auto }
   #home .hero-media::after { box-shadow:inset 0 -45px 70px -40px var(--theme-page) }
   .cu-wave { opacity:.78 }

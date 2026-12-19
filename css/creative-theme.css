@@ -43,13 +43,13 @@ html .hero-actions .btn,.nav-cta { border-radius:50px; gap:14px }
 .hero-kicker::before,#services .eyebrow::before,.about-copy .eyebrow::before { content:""; width:42px; height:2px; background:linear-gradient(90deg,var(--theme-accent),var(--cu-cyan)) }
 .section-head .eyebrow { justify-content:inherit }
 .hero-kicker { margin-bottom:24px }
-#home h1 { font-size:clamp(1rem,7.28vw,125px); font-weight:800; letter-spacing:-.074em; word-spacing:.035em; line-height:1.02; color:var(--theme-text) }
+#home h1 { font-size:clamp(1rem,7.28vw,125px); letter-spacing:-.074em; word-spacing:.035em; line-height:1.02; color:var(--theme-text) }
 #home h1 .accent { background-image:linear-gradient(105deg,#5276ff,#5beaff 32%,#a37aff 64%,#5276ff); background-size:155% auto; filter:none; padding-right:.06em; animation:none }
 html[data-theme=light] #home h1 .accent { background-image:linear-gradient(105deg,#234bec,#007392 32%,#7037cb 64%,#234bec) }
 #home .hero-sub { width:min(80%,535px); margin-top:26px; font-size:clamp(1rem,1.28vw,1.28rem); text-wrap:pretty; line-height:1.65; color:var(--theme-text-secondary) }
 #home .hero-media { position:absolute; inset:0 0 0 auto; width:61%; height:100%; min-height:0; border:0; border-radius:0; margin:0; box-shadow:none; background:none; transform:none; animation:none;
   mask-image:linear-gradient(90deg,transparent 2%,#000 48%) }
-#home .hero-media img { width:100%; height:100%; min-height:0; object-position:52% 52%; filter:brightness(.86) saturate(1.08); transform:none }
+#home .hero-media img { width:100%; height:100%; min-height:0; object-position:60% 55%; filter:brightness(.86) saturate(1.08); transform:none }
 .hero-media::after { content:""; position:absolute; inset:0; background:linear-gradient(var(--theme-page),transparent 20%,transparent 74%,var(--theme-page) 96%),linear-gradient(115deg,#315bff80,transparent 54%,#663cf54d),linear-gradient(0deg,#02051aa8,transparent 38%); pointer-events:none }
 .cu-wave { position:absolute; width:109%; height:44%; bottom:-4%; left:-4%; pointer-events:none; overflow:visible }
 .cu-pause { width:44px; height:44px; border-radius:50%; border:1px solid var(--glass-border); color:var(--theme-text); background:var(--theme-surface); display:grid; place-items:center; cursor:pointer }
@@ -112,6 +112,7 @@ html .custom-package-builder__panel,.contact-form,.mobile-shoot__form { border-r
   #home h1 { font-size:min(13.45vw,100px) }
   #home .hero-sub { width:100%; margin-top:18px }
   #home .hero-media { position:relative; width:100%; height:clamp(320px,80vw,550px); margin-top:-24px; mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent) }
+  #home .hero-media img { object-position:50% 55% }
   .hero-media::after { background:linear-gradient(115deg,#315bff44,transparent 55%,#663cf533) }
   .cu-wave { height:26%; bottom:0 }
   .hero-kicker { font-size:.63rem; letter-spacing:.13em; gap:10px; margin-bottom:18px }

@@ -55,7 +55,7 @@
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "name": "Zyntra Studio",
-  "image": "https://www.zyntrastudio.lk/images/hero-image.jpg",
+  "image": "https://www.zyntrastudio.lk/assets/images/hero-background.webp",
   "telephone": "+94706004033",
   "email": "zyntrastudio97@gmail.com",
   "address": {
@@ -70,6 +70,9 @@
 <link rel="stylesheet" href="css/packages-catalog.css" media="screen">
 <link rel="stylesheet" href="css/builder-editorial.css" media="screen">
 <script defer src="js/builder-editorial.js"></script>
+<link rel="stylesheet" href="css/display-typography.css" media="screen">
+<link rel="stylesheet" href="css/cinematic-sections.css" media="screen">
+<script defer src="js/cinematic-sections.js"></script>
 </head>
 <body data-page="home">
 <div id="zyntra-page-loader" role="status" aria-live="polite" aria-label="Loading Zyntra Studio">
@@ -149,8 +152,7 @@
         </div>
       </div>
       <div class="hero-media">
-        <!-- Replace with images/hero-image.jpg: camera, phone on gimbal, editing laptop, studio desk, blue accent lighting -->
-        <img src="https://res.cloudinary.com/tqdnopaj/image/upload/v1788945240/download_7.jpg" alt="Creative production desk with a camera, a smartphone mounted on a mobile gimbal and a video editing laptop under blue studio lighting" loading="eager">
+        <img src="assets/images/hero-background.webp" alt="Creative office workspace with desks, computer monitors and ergonomic chairs" loading="eager">
       </div>
     </div>
   </section>
@@ -311,7 +313,8 @@
   </section>
 
   <!-- 3. Mobile shooting service and public quotation flow -->
-  <section class="section shoot-editorial" id="mobile-shooting" data-mobile-shoot aria-labelledby="mobile-shoot-title">
+  <section class="section shoot-editorial cinematic-section" id="mobile-shooting" data-mobile-shoot aria-labelledby="mobile-shoot-title">
+    <div class="cinematic-backdrop" aria-hidden="true"><span class="cinematic-backdrop__photo"></span></div>
     <div class="section-inner">
       <svg class="shoot-editorial__symbols" aria-hidden="true" focusable="false">
         <symbol id="shoot-editorial-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 5h4m-3 14h2"/></symbol>
@@ -353,7 +356,7 @@
         </div>
 <figure class="shoot-editorial__visual">
           <div class="shoot-editorial__frame" data-shoot-reveal>
-            <img src="https://res.cloudinary.com/tqdnopaj/image/upload/v1788956617/Iphone_Filmmaking.jpg" alt="Smartphone mounted on a mobile gimbal filming a business product on location" loading="lazy">
+            <img src="assets/service-showcase/mobile-shoot.webp" alt="Smartphone mounted on a mobile gimbal filming a business product on location" loading="lazy">
           </div>
           <ul class="shoot-editorial__callouts" aria-hidden="true">
             <li data-shoot-reveal><div><svg><use href="#shoot-editorial-phone"/></svg><span>iPhone 17 Pro Max</span></div></li>
@@ -401,7 +404,8 @@
   </section>
 
   <!-- Personal portfolio card -->
-  <section class="studio-portfolio" id="personal-portfolio" aria-labelledby="studio-portfolio-title">
+  <section class="studio-portfolio cinematic-section" id="personal-portfolio" aria-labelledby="studio-portfolio-title">
+    <div class="cinematic-backdrop" aria-hidden="true"><span class="cinematic-backdrop__photo"></span><span class="cinematic-backdrop__photo cinematic-backdrop__photo--secondary"></span></div>
     <link rel="stylesheet" href="css/studio-portfolio.css">
     <div class="studio-portfolio__inner">
       <div class="studio-experience" aria-label="4 plus years of creative experience">
@@ -421,7 +425,7 @@
           <div class="studio-story__copy" data-studio-reveal>
             <p>Zyntra Studio is an independent creative studio specialising in graphic design, video editing, creative production, social media marketing, AI content creation and website development.</p>
             <p>We combine creativity, strategic thinking and modern technology to create professional digital experiences that help businesses communicate, connect and grow.</p>
-            <a class="studio-cta" href="#our-work">EXPLORE OUR WORK <span aria-hidden="true">↗</span></a>
+            <a class="studio-cta" href="#our-work" data-studio-reveal>EXPLORE OUR WORK <span aria-hidden="true">↗</span></a>
           </div>
           <figure class="studio-work-image studio-work-image--large" data-studio-reveal><img src="assets/studio-portfolio/zyntra-home.webp" alt="Zyntra Studio homepage design and creative service presentation" width="1000" height="833" loading="lazy" decoding="async"></figure>
         </div>

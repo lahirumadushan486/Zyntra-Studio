@@ -31,6 +31,8 @@
 <script defer src="js/zyntra-motion.js"></script>
 <link rel="stylesheet" href="css/nova.css" media="screen">
 <script defer src="js/nova.js"></script>
+<link rel="stylesheet" href="css/offers-showcase.css">
+<script defer src="js/offers-showcase.js"></script>
 </head>
 <body data-page="offers">
 <div id="zyntra-page-loader" role="status" aria-live="polite" aria-label="Loading Zyntra Studio">
@@ -96,16 +98,20 @@
 <main id="main" class="offers-main">
   <section class="offers-page-section" id="offers">
     <div class="section-inner offers-container">
-      <header class="offers-page-header reveal">
-        <p class="eyebrow">Limited-Time Offers</p>
-        <h1>Special Plans to Grow Your Business</h1>
-        <p>Choose a plan that matches your current business goals and start building a stronger digital presence with Zyntra Studio.</p>
+      <header class="offers-page-header">
+        <span class="offers-orbit" aria-hidden="true"></span>
+        <span class="offers-spark" aria-hidden="true">✳</span>
+        <p class="eyebrow">EXCLUSIVE OFFERS</p>
+        <h1><span>BIG OPPORTUNITIES.</span><span>SMARTER PRICES.</span></h1>
+        <p>Special creative plans designed to grow your business.</p>
+        <div class="offers-divider" aria-hidden="true"></div>
       </header>
 
       <div class="offers-grid">
-        <article class="offer-card offer-card--starter reveal" id="offer-starter-trial" tabindex="0">
+        <article class="offer-card offer-card--starter" id="offer-starter-trial" data-package-id="starter-trial" aria-labelledby="trial-offer-title" tabindex="0">
           <span class="offer-badge">New Client Offer</span>
-          <h2>Starter Trial Package</h2>
+          <div class="offer-icon" aria-hidden="true"><span class="offer-icon__orbit"></span><svg viewBox="0 0 64 64"><path d="M25 37c-1-14 9-25 28-26 0 19-11 29-25 28L25 37Z"/><circle cx="40" cy="24" r="5"/><path d="m25 27-10 2-6 12 16-4m12 2-2 10-12 6 5-16M19 45l-7 7m10-4-3 8m-3-14-8 3"/></svg></div>
+          <h2 id="trial-offer-title">Starter Trial Package</h2>
           <p class="offer-price"><strong>Rs. 8,000</strong><span>/ Month</span></p>
           <p class="offer-description">Experience the quality of our creative services with an affordable starter plan designed for new clients.</p>
           <ul class="offer-features" aria-label="Starter Trial Package includes">
@@ -123,38 +129,49 @@
           </div>
         </article>
 
-        <article class="offer-card offer-card--management reveal" id="offer-facebook-management" tabindex="0">
-          <span class="offer-badge">Monthly Management Offer</span>
-          <h2>Full Facebook Management</h2>
-          <p class="offer-price"><strong>Rs. 35,000</strong><span>/ Month</span></p>
-          <p class="offer-highlight">Get 01 Boosting Video FREE Every Month</p>
-          <ul class="offer-features" aria-label="Full Facebook Management package includes">
-            <li>10 Professional Post Designs</li>
-            <li>05 Edited Videos — Up to 1 Minute Each</li>
-            <li>Full Facebook Page Handling</li>
-            <li>Content Planning</li>
-            <li>Professional Captions</li>
-            <li>Post Scheduling</li>
-            <li>Boosting Management</li>
-            <li>Monthly Performance Report</li>
-            <li>AI Visuals or Client-Provided Real Footage</li>
+        <article class="offer-card offer-card--limited" id="offer-starter-limited-offer" data-package-id="starter-limited-offer" aria-labelledby="limited-offer-title" tabindex="0">
+          <span class="offer-badge"><span>NEW</span> · LIMITED TIME OFFER</span>
+          <div class="offer-icon" aria-hidden="true"><span class="offer-icon__orbit"></span><svg viewBox="0 0 64 64"><path d="M36 6 14 36h16l-3 22 24-32H34l2-20Z"/><path d="m13 15 4 4m33 27 4 4M8 27h6m36 10h6"/></svg></div>
+          <h2 id="limited-offer-title">STARTER PACKAGE</h2>
+          <p class="offer-variant">Starter Limited Offer</p>
+          <p class="offer-price"><strong>Rs. 13,000</strong><span>/ Month</span></p>
+          <p class="offer-comparison"><span class="sr-only">Original price </span><del>Rs. 18,000 / Month</del><span>27.78% OFF</span></p>
+          <p class="offer-platforms">Facebook · Instagram</p>
+          <p class="offer-description">An affordable monthly package combining creative content, Facebook and Instagram management, and two ad campaigns.</p>
+          <ul class="offer-features" aria-label="Starter Limited Offer includes">
+            <li>06 Social Media Posts (Static)</li>
+            <li>02 Short Videos ( Up to 30 Seconds Each )</li>
+            <li>Advanced Facebook &amp; Instagram Management</li>
+            <li>02 Ad Campaigns per Month</li>
+            <li>Caption Writing &amp; Content Uploading</li>
+            <li>FREE Marketing Consultancy</li>
+            <li>FREE Special-Day Posts (e.g. Poya Day)</li>
           </ul>
-          <p class="offer-note">Advertising budget is not included in the monthly package fee.</p>
+          <div class="offer-conditions"><p class="offer-note">Advertising budget is paid separately by the client.</p><p class="offer-customisation"><strong>Customisation note</strong>Need something different? Every package can be customised to suit your business.</p></div>
           <div class="offer-card__actions">
-            <a href="https://wa.me/94706004033?text=Hello%20Zyntra%20Studio%2C%20I%20am%20interested%20in%20the%20Rs.%2035%2C000%20Full%20Facebook%20Management%20Package." class="btn btn-primary offer-card__cta" target="_blank" rel="noopener noreferrer" aria-label="Get the Rs. 35,000 Full Facebook Management plan on WhatsApp">Get Full Management Plan</a>
-            <button type="button" class="btn offer-share-button" data-offer-share="facebook-management" aria-label="Share the Full Facebook Management offer">
+            <a href="https://wa.me/94706004033?text=Hello%20Zyntra%20Studio%2C%20I%E2%80%99m%20interested%20in%20the%20Starter%20Limited%20Offer%20%E2%80%94%20Rs.13%2C000%20%2F%20Month." class="btn btn-primary offer-card__cta" target="_blank" rel="noopener noreferrer" aria-label="Select the Rs. 13,000 Starter Limited Offer on WhatsApp">Choose Starter Limited Offer</a>
+            <button type="button" class="btn offer-share-button" data-offer-share="starter-limited-offer" aria-label="Share the Starter Limited Offer">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"></path></svg>
               <span>Share Offer</span>
             </button>
           </div>
         </article>
 
-        <article class="offer-card offer-card--growth reveal" id="offer-growth-package" tabindex="0">
+        <article class="offer-card offer-card--growth" id="offer-growth-package" data-package-id="growth" aria-labelledby="growth-offer-title" tabindex="0">
           <span class="offer-badge">Most Popular</span>
-          <h2 class="package-chat__growth-heading">Growth Package</h2>
-          <p class="offer-price"><strong></strong><span></span></p>
-          <ul class="offer-features" aria-label="Growth Package includes"></ul>
-          <p class="offer-note"><span data-growth-advertising-note></span> Package customization available when required.</p>
+          <div class="offer-icon" aria-hidden="true"><span class="offer-icon__orbit"></span><svg viewBox="0 0 64 64"><path d="M12 49V35h8v14m8 0V26h8v23m8 0V15h8v34M9 55h47M11 26l16-12 10 5L53 6m-11 0h11v11"/></svg></div>
+          <h2 id="growth-offer-title" class="package-chat__growth-heading">Growth Package</h2>
+          <p class="offer-price"><strong>Rs. 42,000</strong><span>/ Month</span></p>
+          <ul class="offer-features" aria-label="Growth Package includes">
+            <li>12 Social Media Posts (Static)</li>
+            <li>08 Short Videos/Reels (30–60 Seconds)</li>
+            <li>Advanced Social Media Management</li>
+            <li>Advanced Ad Campaign Management &amp; Audience Targeting</li>
+            <li>Caption Writing &amp; Content Uploading</li>
+            <li>FREE Marketing Consultancy</li>
+            <li>FREE Special Day Posts (e.g. Poya Day)</li>
+          </ul>
+          <p class="offer-note"><span data-growth-advertising-note>Advertising budget is charged separately.</span> Package customization available when required.</p>
           <div class="offer-card__actions">
             <a href="https://wa.me/94706004033?text=Hello%20Zyntra%20Studio%2C%20I%20am%20interested%20in%20the%20Growth%20Package." class="btn btn-primary offer-card__cta" target="_blank" rel="noopener noreferrer" aria-label="Get the Growth Package on WhatsApp">Get Growth Package</a>
             <button type="button" class="btn offer-share-button" data-offer-share="growth-package" aria-label="Share the Growth Package offer">
@@ -165,7 +182,13 @@
         </article>
       </div>
 
-      <div class="offers-final-cta reveal">
+      <nav class="offers-navigation" aria-label="Browse special offers" hidden>
+        <button type="button" data-offers-previous aria-label="Previous offer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6M8 12h13"/></svg></button>
+        <p class="offers-position" aria-live="polite" aria-atomic="true"><span data-offers-position>01</span><span aria-hidden="true"> / </span><span class="sr-only">of </span>03</p>
+        <button type="button" data-offers-next aria-label="Next offer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6M16 12H3"/></svg></button>
+      </nav>
+
+      <div class="offers-final-cta">
         <div>
           <h2>Not Sure Which Plan Is Right for You?</h2>
           <p>Tell us about your business and budget. We’ll help you select the most suitable creative plan.</p>

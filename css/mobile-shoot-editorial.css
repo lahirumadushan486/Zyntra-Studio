@@ -7,15 +7,15 @@
 }
 
 #mobile-shooting.shoot-editorial {
-  --editorial-ink: #10172a;
-  --editorial-muted: #46536b;
-  --editorial-blue: #224bd0;
-  --editorial-edge: #dce4f3;
+  --editorial-ink: #f3f6ff;
+  --editorial-muted: #c0cbe0;
+  --editorial-blue: #8cbaff;
+  --editorial-edge: #8aaeff40;
   --editorial-display: "Zyntra Shoot Phudu", "Arial Narrow", "DM Sans", sans-serif;
   color: var(--editorial-ink);
-  background: #fff;
-  border-top-color: #fff;
-  padding-block: 40px;
+  background: #040a16;
+  border-top-color: #040a16;
+  padding-block: 36px;
   font-family: "DM Sans", sans-serif;
 }
 #mobile-shooting.shoot-editorial > .section-inner {
@@ -118,7 +118,7 @@
   margin-inline: auto;
   overflow: hidden;
   border-radius: 22px;
-  background: #ebedf3;
+  background: #0d1930;
 }
 #mobile-shooting .shoot-editorial__frame img {
   display: block;
@@ -176,9 +176,9 @@
   min-height: 46px;
   padding: 8px 10px;
   border-radius: 10px;
-  border: 1px solid #e4eaf5;
-  background: #fff;
-  box-shadow: 0 12px 30px #15254d20, 0 2px 5px #15254d09;
+  border: 1px solid var(--editorial-edge);
+  background: #09152bd9;
+  box-shadow: 0 12px 30px #0004;
   font: 700 clamp(12px, 1vw, 14px)/1.2 var(--editorial-display);
 }
 #mobile-shooting .shoot-editorial__callouts svg,
@@ -221,16 +221,17 @@
 }
 #mobile-shooting .shoot-editorial__badge {
   padding: 7px 11px;
-  border: 1px solid #d9e3ff;
+  border: 1px solid var(--editorial-edge);
   border-radius: 999px;
-  background: #f0f4ff;
-  color: #233d99;
+  background: #19366e80;
+  color: #bbd4ff;
   font-size: .71rem;
   font-weight: 800;
   letter-spacing: .055em;
   text-transform: uppercase;
 }
 #mobile-shooting .shoot-editorial__actions {
+  --shoot-delay: 220;
   --shoot-delay: 145;
   grid-area: actions;
 }
@@ -248,7 +249,7 @@
   min-height: 46px;
   padding: 7px 14px;
   color: var(--editorial-ink);
-  background: #fff;
+  background: #09152bbf;
   border: 1px solid var(--editorial-edge);
   border-radius: 999px;
   font: 700 .88rem/1.15 var(--editorial-display);
@@ -262,13 +263,13 @@
   min-height: 48px;
   justify-content: space-between;
   padding: 5px 5px 5px 16px;
-  border-color: #141d36;
+  border-color: #7a9cff80;
   color: #fff;
-  background: #141d36;
+  background: linear-gradient(110deg, #2457ed, #6843cf);
   font-size: 1rem;
 }
-#mobile-shooting .shoot-editorial__button:hover { border-color: #a5b8e9; background: #f0f4ff; }
-#mobile-shooting .shoot-editorial__button--primary:hover { border-color: #223063; background: #223063; }
+#mobile-shooting .shoot-editorial__button:hover { border-color: #a5b8e9; background: #142440; }
+#mobile-shooting .shoot-editorial__button--primary:hover { border-color: #a5b8e9; background: linear-gradient(110deg, #315ffa, #7350db); }
 #mobile-shooting .shoot-editorial__button:active { translate: 0 1px; }
 #mobile-shooting .shoot-editorial__button:focus-visible { outline: 2px solid var(--editorial-blue); outline-offset: 3px; }
 #mobile-shooting .shoot-editorial__arrow {
@@ -313,14 +314,14 @@
   min-width: 0;
   padding: 8px 10px;
   color: var(--editorial-ink);
-  background: #f6f8fe;
+  background: #0a1831b8;
   border: 1px solid var(--editorial-edge);
   border-radius: 9px;
   font: 700 13px/1.25 var(--editorial-display);
   transition: translate 200ms, box-shadow 200ms;
 }
-#mobile-shooting .shoot-editorial__features li:nth-child(3n+2) svg { color: #593cca; }
-#mobile-shooting .shoot-editorial__features li:nth-child(3n) svg { color: #087593; }
+#mobile-shooting .shoot-editorial__features li:nth-child(3n+2) svg { color: #bd9aff; }
+#mobile-shooting .shoot-editorial__features li:nth-child(3n) svg { color: #81d9f2; }
 #mobile-shooting .shoot-editorial__terms {
   grid-area: terms;
   display: grid;
@@ -328,7 +329,7 @@
   gap: 12px;
   padding: 10px 12px;
   border-inline-start: 2px solid #6380e6;
-  background: #f8faff;
+  background: #071329b3;
   color: var(--editorial-muted);
 }
 #mobile-shooting .shoot-editorial__terms p { margin: 0; color: var(--editorial-muted); font-size: 12px; line-height: 1.5; }
@@ -373,7 +374,7 @@
     grid-template-areas: "copy" "visual" "features" "terms";
     gap: 14px;
   }
-  #mobile-shooting.shoot-editorial { padding-block:28px; }
+  #mobile-shooting.shoot-editorial { padding-block:24px; }
   #mobile-shooting #mobile-shoot-title { font-size:36px; }
   #mobile-shooting .shoot-editorial__visual { --shoot-float:3px; justify-self:center; width:min(100%,460px); }
   #mobile-shooting .shoot-editorial__frame { width:min(64%,208px); margin-inline:auto; }

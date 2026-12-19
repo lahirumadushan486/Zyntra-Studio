@@ -1,11 +1,3 @@
-@font-face {
-  font-family: "Zyntra Catalogue Phudu";
-  src: url("../assets/fonts/mobile-shoot/phudu-latin-700.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-}
-
 #packages.catalogue-preview,
 .catalogue-page #packages {
   --catalogue-ink: #f2f5ff;

@@ -28,6 +28,11 @@ document.addEventListener('DOMContentLoaded', function () {
       shareText: 'Zyntra Studio — Starter Trial Package\nNew Client Offer\n\nRs. 8,000 / Month\n\n05 Creative Social Media Posts\n02 Basic Edited Videos — Up to 30 Seconds Each\nMonthly Performance Report\n\nAvailable exclusively to new clients.\nMaximum trial period: 1 month.\n\nCall / WhatsApp: 070 600 4033'
     },
     'facebook-management': { id: 'offer-facebook-management', name: 'Full Facebook Management' },
+    'starter-limited-offer': {
+      id: 'offer-starter-limited-offer',
+      name: 'Starter Limited Offer',
+      shareTitle: 'Zyntra Studio — Starter Limited Offer'
+    },
     'growth-package': {
       id: 'offer-growth-package',
       name: 'Growth Package',
